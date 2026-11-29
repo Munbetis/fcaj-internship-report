@@ -123,7 +123,25 @@ The timeline follows the supplied internship diary. September–November activit
 
 #### Infrastructure Costs
 
-The internship diary records steps to apply for **USD 200 in AWS Credits**. This is the available credit target, **not the project's verified spending**. A real monthly estimate should use the [AWS Pricing Calculator](https://calculator.aws/) with explicit usage assumptions for S3, DynamoDB, authentication, compute, networking, email and monitoring.
+The internship diary records steps to apply for **USD 200 in AWS Credits**. This is a credit target, **not the project's verified spending**. The team prepared a demonstration-scale estimate using the [AWS Pricing Calculator](https://calculator.aws/) with explicit **hypothetical monthly usage** assumptions.
+
+#### AWS Pricing Calculator Estimate
+
+| Service | Main usage assumption | Estimated cost (USD/month) |
+| --- | --- | ---: |
+| Amazon CloudFront | 10 GB data transfer out, 100,000 HTTPS requests | 1.32 |
+| AWS Lambda | 100,000 requests, 30,000 GB-seconds | 0.42 |
+| Amazon S3 | 10 GB stored and estimated PUT/GET requests | 0.26 |
+| Amazon API Gateway | 100,000 HTTP API requests | 0.13 |
+| Amazon SES | 1,000 emails sent | 0.10 |
+| Amazon DynamoDB | 1 GB stored and estimated read/write requests | 0.02 |
+| **Total for six configured services** | | **2.25** |
+
+![AWS Pricing Calculator usage estimate for Cloud Library with account details removed.](/images/5-Workshop/minh-chung-final/A18-pricing-calculator-cloud-library.png)
+
+*AWS Pricing Calculator evidence captured on 29 November 2026; the AWS account column was removed for public sharing.*
+
+**Scope and limitations:** USD 2.25/month is a **scenario-based estimate**, not the actual AWS bill or the complete operating cost of the system. Amazon Cognito still shows **`Configure`** in the screenshot and was not included in the completed estimate. CloudWatch, EventBridge Scheduler, AWS Secrets Manager, and Google Gemini usage costs are also outside this total. Actual costs may vary with consumption, pricing benefits, Free Tier and AWS Credits. A USD 50 AWS Budget is an alerting/monitoring threshold, **not an automatic spending stop**.
 
 #### Cost Control Measures
 

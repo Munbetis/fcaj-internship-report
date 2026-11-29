@@ -1,6 +1,6 @@
 ---
 title: "Event 1: BUILDRATHON KICKOFF"
-date: 2024-01-01
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
@@ -12,48 +12,45 @@ pre: " <b> 4.1. </b> "
 
 * **Tên sự kiện:** BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
 * **Ngày tham gia:** 26/09/2026
-* **Địa điểm:** Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh.
+* **Địa điểm:** Văn phòng AWS Việt Nam, TP. Hồ Chí Minh
+* **Đơn vị tổ chức và đồng hành:** AWS Study Group VN và CMC Global
 * **Vai trò:** Người tham dự
 
 ### 2. Mục đích tham gia
 
-* Tìm hiểu thêm về môi trường công nghệ và các hoạt động phát triển sản phẩm.
-* Tiếp cận những kiến thức liên quan đến lập trình, công nghệ và đổi mới sáng tạo.
-* Mở rộng hiểu biết về môi trường làm việc và định hướng phát triển trong lĩnh vực Công nghệ Thông tin.
-* Ghi nhận những thông tin hữu ích để bổ sung cho quá trình học tập và thực tập.
+Tôi tham gia sự kiện để tìm hiểu các hoạt động của cộng đồng AWS Study Group, đồng thời tiếp cận chủ đề AI Agent và cách các bài toán công nghệ được đặt ra trong môi trường doanh nghiệp. Đây cũng là dịp để tôi mở rộng góc nhìn ngoài nội dung học tập trong chương trình thực tập First Cloud AI Journey.
 
 ### 3. Nội dung sự kiện
 
-#### Tìm hiểu môi trường công nghệ
+#### Khởi động FCAJ Buildrathon 2026 Season 01
 
-* Tham gia chương trình để tìm hiểu thêm về môi trường công nghệ và hoạt động trong lĩnh vực Công nghệ Thông tin.
-* Tiếp cận những nội dung liên quan đến hoạt động lập trình và công nghệ.
+Ngày 26/09/2026, AWS Study Group VN tổ chức buổi khởi động **FCAJ Buildrathon 2026 Season 01** tại văn phòng AWS Việt Nam. Theo bài tổng kết của ban tổ chức, sự kiện thu hút hơn 300 người tham dự và mở đầu cho chương trình thực hành về Cloud và AI.
 
-#### Hoạt động phát triển sản phẩm
+#### Talkshow "The Thinking Behind Building The Bot"
 
-* Tìm hiểu các hoạt động liên quan đến quá trình phát triển sản phẩm.
-* Mở rộng góc nhìn về việc ứng dụng kiến thức công nghệ trong thực tế.
+Điểm nhấn được giới thiệu trong bài tổng kết là buổi talkshow phối hợp với **CMC Global** về tư duy xây dựng AI Agent. Nội dung tập trung vào cách tiếp cận kiến trúc cho một bot, những vấn đề cần cân nhắc khi tối ưu AI Agent trong môi trường doanh nghiệp và các thử thách liên quan đến lập trình, xử lý bài toán thực tế.
 
-#### Đổi mới sáng tạo
+Những chủ đề này cho thấy việc phát triển một giải pháp AI không chỉ dừng ở viết mã mà còn cần hiểu bài toán, thiết kế hệ thống và đánh giá cách giải pháp vận hành trong bối cảnh sử dụng cụ thể.
 
-* Tiếp cận các hoạt động và nội dung liên quan đến đổi mới sáng tạo.
-* Ghi nhận những thông tin hữu ích từ chương trình để phục vụ quá trình học tập và thực tập.
+#### Kết nối và định hướng nghề nghiệp
+
+Theo thông tin từ đơn vị tổ chức, chương trình còn có hoạt động giao lưu và tư vấn nghề nghiệp với đại diện tuyển dụng của **CMC Global**. Đây là một phần bổ trợ cho các nội dung kỹ thuật, giúp người tham dự biết thêm về nhu cầu tuyển dụng và môi trường làm việc trong ngành công nghệ.
 
 ### 4. Kiến thức và giá trị đạt được
 
-* Có thêm hiểu biết về môi trường công nghệ và các hoạt động phát triển sản phẩm.
-* Tiếp cận những nội dung liên quan đến lập trình, công nghệ và đổi mới sáng tạo.
-* Mở rộng kiến thức ngoài chương trình học tập trên lớp.
-* Ghi nhận những thông tin có thể tham khảo trong quá trình học AWS và thực tập.
+Qua sự kiện, tôi hiểu rõ hơn những vấn đề cần đặt ra khi xây dựng AI Agent: mục đích của bot, cách tổ chức kiến trúc và yêu cầu tối ưu trong thực tế. Tôi cũng biết thêm về định hướng của chương trình Buildrathon, nơi kiến thức Cloud và AI được gắn với quá trình phát triển giải pháp cụ thể.
 
 ### 5. Trải nghiệm và bài học rút ra
 
-Thông qua sự kiện **BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL**, em có cơ hội tìm hiểu thêm về môi trường công nghệ, quá trình phát triển sản phẩm và các hoạt động liên quan đến lập trình, đổi mới sáng tạo.
-
-Sự kiện giúp em mở rộng góc nhìn về lĩnh vực Công nghệ Thông tin, đồng thời nhận thấy tầm quan trọng của việc chủ động tìm hiểu, cập nhật kiến thức và tiếp cận những xu hướng công nghệ trong quá trình học tập và thực tập.
+Điều đáng chú ý đối với tôi là cách chủ đề AI Agent được đặt trong bối cảnh phát triển sản phẩm và giải quyết vấn đề, thay vì chỉ nói về khả năng của công nghệ. Sau buổi tham dự, tôi nhận thấy bản thân cần củng cố kiến thức lập trình, kiến trúc hệ thống và điện toán đám mây để có thể tiếp cận các bài toán ứng dụng AI một cách bài bản hơn.
 
 ### 6. Hình ảnh tham gia sự kiện
 
-![Hình ảnh sự kiện BUILDRATHON KICKOFF 1](/images/events/event-1/photo-1.jpg)
+![Hình ảnh tham gia BUILDRATHON KICKOFF](/images/events/event-1/photo-1.jpg)
 
-![Hình ảnh sự kiện BUILDRATHON KICKOFF 2](/images/events/event-1/photo-2.jpg)
+![Không gian chương trình BUILDRATHON KICKOFF](/images/events/event-1/photo-2.jpg)
+
+### 7. Nguồn tham khảo
+
+* Bài tổng kết **"Kickoff FCAJ Buildrathon 2026 (Season 01)"** của AWS Study Group VN.
+* Bài recap **"CMC Global x VietAWS - The Thinking Behind Building The Bot"** do CMC Global đăng tải, được cung cấp trong tài liệu sự kiện.

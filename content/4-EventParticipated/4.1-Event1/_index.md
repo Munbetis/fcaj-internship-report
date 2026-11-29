@@ -1,6 +1,6 @@
 ---
 title: "Event 1: BUILDRATHON KICKOFF"
-date: 2024-01-01
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
@@ -10,54 +10,47 @@ pre: " <b> 4.1. </b> "
 
 ### 1. Event Information
 
-* **Event Name:** BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
-* **Date of Attendance:** September 26, 2026
-* **Location:** Floor 26, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City, Vietnam.
+* **Event name:** BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
+* **Date:** September 26, 2026
+* **Location:** AWS Vietnam Office, Ho Chi Minh City
+* **Organizers and partners:** AWS Study Group VN and CMC Global
 * **Role:** Attendee
 
 ### 2. Purpose of Participation
 
-* Learn more about the technology industry and product development activities.
-* Gain knowledge related to programming, technology, and innovation.
-* Broaden understanding of the professional working environment and career development in Information Technology.
-* Record useful information to support academic learning and internship activities.
+I attended the event to learn more about AWS Study Group community activities and explore AI Agents and the ways technology challenges are approached in business settings. It was also an opportunity to broaden my perspective beyond the topics covered in the First Cloud AI Journey internship program.
 
 ### 3. Event Content
 
-#### Exploring the Technology Industry
+#### FCAJ Buildrathon 2026 Season 01 Kickoff
 
-* Attend the event to learn more about the technology industry and activities in Information Technology.
-* Gain exposure to topics related to programming and technology.
+On September 26, 2026, AWS Study Group VN held the kickoff of **FCAJ Buildrathon 2026 Season 01** at the AWS Vietnam office. According to the organizers' recap, more than 300 people attended the event, which marked the start of a practical Cloud and AI program.
 
-#### Product Development Activities
+#### "The Thinking Behind Building The Bot" Talkshow
 
-* Learn about activities involved in the product development process.
-* Broaden understanding of how technological knowledge is applied in real-world situations.
+A central activity highlighted in the recap was a talkshow with **CMC Global** on the thinking behind AI Agent development. The announced discussion covered establishing a bot's architecture, optimizing AI Agents for business environments, and challenges relating to programming and real-world problem solving.
 
-#### Innovation
+These topics show that developing an AI solution involves more than writing code. It also requires a clear understanding of the problem, a suitable system design, and consideration of how the solution will work in its intended context.
 
-* Explore activities and topics related to innovation.
-* Record useful information from the event to support academic learning and internship activities.
+#### Networking and Career Guidance
+
+The organizers also described networking and career guidance activities with representatives of **CMC Global's recruitment team**. This complemented the technical sessions by introducing participants to career opportunities and working environments in the technology sector.
 
 ### 4. Knowledge and Benefits Gained
 
-* Gained a better understanding of the technology industry and product development activities.
-* Learned about programming, technology, and innovation.
-* Expanded knowledge beyond the university curriculum.
-* Collected useful information that can be referenced during AWS learning and internship activities.
+The event helped me better understand the questions involved in developing AI Agents, including their purpose, system architecture, and practical optimization needs. It also introduced the Buildrathon's hands-on approach, which connects Cloud and AI concepts with the development of concrete solutions.
 
 ### 5. Experience and Lessons Learned
 
-By participating in **BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL**, I had the opportunity to learn more about the technology industry, the product development process, and activities related to programming and innovation.
-
-The event helped broaden my perspective on Information Technology. It also highlighted the importance of actively learning, keeping knowledge up to date, and exploring emerging technology trends throughout my studies and internship.
+What stood out to me was the emphasis on AI Agents as part of product development and problem solving, rather than simply a list of technology capabilities. After attending, I recognized the value of strengthening my programming, system architecture, and cloud computing foundations before taking on more advanced AI applications.
 
 ### 6. Event Photos
 
-![BUILDRATHON KICKOFF Event Photo 1](/images/events/event-1/photo-1.jpg)
+![BUILDRATHON KICKOFF event photo](/images/events/event-1/photo-1.jpg)
 
-![BUILDRATHON KICKOFF Event Photo 2](/images/events/event-1/photo-2.jpg)
+![BUILDRATHON KICKOFF event venue](/images/events/event-1/photo-2.jpg)
 
 ### 7. References
 
-* Materials and information from the BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL event.
+* AWS Study Group VN, **"Kickoff FCAJ Buildrathon 2026 (Season 01)"** recap.
+* CMC Global, **"CMC Global x VietAWS - The Thinking Behind Building The Bot"** recap, as supplied in the event reference document.

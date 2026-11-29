@@ -1,7 +1,6 @@
-
 ---
 title: "Event 3: FIRESIDE CHAT WITH DR. WERNER VOGELS"
-date: 2024-01-01
+date: 2026-10-02
 weight: 3
 chapter: false
 pre: " <b> 4.3. </b> "
@@ -11,48 +10,45 @@ pre: " <b> 4.3. </b> "
 
 ### 1. Event Information
 
-* **Event Name:** FIRESIDE CHAT WITH DR. WERNER VOGELS
-* **Date of Attendance:** 02/10/2026
-* **Location:** Floor 26, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City, Vietnam.
+* **Event name:** FIRESIDE CHAT WITH DR. WERNER VOGELS: NAVIGATING THE FUTURE OF CLOUD IN VIETNAM
+* **Date:** October 2, 2026
+* **Announced time:** 08:30–12:00
+* **Location:** Bitexco Financial Tower, Ho Chi Minh City
+* **Speaker:** Dr. Werner Vogels, Vice President and Chief Technology Officer (CTO) of Amazon
 * **Role:** Attendee
 
 ### 2. Purpose of Participation
 
-* Learn more about technology, Cloud Computing, and AWS.
-* Follow discussions about future technology development trends.
-* Expand practical knowledge beyond the AWS Study Group learning program.
-* Record useful information to support academic learning and internship activities.
+I attended the discussion to learn more about cloud computing and technology development from Dr. Werner Vogels' perspective. As a student learning AWS, the event provided an opportunity to explore broader topics involving Cloud, AI, and innovation.
 
 ### 3. Event Content
 
-#### Technology and Cloud Computing
+#### Fireside Chat with Dr. Werner Vogels
 
-* Follow discussions related to technology and cloud computing.
-* Learn more about the role of Cloud Computing in today's technology industry.
+The **"Navigating the Future of Cloud in Vietnam"** event was introduced as a Fireside Chat with Dr. Werner Vogels. The announcement identified innovation through cloud computing, trends in AI development, and the changing technology landscape for Vietnamese businesses and society as topics for the session.
 
-#### AWS
+A post-event recap also confirms that Dr. Werner Vogels visited the AWS office and shared his perspectives with the technology community. As the recap does not provide a full transcript or a record of every question, this report does not attribute specific unrecorded statements to him.
 
-* Explore discussions related to AWS.
-* Connect information from the event with the AWS knowledge being learned during the internship program.
+#### Cloud, AI, and Innovation
 
-#### Technology Development Trends
+The advertised themes helped me consider Cloud Computing and AI as part of longer-term technological change rather than simply separate services or tools. The event also gave me a clearer idea of which topics I should continue exploring during my internship.
 
-* Learn about future technology development trends.
-* Take notes on useful information to broaden understanding and guide further learning.
+#### The "Now Go Build" Mindset
+
+The introduction to Dr. Werner Vogels highlighted **"Now go build"**, a message encouraging the technology community to turn ideas into practical work. I connected that message with the importance of hands-on learning, particularly while contributing to a team project using AWS.
 
 ### 4. Knowledge and Benefits Gained
 
-* Broadened understanding of technology, Cloud Computing, and AWS.
-* Gained additional perspectives on technology development trends.
-* Reinforced and supplemented knowledge related to the AWS Study Group program.
-* Recorded useful information that can be referenced during academic learning and internship activities.
+Attending the event broadened my perspective on the roles of Cloud and AI in technological innovation and reminded me of the importance of combining technical foundations with hands-on product development.
 
 ### 5. Experience and Lessons Learned
 
-Through the **FIRESIDE CHAT WITH DR. WERNER VOGELS** event, I had the opportunity to follow discussions about technology, cloud computing, and AWS, while also learning more about future technology development trends.
-
-The event helped me expand my knowledge and gain additional perspectives on Cloud Computing. In addition, I recognized the importance of proactive learning, regularly updating my knowledge, and connecting real-world information with the topics being studied during my internship.
+Attending an event featuring Dr. Werner Vogels was a memorable part of my internship. It reinforced my motivation to learn systematically, follow industry developments, and apply what I study to concrete problems. I also want to continue improving my contribution to the team's Cloud Library project.
 
 ### 6. Event Photos
 
-![FIRESIDE CHAT WITH DR. WERNER VOGEL](/images/events/event-3/photo-1.jpg)
+![Fireside Chat with Dr. Werner Vogels event photo](/images/events/event-3/photo-1.jpg)
+
+### 7. References
+
+* Announcement **"Fireside Chat with Dr. Werner Vogels: Navigating the Future of Cloud in Vietnam"** and a post-event recap, as supplied in the event reference document.

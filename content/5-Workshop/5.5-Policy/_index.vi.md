@@ -85,9 +85,25 @@ Bảo mật tập trung ở **Cognito cho người dùng ứng dụng**, **IAM c
 
 ## 5. Dự toán và kiểm soát chi phí
 
-Chi phí cần theo dõi gồm CloudFront, S3 storage và requests, DynamoDB, Lambda, API Gateway, Cognito, CloudWatch và chi phí sử dụng Gemini; email SES/EventBridge chỉ tính theo trạng thái sử dụng thật. Dự toán phải dựa trên giả định số người dùng, lượt đọc, số lượng file, số lần gọi API và AI, thay vì khẳng định một con số không có dữ liệu.
+Nhóm dùng [AWS Pricing Calculator](https://calculator.aws/) để lập **dự toán theo kịch bản demo**, với giả định 100.000 yêu cầu API/Lambda, 10 GB lưu trữ S3, 10 GB truyền dữ liệu CloudFront và 1.000 email SES mỗi tháng. Các giả định này không phải số liệu sử dụng thực tế.
 
-Môi trường dự án từng ghi nhận **AWS Budget 50 USD** với các mốc cảnh báo **10 / 25 / 40 USD**. Budget cảnh báo, không tự động vô hiệu hóa toàn bộ dịch vụ khi vượt ngưỡng. Có thể dùng [AWS Pricing Calculator](https://calculator.aws/) và [AWS Billing & Cost Management](https://console.aws.amazon.com/billing/home) để đối chiếu dự toán với mức sử dụng thực tế.
+| Dịch vụ đã cấu hình | Ước tính (USD/tháng) |
+| --- | ---: |
+| Amazon CloudFront | 1,32 |
+| AWS Lambda | 0,42 |
+| Amazon S3 | 0,26 |
+| Amazon API Gateway | 0,13 |
+| Amazon SES | 0,10 |
+| Amazon DynamoDB | 0,02 |
+| **Tổng cộng (6 dịch vụ)** | **2,25** |
+
+![Bảng dự toán AWS Pricing Calculator cho Cloud Library, đã ẩn cột số tài khoản AWS.](/images/5-Workshop/minh-chung-final/A18-pricing-calculator-cloud-library.png)
+
+*AWS Pricing Calculator: chi phí ước tính 2,25 USD/tháng theo giả định sử dụng. Ảnh đã được ẩn thông tin tài khoản trước khi công khai.*
+
+**Phạm vi chưa tính:** Amazon Cognito vẫn có dòng `Configure` trong ảnh; CloudWatch, EventBridge Scheduler, Secrets Manager và Google Gemini cũng chưa được tính vào 2,25 USD. Đây **không phải** tổng hóa đơn thực tế hoặc cam kết rằng toàn bộ hệ thống chỉ tốn 2,25 USD/tháng.
+
+Môi trường dự án đã ghi nhận **AWS Budget 50 USD** với các mốc cảnh báo **10 / 25 / 40 USD**. Budget giúp theo dõi nhưng **không tự dừng tài nguyên AWS** khi vượt ngưỡng. Cần đối chiếu số Calculator với [AWS Billing & Cost Management](https://console.aws.amazon.com/billing/home) vì chi phí thực tế và tác động của AWS Credits/Free Tier có thể khác.
 
 ![AWS Budget 50 USD: chi phí ghi nhận 0,21 USD và dự báo 0,89 USD tại ngày 29/11/2026.](/images/5-Workshop/minh-chung-final/A17-budget-50.png)
 

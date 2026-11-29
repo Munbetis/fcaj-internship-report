@@ -85,9 +85,25 @@ Security responsibilities are split between **Cognito for app users**, **IAM for
 
 ## 5. Estimating and controlling cost
 
-Costs to monitor include CloudFront, S3 storage and requests, DynamoDB, Lambda, API Gateway, Cognito, CloudWatch and Gemini usage. SES/EventBridge costs depend on actual use. Estimate with explicit assumptions about users, page views, files, API calls and AI requests rather than inventing a fixed monthly cost.
+The team used the [AWS Pricing Calculator](https://calculator.aws/) to build a **demo-scale scenario estimate**, assuming 100,000 API/Lambda requests, 10 GB of S3 storage, 10 GB of CloudFront data transfer, and 1,000 SES emails per month. These values are **hypothetical**, not measured usage.
 
-Project notes previously documented an **AWS Budget of USD 50** with alerts at **USD 10 / 25 / 40**. A budget alert does not automatically shut down all services. Compare an [AWS Pricing Calculator](https://calculator.aws/) estimate with [AWS Billing & Cost Management](https://console.aws.amazon.com/billing/home) usage.
+| Configured service | Estimate (USD/month) |
+| --- | ---: |
+| Amazon CloudFront | 1.32 |
+| AWS Lambda | 0.42 |
+| Amazon S3 | 0.26 |
+| Amazon API Gateway | 0.13 |
+| Amazon SES | 0.10 |
+| Amazon DynamoDB | 0.02 |
+| **Total (six services)** | **2.25** |
+
+![Cloud Library AWS Pricing Calculator estimate with AWS account information removed.](/images/5-Workshop/minh-chung-final/A18-pricing-calculator-cloud-library.png)
+
+*AWS Pricing Calculator evidence: estimated USD 2.25/month for the stated assumptions. The AWS account column has been removed for public sharing.*
+
+**Not included:** Amazon Cognito remains in **`Configure`** state in the image. CloudWatch, EventBridge Scheduler, Secrets Manager and Google Gemini usage are also not included in USD 2.25. This amount is **not** the actual cloud bill or a claim that the complete system costs only USD 2.25/month.
+
+The project documented an **AWS Budget of USD 50** with alerts at **USD 10 / 25 / 40**. Budget alerts **do not automatically shut down AWS resources**. Calculator estimates should be compared with [AWS Billing & Cost Management](https://console.aws.amazon.com/billing/home) as actual consumption and AWS Credits/Free Tier may differ.
 
 ![USD 50 AWS Budget: USD 0.21 recorded and USD 0.89 forecast on 29 Nov 2026.](/images/5-Workshop/minh-chung-final/A17-budget-50.png)
 

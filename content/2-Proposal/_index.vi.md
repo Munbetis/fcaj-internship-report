@@ -127,7 +127,25 @@ Nhóm thực tập nhận hướng dẫn đăng ký **AWS Credits trị giá 200
 
 Theo ảnh AWS Budgets ngày **29/11/2026**, nhóm đã tạo ngân sách **`CloudLibrary-Total-50USD`** với hạn mức **50 USD**, giai đoạn **22/11–22/12/2026**. Giao diện ghi nhận **0,21 USD** chi phí tính theo ngân sách và mức dự báo **0,89 USD** tại thời điểm chụp. Đây là số liệu theo AWS Budget trong kỳ, không phải tổng chi phí đã quyết toán của toàn bộ dự án. Thông báo email của Budget hiển thị **0/1 địa chỉ đã xác minh**, cần xác minh người nhận để nhận cảnh báo.
 
-Những nhóm chi phí cần theo dõi gồm lưu trữ và yêu cầu S3, dung lượng/đọc ghi DynamoDB, dịch vụ xác thực Cognito, backend/API, CloudFront, email/tự động hóa và giám sát. Không đưa ra con số chi phí tháng cụ thể khi chưa có kết quả Calculator hoặc Billing tương ứng.
+#### Kết quả dự toán từ AWS Pricing Calculator
+
+Nhóm lập dự toán với quy mô demo và số lượng yêu cầu **giả định theo tháng**. Ảnh Calculator ghi nhận sáu dịch vụ đã được tính thành công:
+
+| Dịch vụ | Giả định sử dụng chính | Chi phí dự toán (USD/tháng) |
+| --- | --- | ---: |
+| Amazon CloudFront | 10 GB dữ liệu truyền ra, 100.000 yêu cầu HTTPS | 1,32 |
+| AWS Lambda | 100.000 yêu cầu, 30.000 GB-giây | 0,42 |
+| Amazon S3 | 10 GB lưu trữ, yêu cầu PUT/GET theo giả định | 0,26 |
+| Amazon API Gateway | 100.000 yêu cầu HTTP API | 0,13 |
+| Amazon SES | 1.000 email gửi | 0,10 |
+| Amazon DynamoDB | 1 GB dữ liệu, đọc/ghi theo giả định | 0,02 |
+| **Tổng cho sáu dịch vụ** | | **2,25** |
+
+![Ảnh AWS Pricing Calculator: sáu dịch vụ và chi phí ước tính của Cloud Library, đã ẩn cột tài khoản.](/images/5-Workshop/minh-chung-final/A18-pricing-calculator-cloud-library.png)
+
+*Minh chứng AWS Pricing Calculator ngày 29/11/2026. Cột số tài khoản AWS đã được ẩn trước khi đăng công khai.*
+
+**Giới hạn của dự toán:** 2,25 USD/tháng chỉ là **chi phí ước tính theo cấu hình nhập vào Calculator**, không phải hóa đơn AWS và không đồng nghĩa tổng chi phí vận hành toàn hệ thống. Dòng Amazon Cognito trong ảnh còn ở trạng thái **`Configure`** nên chưa được tính thành công. CloudWatch, EventBridge Scheduler, AWS Secrets Manager và chi phí sử dụng Google Gemini cũng chưa được cộng vào tổng này. Chi phí thực tế có thể khác do lượng dùng, ưu đãi, Free Tier và AWS Credits. Mức Budget 50 USD là hạn mức theo dõi/cảnh báo, **không tự động chặn phát sinh phí**.
 
 #### Các biện pháp kiểm soát chi phí
 
