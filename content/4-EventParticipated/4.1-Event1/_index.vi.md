@@ -10,11 +10,11 @@ pre: " <b> 4.1. </b> "
 
 ### 1. Thông tin sự kiện
 
-* **Tên sự kiện:** BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
-* **Ngày tham gia:** 26/09/2026
-* **Địa điểm:** Văn phòng AWS Việt Nam, TP. Hồ Chí Minh
-* **Đơn vị tổ chức và đồng hành:** AWS Study Group VN và CMC Global
-* **Vai trò:** Người tham dự
+* Tên sự kiện: BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
+* Ngày tham gia: 26/09/2026
+* Địa điểm: Văn phòng AWS Việt Nam, TP. Hồ Chí Minh
+* Đơn vị tổ chức và đồng hành: AWS Study Group VN và CMC Global
+* Vai trò: Người tham dự
 
 ### 2. Mục đích tham gia
 
@@ -24,17 +24,17 @@ Tôi tham gia sự kiện để tìm hiểu các hoạt động của cộng đ�
 
 #### Khởi động FCAJ Buildrathon 2026 Season 01
 
-Ngày 26/09/2026, AWS Study Group VN tổ chức buổi khởi động **FCAJ Buildrathon 2026 Season 01** tại văn phòng AWS Việt Nam. Theo bài tổng kết của ban tổ chức, sự kiện thu hút hơn 300 người tham dự và mở đầu cho chương trình thực hành về Cloud và AI.
+Ngày 26/09/2026, AWS Study Group VN tổ chức buổi khởi động FCAJ Buildrathon 2026 Season 01 tại văn phòng AWS Việt Nam. Theo bài tổng kết của ban tổ chức, sự kiện thu hút hơn 300 người tham dự và mở đầu cho chương trình thực hành về Cloud và AI.
 
 #### Talkshow "The Thinking Behind Building The Bot"
 
-Điểm nhấn được giới thiệu trong bài tổng kết là buổi talkshow phối hợp với **CMC Global** về tư duy xây dựng AI Agent. Nội dung tập trung vào cách tiếp cận kiến trúc cho một bot, những vấn đề cần cân nhắc khi tối ưu AI Agent trong môi trường doanh nghiệp và các thử thách liên quan đến lập trình, xử lý bài toán thực tế.
+Điểm nhấn được giới thiệu trong bài tổng kết là buổi talkshow phối hợp với CMC Global về tư duy xây dựng AI Agent. Nội dung tập trung vào cách tiếp cận kiến trúc cho một bot, những vấn đề cần cân nhắc khi tối ưu AI Agent trong môi trường doanh nghiệp và các thử thách liên quan đến lập trình, xử lý bài toán thực tế.
 
 Những chủ đề này cho thấy việc phát triển một giải pháp AI không chỉ dừng ở viết mã mà còn cần hiểu bài toán, thiết kế hệ thống và đánh giá cách giải pháp vận hành trong bối cảnh sử dụng cụ thể.
 
 #### Kết nối và định hướng nghề nghiệp
 
-Theo thông tin từ đơn vị tổ chức, chương trình còn có hoạt động giao lưu và tư vấn nghề nghiệp với đại diện tuyển dụng của **CMC Global**. Đây là một phần bổ trợ cho các nội dung kỹ thuật, giúp người tham dự biết thêm về nhu cầu tuyển dụng và môi trường làm việc trong ngành công nghệ.
+Theo thông tin từ đơn vị tổ chức, chương trình còn có hoạt động giao lưu và tư vấn nghề nghiệp với đại diện tuyển dụng của CMC Global. Đây là một phần bổ trợ cho các nội dung kỹ thuật, giúp người tham dự biết thêm về nhu cầu tuyển dụng và môi trường làm việc trong ngành công nghệ.
 
 ### 4. Kiến thức và giá trị đạt được
 

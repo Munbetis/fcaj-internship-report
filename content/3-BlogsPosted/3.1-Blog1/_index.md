@@ -8,10 +8,10 @@ pre: " <b> 3.1. </b> "
 
 # Amazon DynamoDB and Its Application in the Cloud Library Management System
 
-**Prepared with Quang Vỹ.**  
+Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/19uBdTjbJs/)
 
-During my internship in the First Cloud AI Journey (FCAJ) program, I explored AWS services while working on the team project **Cloud Library Management System**, particularly its database component. Coming from a background in relational databases, I found that designing and retrieving data in Amazon DynamoDB required a different way of thinking. This article brings together the concepts and practical lessons I learned.
+During my internship in the First Cloud AI Journey (FCAJ) program, I explored AWS services while working on the team project Cloud Library Management System, particularly its database component. Coming from a background in relational databases, I found that designing and retrieving data in Amazon DynamoDB required a different way of thinking. This article brings together the concepts and practical lessons I learned.
 
 ## 1. Overview of Amazon DynamoDB
 
@@ -19,9 +19,9 @@ Amazon DynamoDB is a fully managed NoSQL database service provided by AWS. It su
 
 DynamoDB organizes information through three basic concepts:
 
-- **Table:** A collection of data.
-- **Item:** An individual record in a table.
-- **Attribute:** A property of an item.
+- Table: A collection of data.
+- Item: An individual record in a table.
+- Attribute: A property of an item.
 
 Every item is identified by a primary key. Depending on the design, that key may consist of a Partition Key alone, or a Partition Key combined with a Sort Key. Unlike a typical relational design, DynamoDB encourages developers to think about how the application will access information before defining its keys.
 
@@ -29,7 +29,7 @@ Every item is identified by a primary key. Depending on the design, that key may
 
 Cloud Library is a team project to develop an online library management system. It helps readers find books, read online, and manage information associated with a library. Its features include book management, user accounts, favorites, and submissions from authors.
 
-The project uses several AWS services. **Amazon Cognito** handles user authentication, while **Amazon DynamoDB** stores application and business data. My own work focused on organizing the data and testing database operations.
+The project uses several AWS services. Amazon Cognito handles user authentication, while Amazon DynamoDB stores application and business data. My own work focused on organizing the data and testing database operations.
 
 ![Cloud Library book catalog](/images/3-Blogs/Blogs1/blog1_image1.png)
 
@@ -59,9 +59,9 @@ The choice of Partition Key and Sort Key directly affects how data is organized 
 
 DynamoDB provides several ways to access data:
 
-- **GetItem** retrieves one item when its complete key is known.
-- **Query** retrieves items using key conditions.
-- **Scan** reads through data in a table or index and can consume considerable capacity if used unnecessarily.
+- GetItem retrieves one item when its complete key is known.
+- Query retrieves items using key conditions.
+- Scan reads through data in a table or index and can consume considerable capacity if used unnecessarily.
 
 For example, retrieving a book by its ID is generally better handled by a key-based access pattern than by scanning a whole table and filtering the result.
 

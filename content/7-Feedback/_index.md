@@ -10,7 +10,7 @@ pre: " <b> 7. </b> "
 
 ## Introduction
 
-During my internship in the **First Cloud AI Journey (FCAJ)** program, I have had opportunities to explore new concepts in cloud computing, learn about Amazon Web Services (AWS), and apply my knowledge to hands-on exercises and research projects.
+During my internship in the First Cloud AI Journey (FCAJ) program, I have had opportunities to explore new concepts in cloud computing, learn about Amazon Web Services (AWS), and apply my knowledge to hands-on exercises and research projects.
 
 In addition to developing technical knowledge, the program has helped me improve my ability to conduct independent research, solve problems, manage my work, and present what I have learned.
 
@@ -48,7 +48,7 @@ In my opinion, the FCAJ program is closely related to Information Technology whi
 
 During the internship, I have studied AWS services such as Amazon DynamoDB, AWS Lambda, Amazon API Gateway, and Amazon S3. These technologies are connected to academic subjects including databases, programming, system design, and application development.
 
-In particular, while researching the **Cloud Library Management System** project, I have had the opportunity to explore how multiple AWS services can be combined to design the architecture of a library management application.
+In particular, while researching the Cloud Library Management System project, I have had the opportunity to explore how multiple AWS services can be combined to design the architecture of a library management application.
 
 Through this process, I have realized that application development involves more than writing source code. It also requires making decisions about service selection, data organization, security, scalability, and operating costs.
 
@@ -60,9 +60,9 @@ This is one of the aspects I value most about participating in FCAJ.
 
 In terms of technical knowledge, I have had opportunities to learn more about cloud computing and Serverless architecture on AWS.
 
-While studying **Amazon DynamoDB**, I explored NoSQL data organization, key design, and database operations. Practicing with book-related data also helped me better understand how these concepts could be applied to the Cloud Library project.
+While studying Amazon DynamoDB, I explored NoSQL data organization, key design, and database operations. Practicing with book-related data also helped me better understand how these concepts could be applied to the Cloud Library project.
 
-In addition, while preparing technical blog posts, I researched **AWS Cost Optimization**, cost monitoring tools, and **Amazon Bedrock Knowledge Bases with Retrieval-Augmented Generation (RAG)**.
+In addition, while preparing technical blog posts, I researched AWS Cost Optimization, cost monitoring tools, and Amazon Bedrock Knowledge Bases with Retrieval-Augmented Generation (RAG).
 
 Beyond technical knowledge, the program has helped me develop skills such as:
 
@@ -152,19 +152,19 @@ I believe it is a suitable experience for students who are willing to dedicate t
 
 Based on my experience participating in the program, I would like to provide several suggestions.
 
-**First, provide a stage-based hands-on learning roadmap.**
+First, provide a stage-based hands-on learning roadmap.
 
 A roadmap with smaller objectives and clearly defined expected outcomes would make it easier for new interns to track their progress.
 
-**Second, increase practical guidance and technical Q&A sessions.**
+Second, increase practical guidance and technical Q&A sessions.
 
 In particular, discussions about common AWS configuration errors, IAM permissions, and service integrations would help students save time during the learning process.
 
-**Third, provide additional guidance on AWS cost management.**
+Third, provide additional guidance on AWS cost management.
 
 This is important so that interns can practice more confidently, understand how to configure budget alerts, and review resources after completing exercises.
 
-**Fourth, create more opportunities for interns to exchange knowledge and experiences.**
+Fourth, create more opportunities for interns to exchange knowledge and experiences.
 
 Knowledge-sharing sessions, progress presentations, and technical discussions would help participants learn from different approaches to problem-solving.
 

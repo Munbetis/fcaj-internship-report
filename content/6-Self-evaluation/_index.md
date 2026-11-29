@@ -10,13 +10,13 @@ pre: " <b> 6. </b> "
 
 ## 1. Introduction
 
-During my participation in the **First Cloud AI Journey (FCAJ)** internship program, I have had the opportunity to explore cloud computing technologies through the Amazon Web Services (AWS) ecosystem.
+During my participation in the First Cloud AI Journey (FCAJ) internship program, I have had the opportunity to explore cloud computing technologies through the Amazon Web Services (AWS) ecosystem.
 
 Research activities, hands-on exercises, and report preparation have helped me apply the knowledge acquired at university to the study of practical technology solutions.
 
 In particular, I have focused on researching services such as Amazon DynamoDB, AWS Lambda, Amazon API Gateway, and Amazon S3, while also exploring Serverless architecture and the application of AWS in library management systems.
 
-In the **Cloud Library Management System** team project, I was responsible for data design and management, and participated in AWS storage and authentication integration, source code integration, testing, troubleshooting and deployment updates. I also co-authored four technical blog posts about Amazon DynamoDB, Amazon Cognito, Amazon S3, and AWS Amplify. The Amplify post documents a learning topic; Amplify was not used to deploy the final Cloud Library application.
+In the Cloud Library Management System team project, I was responsible for data design and management, and participated in AWS storage and authentication integration, source code integration, testing, troubleshooting and deployment updates. I also co-authored four technical blog posts about Amazon DynamoDB, Amazon Cognito, Amazon S3, and AWS Amplify. The Amplify post documents a learning topic; Amplify was not used to deploy the final Cloud Library application.
 
 Through these activities, I have gradually improved my technical knowledge, independent learning ability, problem-solving skills, and sense of responsibility.
 
@@ -93,7 +93,7 @@ Although I have explored several AWS services and practiced database operations,
 
 In particular, I need to strengthen my ability to integrate multiple AWS services into a complete system, understand security mechanisms, and troubleshoot issues during deployment.
 
-**Improvement Plan:**
+Improvement Plan:
 
 - Continue practicing with AWS services I have studied.
 - Read more official technical documentation.
@@ -106,7 +106,7 @@ I recognize that I need to improve my ability to present information in a concis
 
 When explaining technical concepts, I especially need to practice using accurate terminology and communicating ideas in ways that are easy for others to understand.
 
-**Improvement Plan:**
+Improvement Plan:
 
 - Participate more actively in discussions.
 - Practice presenting technical topics I have learned.
@@ -119,7 +119,7 @@ While researching the Cloud Library Management System project, I have recognized
 
 I need to continue improving how I communicate progress, coordinate implementation approaches, and collaborate when my work depends on other components.
 
-**Improvement Plan:**
+Improvement Plan:
 
 - Establish clear objectives and responsibilities before starting tasks.
 - Provide regular progress updates.
@@ -132,7 +132,7 @@ When encountering technical errors or unfamiliar issues, I sometimes need additi
 
 Therefore, I would like to improve my ability to analyze problems systematically instead of trying multiple approaches without understanding the underlying cause.
 
-**Improvement Plan:**
+Improvement Plan:
 
 - Carefully review error messages and relevant documentation.
 - Divide complex problems into smaller tasks.
@@ -146,7 +146,7 @@ During the internship, I need to balance learning AWS, completing hands-on exerc
 
 Because multiple tasks must be handled simultaneously, I recognize the need for more detailed planning to monitor my progress effectively.
 
-**Improvement Plan:**
+Improvement Plan:
 
 - Create weekly work plans.
 - Prioritize tasks based on importance and deadlines.
@@ -158,7 +158,7 @@ Because multiple tasks must be handled simultaneously, I recognize the need for 
 
 ## 5. Overall Assessment
 
-Based on my learning progress and the activities completed during the current stage of the internship, I assess my overall performance as **Fair**.
+Based on my learning progress and the activities completed during the current stage of the internship, I assess my overall performance as Fair.
 
 I believe that I have demonstrated a willingness to learn, a positive attitude, and a proactive approach to researching AWS technologies.
 

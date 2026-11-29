@@ -8,7 +8,7 @@ pre: " <b> 3.3. </b> "
 
 # Tìm hiểu Amazon S3 và ứng dụng lưu trữ tài liệu, hình ảnh sách trong Cloud Library Management System
 
-**Bài viết chia sẻ cùng Quang Vỹ.**  
+Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/1CTBjdrLNu/)
 
 Trong quá trình phát triển dự án Cloud Library Management System, bên cạnh việc quản lý thông tin sách và tài khoản người dùng, nhóm mình còn cần giải quyết vấn đề lưu trữ các tài liệu và hình ảnh phục vụ chức năng đọc sách trực tuyến.

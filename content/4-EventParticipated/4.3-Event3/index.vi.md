@@ -10,12 +10,12 @@ pre: " <b> 4.3. </b> "
 
 ### 1. Thông tin sự kiện
 
-* **Tên sự kiện:** FIRESIDE CHAT WITH DR. WERNER VOGELS: NAVIGATING THE FUTURE OF CLOUD IN VIETNAM
-* **Ngày tham gia:** 02/10/2026
-* **Khung giờ theo thông báo:** 08:30–12:00
-* **Địa điểm:** Bitexco Financial Tower, TP. Hồ Chí Minh
-* **Diễn giả:** Dr. Werner Vogels, Phó Chủ tịch và Giám đốc Công nghệ (CTO) của Amazon
-* **Vai trò:** Người tham dự
+* Tên sự kiện: FIRESIDE CHAT WITH DR. WERNER VOGELS: NAVIGATING THE FUTURE OF CLOUD IN VIETNAM
+* Ngày tham gia: 02/10/2026
+* Khung giờ theo thông báo: 08:30–12:00
+* Địa điểm: Bitexco Financial Tower, TP. Hồ Chí Minh
+* Diễn giả: Dr. Werner Vogels, Phó Chủ tịch và Giám đốc Công nghệ (CTO) của Amazon
+* Vai trò: Người tham dự
 
 ### 2. Mục đích tham gia
 
@@ -25,7 +25,7 @@ Tôi tham gia buổi trò chuyện nhằm tìm hiểu thêm về điện toán �
 
 #### Buổi trò chuyện với Dr. Werner Vogels
 
-Sự kiện **"Navigating the Future of Cloud in Vietnam"** được giới thiệu là buổi Fireside Chat cùng Dr. Werner Vogels. Theo bài đăng trước sự kiện, nội dung dự kiến đề cập đến đổi mới sáng tạo trên nền tảng điện toán đám mây, xu hướng phát triển AI và bức tranh công nghệ đang tác động đến doanh nghiệp và xã hội tại Việt Nam.
+Sự kiện "Navigating the Future of Cloud in Vietnam" được giới thiệu là buổi Fireside Chat cùng Dr. Werner Vogels. Theo bài đăng trước sự kiện, nội dung dự kiến đề cập đến đổi mới sáng tạo trên nền tảng điện toán đám mây, xu hướng phát triển AI và bức tranh công nghệ đang tác động đến doanh nghiệp và xã hội tại Việt Nam.
 
 Bài chia sẻ sau sự kiện cũng xác nhận Dr. Werner Vogels đã đến văn phòng AWS và có buổi gặp gỡ, chia sẻ với cộng đồng công nghệ. Bài tổng kết không ghi lại đầy đủ từng câu hỏi hoặc nội dung phát biểu, vì vậy tôi không trình bày những phát ngôn cụ thể không có trong nguồn.
 
@@ -35,7 +35,7 @@ Các chủ đề được công bố cho buổi trò chuyện giúp tôi nhìn n
 
 #### Tinh thần "Now go build"
 
-Trong bài giới thiệu về Dr. Werner Vogels, thông điệp **"Now go build"** được nhắc đến như một tinh thần khuyến khích cộng đồng chủ động xây dựng sản phẩm và thử nghiệm ý tưởng. Tôi xem đây là lời nhắc về giá trị của việc thực hành, đặc biệt khi đang tham gia một dự án nhóm có ứng dụng AWS.
+Trong bài giới thiệu về Dr. Werner Vogels, thông điệp "Now go build" được nhắc đến như một tinh thần khuyến khích cộng đồng chủ động xây dựng sản phẩm và thử nghiệm ý tưởng. Tôi xem đây là lời nhắc về giá trị của việc thực hành, đặc biệt khi đang tham gia một dự án nhóm có ứng dụng AWS.
 
 ### 4. Kiến thức và giá trị đạt được
 

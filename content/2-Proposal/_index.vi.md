@@ -12,13 +12,13 @@ pre: " <b> 2. </b> "
 
 ### 1. Tóm tắt điều hành
 
-**Cloud Library Management System** là dự án nhóm được đề xuất và phát triển trong chương trình thực tập First Cloud AI Journey (FCAJ). Hệ thống hướng đến việc kết hợp quản lý sách vật lý với thư viện số, cho phép độc giả tìm kiếm và đọc sách trên website, đồng thời cung cấp công cụ nghiệp vụ cho tác giả, thủ thư và quản trị viên.
+Cloud Library Management System là dự án nhóm được đề xuất và phát triển trong chương trình thực tập First Cloud AI Journey (FCAJ). Hệ thống hướng đến việc kết hợp quản lý sách vật lý với thư viện số, cho phép độc giả tìm kiếm và đọc sách trên website, đồng thời cung cấp công cụ nghiệp vụ cho tác giả, thủ thư và quản trị viên.
 
-Đề tài được nhóm thảo luận từ đầu tháng 10/2026. Trong phạm vi phân công, tôi phụ trách chính **thiết kế và quản lý dữ liệu**, bao gồm xác định yêu cầu, chuẩn bị và kiểm tra dữ liệu sách, thử nghiệm dữ liệu cục bộ và tổ chức dữ liệu nghiệp vụ trên Amazon DynamoDB. Tôi đồng thời tham gia tích hợp các dịch vụ lưu trữ và xác thực AWS (Amazon S3, Amazon Cognito), phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai Cloud Library. Các thành viên khác đảm nhận những phần chuyên trách về frontend, backend, kiểm thử, triển khai và trợ lý AI; các hoạt động tích hợp là kết quả phối hợp của nhóm.
+Đề tài được nhóm thảo luận từ đầu tháng 10/2026. Trong phạm vi phân công, tôi phụ trách chính thiết kế và quản lý dữ liệu, bao gồm xác định yêu cầu, chuẩn bị và kiểm tra dữ liệu sách, thử nghiệm dữ liệu cục bộ và tổ chức dữ liệu nghiệp vụ trên Amazon DynamoDB. Tôi đồng thời tham gia tích hợp các dịch vụ lưu trữ và xác thực AWS (Amazon S3, Amazon Cognito), phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai Cloud Library. Các thành viên khác đảm nhận những phần chuyên trách về frontend, backend, kiểm thử, triển khai và trợ lý AI; các hoạt động tích hợp là kết quả phối hợp của nhóm.
 
-Giải pháp sử dụng **React/Vite** cho giao diện; **Node.js** cho xử lý nghiệp vụ; **Amazon Cognito** cho đăng ký, xác thực email và đăng nhập; **Amazon DynamoDB** cho dữ liệu nghiệp vụ; và **Amazon S3** cho tệp nội dung số. Nhóm tìm hiểu và sử dụng AWS CLI cùng CloudFormation trong phương án triển khai. Ở bản `final` (29/11/2026), website đã có địa chỉ CloudFront công khai và stack `cloud-library` được ghi nhận ở trạng thái `UPDATE_COMPLETE`. API được triển khai qua API Gateway và Lambda; khóa của trợ lý Google Gemini được quản lý phía máy chủ bằng AWS Secrets Manager. Đây là kết quả tích hợp chung của nhóm, không phải phần việc Database cá nhân.
+Giải pháp sử dụng React/Vite cho giao diện; Node.js cho xử lý nghiệp vụ; Amazon Cognito cho đăng ký, xác thực email và đăng nhập; Amazon DynamoDB cho dữ liệu nghiệp vụ; và Amazon S3 cho tệp nội dung số. Nhóm tìm hiểu và sử dụng AWS CLI cùng CloudFormation trong phương án triển khai. Ở bản `final` (29/11/2026), website đã có địa chỉ CloudFront công khai và stack `cloud-library` được ghi nhận ở trạng thái `UPDATE_COMPLETE`. API được triển khai qua API Gateway và Lambda; khóa của trợ lý Google Gemini được quản lý phía máy chủ bằng AWS Secrets Manager. Đây là kết quả tích hợp chung của nhóm, không phải phần việc Database cá nhân.
 
-**Kho mã nguồn nhóm:** [Cloud Library Management System, nhánh `final`](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final) · **Website:** [Cloud Library trên CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/). Phần minh chứng Database của tôi được đối chiếu với dữ liệu và mã nguồn trên nhánh `final`.
+Kho mã nguồn nhóm: [Cloud Library Management System, nhánh `final`](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final) · Website: [Cloud Library trên CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/). Phần minh chứng Database của tôi được đối chiếu với dữ liệu và mã nguồn trên nhánh `final`.
 
 ### 2. Tuyên bố vấn đề
 
@@ -30,7 +30,7 @@ Bên cạnh đó, độc giả, tác giả, thủ thư và quản trị viên kh
 
 #### Giải pháp
 
-Nhóm đề xuất website Cloud Library với bốn vai trò tài khoản chính: **Reader, Author, Librarian, Admin**; khách chưa đăng nhập có thể xem nội dung công khai theo chính sách hệ thống. Các phân hệ đề xuất gồm:
+Nhóm đề xuất website Cloud Library với bốn vai trò tài khoản chính: Reader, Author, Librarian, Admin; khách chưa đăng nhập có thể xem nội dung công khai theo chính sách hệ thống. Các phân hệ đề xuất gồm:
 
 - Tra cứu sách, lọc thể loại, xem chi tiết sách và thông tin tác giả.
 - Đọc tài liệu trực tuyến theo chương hoặc PDF, lưu sách yêu thích và tiến độ đọc.
@@ -43,7 +43,7 @@ Thông tin nghiệp vụ được lưu trong DynamoDB; ảnh bìa, PDF và nội
 
 #### Lợi ích và hoàn vốn đầu tư (ROI)
 
-Giải pháp hướng tới giảm thao tác đối chiếu thủ công, cải thiện khả năng tra cứu, tổ chức dữ liệu có hệ thống và rèn luyện kỹ năng tích hợp dịch vụ đám mây của nhóm. Đây là đề tài thực hành, **chưa có số liệu định lượng về tiết kiệm thời gian hoặc doanh thu** để tính ROI. Việc đánh giá chi phí và lợi ích sẽ dựa trên số liệu vận hành, phạm vi kiểm thử và khối lượng truy cập thực tế.
+Giải pháp hướng tới giảm thao tác đối chiếu thủ công, cải thiện khả năng tra cứu, tổ chức dữ liệu có hệ thống và rèn luyện kỹ năng tích hợp dịch vụ đám mây của nhóm. Đây là đề tài thực hành, chưa có số liệu định lượng về tiết kiệm thời gian hoặc doanh thu để tính ROI. Việc đánh giá chi phí và lợi ích sẽ dựa trên số liệu vận hành, phạm vi kiểm thử và khối lượng truy cập thực tế.
 
 ### 3. Kiến trúc giải pháp
 
@@ -71,18 +71,18 @@ Sơ đồ thể hiện kiến trúc triển khai theo nhánh `final` với Cloud
 
 #### Thiết kế thành phần
 
-- **Giao diện:** React/Vite hiển thị danh mục, khu vực đọc sách, yêu thích, quản lý và tác giả.
-- **Xác thực:** Cognito User Pool nhận yêu cầu đăng ký, xác minh email và đăng nhập.
-- **Backend:** Node.js xử lý các yêu cầu sách, quản lý tài khoản, mượn trả, bản thảo và phân quyền.
-- **Database:** DynamoDB lưu dữ liệu có cấu trúc phục vụ truy vấn nghiệp vụ.
-- **Storage:** S3 lưu Object và được truy xuất theo chính sách truy cập phù hợp.
-- **Nguồn nội dung:** Standard Ebooks được nhóm lựa chọn làm nguồn ấn bản công cộng phục vụ danh mục sách tiếng Anh, bên cạnh các tác phẩm do tác giả gửi.
+- Giao diện: React/Vite hiển thị danh mục, khu vực đọc sách, yêu thích, quản lý và tác giả.
+- Xác thực: Cognito User Pool nhận yêu cầu đăng ký, xác minh email và đăng nhập.
+- Backend: Node.js xử lý các yêu cầu sách, quản lý tài khoản, mượn trả, bản thảo và phân quyền.
+- Database: DynamoDB lưu dữ liệu có cấu trúc phục vụ truy vấn nghiệp vụ.
+- Storage: S3 lưu Object và được truy xuất theo chính sách truy cập phù hợp.
+- Nguồn nội dung: Standard Ebooks được nhóm lựa chọn làm nguồn ấn bản công cộng phục vụ danh mục sách tiếng Anh, bên cạnh các tác phẩm do tác giả gửi.
 
 #### Thiết kế cơ sở dữ liệu với Amazon DynamoDB
 
-Trong giai đoạn đầu, tôi chuẩn bị dữ liệu mẫu bằng JSON và Node.js, sau đó thử nghiệm thao tác CRUD với DynamoDB Local. Đến ngày **11/11/2026**, nhóm thiết lập bảng **`CloudLibraryWorkspace`** tại Region `ap-southeast-1`, sử dụng khóa chuỗi **`PK`** (Partition Key) và **`SK`** (Sort Key).
+Trong giai đoạn đầu, tôi chuẩn bị dữ liệu mẫu bằng JSON và Node.js, sau đó thử nghiệm thao tác CRUD với DynamoDB Local. Đến ngày 11/11/2026, nhóm thiết lập bảng `CloudLibraryWorkspace` tại Region `ap-southeast-1`, sử dụng khóa chuỗi `PK` (Partition Key) và `SK` (Sort Key).
 
-Ngày **29/11/2026**, truy vấn tại AWS Console với `PK = LIBRARY` và điều kiện `SK` bắt đầu bằng `books#` đã trả về **16 Item sách** (gồm cả sách lưu trữ/ẩn), trong đó có các đầu sách từ Standard Ebooks. Bảng có trạng thái Active, Capacity mode On-demand và tổng số Item ước tính hiển thị là 834. **PITR của bảng `CloudLibraryWorkspace` đang Off** tại thời điểm chụp, nên không mô tả bảng này đã bật phục hồi theo thời điểm. Dữ liệu sách thuộc nhóm khóa `PK = LIBRARY`, với `SK` có tiền tố `books#`, ví dụ `books#aws-foundations`. Cách tổ chức này cho phép lưu những nhóm Item khác nhau trong cùng một bảng và truy vấn theo cặp khóa phù hợp. Cần tiếp tục rà soát Access Patterns, phân biệt Query với Scan, và kiểm tra tính nhất quán khi có cập nhật mượn trả hoặc thay đổi trạng thái bản thảo.
+Ngày 29/11/2026, truy vấn tại AWS Console với `PK = LIBRARY` và điều kiện `SK` bắt đầu bằng `books#` đã trả về 16 Item sách (gồm cả sách lưu trữ/ẩn), trong đó có các đầu sách từ Standard Ebooks. Bảng có trạng thái Active, Capacity mode On-demand và tổng số Item ước tính hiển thị là 834. PITR của bảng `CloudLibraryWorkspace` đang Off tại thời điểm chụp, nên không mô tả bảng này đã bật phục hồi theo thời điểm. Dữ liệu sách thuộc nhóm khóa `PK = LIBRARY`, với `SK` có tiền tố `books#`, ví dụ `books#aws-foundations`. Cách tổ chức này cho phép lưu những nhóm Item khác nhau trong cùng một bảng và truy vấn theo cặp khóa phù hợp. Cần tiếp tục rà soát Access Patterns, phân biệt Query với Scan, và kiểm tra tính nhất quán khi có cập nhật mượn trả hoặc thay đổi trạng thái bản thảo.
 
 ### 4. Triển khai kỹ thuật
 
@@ -123,13 +123,13 @@ Lộ trình được xây dựng dựa trên tiến trình ghi trong sổ nhật
 
 #### Chi phí hạ tầng
 
-Nhóm thực tập nhận hướng dẫn đăng ký **AWS Credits trị giá 200 USD**. Khoản này là giới hạn nguồn tín dụng được ghi trong nhật ký, **không phải số tiền dự án đã chi**. Để lập dự toán chính xác, cần nhập loại dịch vụ, cấu hình, số yêu cầu, dung lượng lưu trữ và lượng dữ liệu truyền qua mạng vào [AWS Pricing Calculator](https://calculator.aws/).
+Nhóm thực tập nhận hướng dẫn đăng ký AWS Credits trị giá 200 USD. Khoản này là giới hạn nguồn tín dụng được ghi trong nhật ký, không phải số tiền dự án đã chi. Để lập dự toán chính xác, cần nhập loại dịch vụ, cấu hình, số yêu cầu, dung lượng lưu trữ và lượng dữ liệu truyền qua mạng vào [AWS Pricing Calculator](https://calculator.aws/).
 
-Theo ảnh AWS Budgets ngày **29/11/2026**, nhóm đã tạo ngân sách **`CloudLibrary-Total-50USD`** với hạn mức **50 USD**, giai đoạn **22/11–22/12/2026**. Giao diện ghi nhận **0,21 USD** chi phí tính theo ngân sách và mức dự báo **0,89 USD** tại thời điểm chụp. Đây là số liệu theo AWS Budget trong kỳ, không phải tổng chi phí đã quyết toán của toàn bộ dự án. Thông báo email của Budget hiển thị **0/1 địa chỉ đã xác minh**, cần xác minh người nhận để nhận cảnh báo.
+Theo ảnh AWS Budgets ngày 29/11/2026, nhóm đã tạo ngân sách `CloudLibrary-Total-50USD` với hạn mức 50 USD, giai đoạn 22/11–22/12/2026. Giao diện ghi nhận 0,21 USD chi phí tính theo ngân sách và mức dự báo 0,89 USD tại thời điểm chụp. Đây là số liệu theo AWS Budget trong kỳ, không phải tổng chi phí đã quyết toán của toàn bộ dự án. Thông báo email của Budget hiển thị 0/1 địa chỉ đã xác minh, cần xác minh người nhận để nhận cảnh báo.
 
 #### Kết quả dự toán từ AWS Pricing Calculator
 
-Nhóm lập dự toán với quy mô demo và số lượng yêu cầu **giả định theo tháng**. Ảnh Calculator ghi nhận sáu dịch vụ đã được tính thành công:
+Nhóm lập dự toán với quy mô demo và số lượng yêu cầu giả định theo tháng. Ảnh Calculator ghi nhận sáu dịch vụ đã được tính thành công:
 
 | Dịch vụ | Giả định sử dụng chính | Chi phí dự toán (USD/tháng) |
 | --- | --- | ---: |
@@ -145,11 +145,11 @@ Nhóm lập dự toán với quy mô demo và số lượng yêu cầu **giả �
 
 *Minh chứng AWS Pricing Calculator ngày 29/11/2026. Cột số tài khoản AWS đã được ẩn trước khi đăng công khai.*
 
-**Giới hạn của dự toán:** 2,25 USD/tháng chỉ là **chi phí ước tính theo cấu hình nhập vào Calculator**, không phải hóa đơn AWS và không đồng nghĩa tổng chi phí vận hành toàn hệ thống. Dòng Amazon Cognito trong ảnh còn ở trạng thái **`Configure`** nên chưa được tính thành công. CloudWatch, EventBridge Scheduler, AWS Secrets Manager và chi phí sử dụng Google Gemini cũng chưa được cộng vào tổng này. Chi phí thực tế có thể khác do lượng dùng, ưu đãi, Free Tier và AWS Credits. Mức Budget 50 USD là hạn mức theo dõi/cảnh báo, **không tự động chặn phát sinh phí**.
+Giới hạn của dự toán: 2,25 USD/tháng chỉ là chi phí ước tính theo cấu hình nhập vào Calculator, không phải hóa đơn AWS và không đồng nghĩa tổng chi phí vận hành toàn hệ thống. Dòng Amazon Cognito trong ảnh còn ở trạng thái `Configure` nên chưa được tính thành công. CloudWatch, EventBridge Scheduler, AWS Secrets Manager và chi phí sử dụng Google Gemini cũng chưa được cộng vào tổng này. Chi phí thực tế có thể khác do lượng dùng, ưu đãi, Free Tier và AWS Credits. Mức Budget 50 USD là hạn mức theo dõi/cảnh báo, không tự động chặn phát sinh phí.
 
 #### Các biện pháp kiểm soát chi phí
 
-Thiết lập ngân sách/cảnh báo phù hợp; tránh tạo trùng tài nguyên; sử dụng cấu hình đáp ứng quy mô demo; hạn chế Scan không cần thiết trong DynamoDB; kiểm soát dung lượng S3, và dọn các tài nguyên thực nghiệm không còn sử dụng sau khi ghi hình. **Không xóa bảng hoặc bucket dùng chung của nhóm** khi thực hiện workshop hay kết thúc bài lab.
+Thiết lập ngân sách/cảnh báo phù hợp; tránh tạo trùng tài nguyên; sử dụng cấu hình đáp ứng quy mô demo; hạn chế Scan không cần thiết trong DynamoDB; kiểm soát dung lượng S3, và dọn các tài nguyên thực nghiệm không còn sử dụng sau khi ghi hình. Không xóa bảng hoặc bucket dùng chung của nhóm khi thực hiện workshop hay kết thúc bài lab.
 
 ### 7. Đánh giá rủi ro
 
@@ -186,12 +186,12 @@ Sản phẩm kỳ vọng có dữ liệu sách và tài khoản được tổ ch
 4. Đăng nhập qua Cognito rồi lưu và kiểm tra sách yêu thích sau khi đăng nhập lại.
 5. Nếu tài khoản và dữ liệu phù hợp, minh họa thêm một luồng quản lý bản thảo hoặc mượn trả.
 
-Các bước thực hành chi tiết và vị trí bổ sung **video demo** nằm ở [mục 5. Workshop](../5-workshop/).
+Các bước thực hành chi tiết và vị trí bổ sung video demo nằm ở [mục 5. Workshop](../5-workshop/).
 
 #### Giá trị dài hạn
 
 Cloud Library có thể tiếp tục phát triển tính năng báo cáo, nhắc hạn, kiểm soát bản quyền nội dung và khả năng mở rộng. Trợ lý AI do thành viên khác phụ trách đã có minh chứng Gemini trả lời câu hỏi trên website ngày 28/11/2026; chất lượng và độ chính xác tổng quát vẫn cần được đánh giá riêng. Tại thời điểm viết đề xuất, nhóm chưa có số liệu kiểm thử tải hoặc đánh giá bảo mật toàn diện để công bố kết quả vận hành ở quy mô lớn.
 
-**Cập nhật hiện trạng (29/11/2026):** Đã có website CloudFront, stack CloudFormation, dữ liệu DynamoDB, S3, Cognito, và ảnh kiểm tra giao diện nghiệp vụ. Việc gửi email SES thực tế, kiểm thử tải và đánh giá bảo mật chuyên sâu vẫn cần được nghiệm thu riêng.
+Cập nhật hiện trạng (29/11/2026): Đã có website CloudFront, stack CloudFormation, dữ liệu DynamoDB, S3, Cognito, và ảnh kiểm tra giao diện nghiệp vụ. Việc gửi email SES thực tế, kiểm thử tải và đánh giá bảo mật chuyên sâu vẫn cần được nghiệm thu riêng.
 
-**Sản phẩm bàn giao:** mã nguồn dự án, mô tả kiến trúc, mô hình dữ liệu, giao diện thử nghiệm, tài liệu kiểm thử và hướng dẫn thực hành theo Workshop.
+Sản phẩm bàn giao: mã nguồn dự án, mô tả kiến trúc, mô hình dữ liệu, giao diện thử nghiệm, tài liệu kiểm thử và hướng dẫn thực hành theo Workshop.

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Thời gian:** 09/11/2026 – 14/11/2026. **Trạng thái:** Theo nhật ký thực tập.
+Thời gian: 09/11/2026 – 14/11/2026. Trạng thái: Theo nhật ký thực tập.
 
 ### Mục tiêu tuần 8
 

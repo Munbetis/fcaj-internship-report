@@ -8,7 +8,7 @@ pre: " <b> 3.2. </b> "
 
 # Tìm hiểu Amazon Cognito và ứng dụng xác thực người dùng trong dự án Cloud Library Management System
 
-**Bài viết chia sẻ cùng Quang Vỹ.**  
+Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/1F4Kb9ockL/)
 
 Trong quá trình phát triển hệ thống Cloud Library Management System, việc xác thực và quản lý tài khoản người dùng là một trong những chức năng cần thiết. Hệ thống có nhiều nhóm người dùng như độc giả, tác giả, thủ thư và quản trị viên, vì vậy cần có cơ chế xác thực phù hợp để đảm bảo an toàn thông tin và hỗ trợ quản lý quyền truy cập.
@@ -25,9 +25,9 @@ Thay vì phải tự xây dựng toàn bộ hệ thống xác thực từ đầu
 
 Hai thành phần thường được nhắc đến trong Amazon Cognito là:
 
-- **User Pools:** Quản lý tài khoản người dùng và thực hiện xác thực.
+- User Pools: Quản lý tài khoản người dùng và thực hiện xác thực.
 
-- **Identity Pools:** Hỗ trợ cấp thông tin xác thực AWS tạm thời để ứng dụng truy cập tài nguyên AWS theo quyền được cấu hình.
+- Identity Pools: Hỗ trợ cấp thông tin xác thực AWS tạm thời để ứng dụng truy cập tài nguyên AWS theo quyền được cấu hình.
 
 Trong phạm vi dự án Cloud Library, mình tập trung tìm hiểu và sử dụng Cognito User Pools.
 

@@ -8,19 +8,19 @@ pre: " <b> 5. </b> "
 
 # Workshop: Xây dựng và triển khai Cloud Library Management System trên AWS
 
-**Cloud Library Management System** là ứng dụng quản lý thư viện và đọc sách trực tuyến, hỗ trợ độc giả, tác giả, thủ thư và quản trị viên trên cùng một hệ thống. Workshop trình bày toàn bộ quy trình từ tổ chức mã nguồn, xây dựng giao diện và API, tích hợp các dịch vụ AWS, triển khai website đến kiểm thử và vận hành.
+Cloud Library Management System là ứng dụng quản lý thư viện và đọc sách trực tuyến, hỗ trợ độc giả, tác giả, thủ thư và quản trị viên trên cùng một hệ thống. Workshop trình bày toàn bộ quy trình từ tổ chức mã nguồn, xây dựng giao diện và API, tích hợp các dịch vụ AWS, triển khai website đến kiểm thử và vận hành.
 
-Bản mã nguồn sử dụng cho Workshop là **nhánh `final`** của dự án. Ứng dụng React/Vite và backend Node.js/Express kết hợp Amazon Cognito, DynamoDB, S3, API Gateway, Lambda, CloudFront và các công cụ triển khai AWS. Trợ lý thư viện sử dụng **Google Gemini** thông qua backend, với API key được quản lý ở phía máy chủ.
+Bản mã nguồn sử dụng cho Workshop là nhánh `final` của dự án. Ứng dụng React/Vite và backend Node.js/Express kết hợp Amazon Cognito, DynamoDB, S3, API Gateway, Lambda, CloudFront và các công cụ triển khai AWS. Trợ lý thư viện sử dụng Google Gemini thông qua backend, với API key được quản lý ở phía máy chủ.
 
-- **Mã nguồn chính:** [Cloud Library Management System, nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
-- **Hướng dẫn chạy dự án:** [README.md của nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/README.md)
-- **Website được công bố:** [Cloud Library trên Amazon CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/)
+- Mã nguồn chính: [Cloud Library Management System, nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
+- Hướng dẫn chạy dự án: [README.md của nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/README.md)
+- Website được công bố: [Cloud Library trên Amazon CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/)
 
-**Đóng góp cá nhân:** Tôi phụ trách thiết kế và quản lý dữ liệu, đồng thời tham gia tích hợp các dịch vụ AWS phục vụ lưu trữ và xác thực; phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai. Workshop trình bày hệ thống chung của nhóm, không quy toàn bộ phần frontend, backend, AI hay triển khai cho một cá nhân.
+Đóng góp cá nhân: Tôi phụ trách thiết kế và quản lý dữ liệu, đồng thời tham gia tích hợp các dịch vụ AWS phục vụ lưu trữ và xác thực; phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai. Workshop trình bày hệ thống chung của nhóm, không quy toàn bộ phần frontend, backend, AI hay triển khai cho một cá nhân.
 
-Phiên bản `final` có chế độ `npm start` để mở giao diện trên máy và kết nối đến backend AWS dùng chung. Những thay đổi trên ứng dụng có thể ảnh hưởng dữ liệu thật, vì vậy Workshop phân biệt thao tác **trải nghiệm**, **phát triển** và **triển khai hạ tầng**. Các dịch vụ tùy chọn như email nhắc hạn chỉ được coi là hoàn tất khi có kiểm tra thực tế tương ứng.
+Phiên bản `final` có chế độ `npm start` để mở giao diện trên máy và kết nối đến backend AWS dùng chung. Những thay đổi trên ứng dụng có thể ảnh hưởng dữ liệu thật, vì vậy Workshop phân biệt thao tác trải nghiệm, phát triển và triển khai hạ tầng. Các dịch vụ tùy chọn như email nhắc hạn chỉ được coi là hoàn tất khi có kiểm tra thực tế tương ứng.
 
-**Minh chứng cập nhật ngày 29/11/2026:** Các hình chụp trong các trang con được lấy từ Cloud Library và AWS Console của nhóm. Thông tin tài khoản được che khi cần; trạng thái hiển thị tại thời điểm chụp không thay thế kiểm thử vận hành liên tục.
+Minh chứng cập nhật ngày 29/11/2026: Các hình chụp trong các trang con được lấy từ Cloud Library và AWS Console của nhóm. Thông tin tài khoản được che khi cần; trạng thái hiển thị tại thời điểm chụp không thay thế kiểm thử vận hành liên tục.
 
 ## Video demo dự án
 

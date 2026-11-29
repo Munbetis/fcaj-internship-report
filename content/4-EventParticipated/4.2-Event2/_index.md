@@ -10,11 +10,11 @@ pre: " <b> 4.2. </b> "
 
 ### 1. Event Information
 
-* **Event name:** AWS CLOUD & AI DAY VIETNAM 2026 - WATCH PARTY
-* **Date:** September 29, 2026
-* **Format:** Watch Party for the main event in Hanoi
-* **Location:** AWS Office, Ho Chi Minh City
-* **Role:** Attendee
+* Event name: AWS CLOUD & AI DAY VIETNAM 2026 - WATCH PARTY
+* Date: September 29, 2026
+* Format: Watch Party for the main event in Hanoi
+* Location: AWS Office, Ho Chi Minh City
+* Role: Attendee
 
 ### 2. Purpose of Participation
 
@@ -24,13 +24,13 @@ I joined the Watch Party to learn more about cloud computing, artificial intelli
 
 #### Following AWS Cloud & AI Day Vietnam 2026
 
-The Ho Chi Minh City Watch Party was arranged so that technology community members in southern Vietnam could follow **AWS Cloud & AI Day Vietnam 2026**, whose main event took place in Hanoi.
+The Ho Chi Minh City Watch Party was arranged so that technology community members in southern Vietnam could follow AWS Cloud & AI Day Vietnam 2026, whose main event took place in Hanoi.
 
-According to the event announcement, the program included keynotes from AWS leaders and customers on **Agentic AI** and its role in business modernization and transformation. These were topics listed in the published agenda before the event.
+According to the event announcement, the program included keynotes from AWS leaders and customers on Agentic AI and its role in business modernization and transformation. These were topics listed in the published agenda before the event.
 
 #### "Builders x AI" Track
 
-The announcement also highlighted a **"Builders x AI"** track, focusing on practical themes and the development of AI-based solutions. This encouraged me to explore how software development, AI, and cloud infrastructure can be combined in real applications.
+The announcement also highlighted a "Builders x AI" track, focusing on practical themes and the development of AI-based solutions. This encouraged me to explore how software development, AI, and cloud infrastructure can be combined in real applications.
 
 #### Community Networking
 
@@ -38,7 +38,7 @@ In addition to the streamed program, the Watch Party announcement described netw
 
 ### 4. Knowledge and Benefits Gained
 
-The event introduced me to topics such as **Agentic AI**, system modernization, and business use cases for Cloud and AI. These subjects complemented my AWS studies and helped me see cloud services in a broader application context.
+The event introduced me to topics such as Agentic AI, system modernization, and business use cases for Cloud and AI. These subjects complemented my AWS studies and helped me see cloud services in a broader application context.
 
 ### 5. Experience and Lessons Learned
 

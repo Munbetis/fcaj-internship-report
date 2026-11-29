@@ -10,11 +10,11 @@ pre: " <b> 4.2. </b> "
 
 ### 1. Thông tin sự kiện
 
-* **Tên sự kiện:** AWS CLOUD & AI DAY VIETNAM 2026 - WATCH PARTY
-* **Ngày tham gia:** 29/09/2026
-* **Hình thức:** Watch Party theo dõi sự kiện chính tại Hà Nội
-* **Địa điểm:** Văn phòng AWS, TP. Hồ Chí Minh
-* **Vai trò:** Người tham dự
+* Tên sự kiện: AWS CLOUD & AI DAY VIETNAM 2026 - WATCH PARTY
+* Ngày tham gia: 29/09/2026
+* Hình thức: Watch Party theo dõi sự kiện chính tại Hà Nội
+* Địa điểm: Văn phòng AWS, TP. Hồ Chí Minh
+* Vai trò: Người tham dự
 
 ### 2. Mục đích tham gia
 
@@ -24,13 +24,13 @@ Tôi tham gia Watch Party để tìm hiểu thêm về điện toán đám mây,
 
 #### Theo dõi AWS Cloud & AI Day Vietnam 2026
 
-Watch Party tại TP. Hồ Chí Minh được tổ chức để cộng đồng công nghệ ở khu vực phía Nam có thể cùng theo dõi chương trình **AWS Cloud & AI Day Vietnam 2026** diễn ra tại Hà Nội.
+Watch Party tại TP. Hồ Chí Minh được tổ chức để cộng đồng công nghệ ở khu vực phía Nam có thể cùng theo dõi chương trình AWS Cloud & AI Day Vietnam 2026 diễn ra tại Hà Nội.
 
-Theo bài giới thiệu sự kiện, chương trình có các phiên keynote của đại diện AWS và khách hàng, với chủ đề ứng dụng **Agentic AI** trong quá trình hiện đại hóa và chuyển đổi doanh nghiệp. Đây là những nội dung nằm trong chương trình được công bố trước ngày tổ chức.
+Theo bài giới thiệu sự kiện, chương trình có các phiên keynote của đại diện AWS và khách hàng, với chủ đề ứng dụng Agentic AI trong quá trình hiện đại hóa và chuyển đổi doanh nghiệp. Đây là những nội dung nằm trong chương trình được công bố trước ngày tổ chức.
 
 #### Chủ đề "Builders x AI"
 
-Bài giới thiệu còn nhắc đến track **"Builders x AI"**, hướng đến các chủ đề thực hành và việc xây dựng giải pháp có ứng dụng trí tuệ nhân tạo. Chủ đề này giúp tôi có thêm định hướng tìm hiểu cách kết hợp kiến thức phát triển phần mềm, AI và hạ tầng Cloud.
+Bài giới thiệu còn nhắc đến track "Builders x AI", hướng đến các chủ đề thực hành và việc xây dựng giải pháp có ứng dụng trí tuệ nhân tạo. Chủ đề này giúp tôi có thêm định hướng tìm hiểu cách kết hợp kiến thức phát triển phần mềm, AI và hạ tầng Cloud.
 
 #### Hoạt động kết nối cộng đồng
 
@@ -38,7 +38,7 @@ Ngoài phần theo dõi trực tuyến, chương trình được giới thiệu 
 
 ### 4. Kiến thức và giá trị đạt được
 
-Qua sự kiện, tôi biết thêm về các chủ đề **Agentic AI**, hiện đại hóa hệ thống và việc áp dụng Cloud, AI trong doanh nghiệp. Những thông tin này bổ sung cho quá trình học AWS của tôi và giúp tôi nhìn nhận việc sử dụng dịch vụ đám mây trong một bối cảnh ứng dụng rộng hơn.
+Qua sự kiện, tôi biết thêm về các chủ đề Agentic AI, hiện đại hóa hệ thống và việc áp dụng Cloud, AI trong doanh nghiệp. Những thông tin này bổ sung cho quá trình học AWS của tôi và giúp tôi nhìn nhận việc sử dụng dịch vụ đám mây trong một bối cảnh ứng dụng rộng hơn.
 
 ### 5. Trải nghiệm và bài học rút ra
 

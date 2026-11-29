@@ -10,12 +10,12 @@ pre: " <b> 4.3. </b> "
 
 ### 1. Event Information
 
-* **Event name:** FIRESIDE CHAT WITH DR. WERNER VOGELS: NAVIGATING THE FUTURE OF CLOUD IN VIETNAM
-* **Date:** October 2, 2026
-* **Announced time:** 08:30–12:00
-* **Location:** Bitexco Financial Tower, Ho Chi Minh City
-* **Speaker:** Dr. Werner Vogels, Vice President and Chief Technology Officer (CTO) of Amazon
-* **Role:** Attendee
+* Event name: FIRESIDE CHAT WITH DR. WERNER VOGELS: NAVIGATING THE FUTURE OF CLOUD IN VIETNAM
+* Date: October 2, 2026
+* Announced time: 08:30–12:00
+* Location: Bitexco Financial Tower, Ho Chi Minh City
+* Speaker: Dr. Werner Vogels, Vice President and Chief Technology Officer (CTO) of Amazon
+* Role: Attendee
 
 ### 2. Purpose of Participation
 
@@ -25,7 +25,7 @@ I attended the discussion to learn more about cloud computing and technology dev
 
 #### Fireside Chat with Dr. Werner Vogels
 
-The **"Navigating the Future of Cloud in Vietnam"** event was introduced as a Fireside Chat with Dr. Werner Vogels. The announcement identified innovation through cloud computing, trends in AI development, and the changing technology landscape for Vietnamese businesses and society as topics for the session.
+The "Navigating the Future of Cloud in Vietnam" event was introduced as a Fireside Chat with Dr. Werner Vogels. The announcement identified innovation through cloud computing, trends in AI development, and the changing technology landscape for Vietnamese businesses and society as topics for the session.
 
 A post-event recap also confirms that Dr. Werner Vogels visited the AWS office and shared his perspectives with the technology community. As the recap does not provide a full transcript or a record of every question, this report does not attribute specific unrecorded statements to him.
 
@@ -35,7 +35,7 @@ The advertised themes helped me consider Cloud Computing and AI as part of longe
 
 #### The "Now Go Build" Mindset
 
-The introduction to Dr. Werner Vogels highlighted **"Now go build"**, a message encouraging the technology community to turn ideas into practical work. I connected that message with the importance of hands-on learning, particularly while contributing to a team project using AWS.
+The introduction to Dr. Werner Vogels highlighted "Now go build", a message encouraging the technology community to turn ideas into practical work. I connected that message with the importance of hands-on learning, particularly while contributing to a team project using AWS.
 
 ### 4. Knowledge and Benefits Gained
 

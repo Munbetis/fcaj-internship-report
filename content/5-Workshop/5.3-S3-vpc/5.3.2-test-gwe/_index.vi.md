@@ -10,7 +10,7 @@ pre : " <b> 5.3.2 </b> "
 
 ## 1. Danh mục có sẵn trong mã nguồn
 
-Nhánh `final` sử dụng **Standard Ebooks** cho các ấn bản tiếng Anh có nội dung đọc theo chương. Bộ nội dung gồm **12 sách và 447 phần/chương** (bao gồm các trang phụ của ấn bản), với metadata, nội dung chữ và ảnh bìa đi kèm.
+Nhánh `final` sử dụng Standard Ebooks cho các ấn bản tiếng Anh có nội dung đọc theo chương. Bộ nội dung gồm 12 sách và 447 phần/chương (bao gồm các trang phụ của ấn bản), với metadata, nội dung chữ và ảnh bìa đi kèm.
 
 Một số đầu sách: *Pride and Prejudice*, *Emma*, *Dracula*, *Frankenstein*, *Jane Eyre*, *The Adventures of Sherlock Holmes*, *The Picture of Dorian Gray* và *The Time Machine*. Đây là danh mục chọn lọc đi kèm ứng dụng, không phải toàn bộ kho Standard Ebooks.
 
@@ -28,7 +28,7 @@ Standard Ebooks → script nhập nguồn → dữ liệu ấn bản/manifest
 
 Script nhập dữ liệu lưu tại `app/scripts/import-standard-ebooks.py`, tệp manifest tại `app/server/data/standard-ebooks/manifest.json` và tài liệu đối chiếu tại `app/docs/STANDARD_EBOOKS_VERIFICATION.md`.
 
-Khi ứng dụng cần lấy thông tin sách, backend sử dụng các bản ghi đã đồng bộ; người đọc mở chương **ngay trên giao diện Cloud Library**, không bị chuyển sang website nguồn. Đăng nhập có thể được yêu cầu đối với nội dung toàn văn theo cấu hình ứng dụng.
+Khi ứng dụng cần lấy thông tin sách, backend sử dụng các bản ghi đã đồng bộ; người đọc mở chương ngay trên giao diện Cloud Library, không bị chuyển sang website nguồn. Đăng nhập có thể được yêu cầu đối với nội dung toàn văn theo cấu hình ứng dụng.
 
 ## 3. Kiểm tra từ giao diện
 
@@ -40,7 +40,7 @@ Khi ứng dụng cần lấy thông tin sách, backend sử dụng các bản gh
 
 Không cần chạy lại script nhập nguồn chỉ để xem 12 sách có sẵn. Việc nhập lại có thể thay đổi nội dung hoặc metadata, do đó chỉ thực hiện khi cần và sau khi sao lưu/đối chiếu.
 
-**Mã nguồn:** [Bộ dữ liệu Standard Ebooks](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/server/data/standard-ebooks) · [Script nhập nguồn](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/import-standard-ebooks.py) · [Service sách](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/standard-ebooks.mjs) · [Hướng dẫn nguồn sách](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/STANDARD_EBOOKS.md).
+Mã nguồn: [Bộ dữ liệu Standard Ebooks](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/server/data/standard-ebooks) · [Script nhập nguồn](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/import-standard-ebooks.py) · [Service sách](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/standard-ebooks.mjs) · [Hướng dẫn nguồn sách](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/STANDARD_EBOOKS.md).
 
 ![Danh mục chung của Cloud Library, gồm sách Standard Ebooks và tác phẩm do tác giả đăng.](/images/5-Workshop/minh-chung-final/A06-1-catalog.png)
 

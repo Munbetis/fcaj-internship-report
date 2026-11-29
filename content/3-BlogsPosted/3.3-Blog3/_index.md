@@ -8,12 +8,12 @@ pre: " <b> 3.3. </b> "
 
 # Amazon S3 for Document and Book Cover Storage in Cloud Library
 
-**Prepared with Quang Vỹ.**  
+Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/1CTBjdrLNu/)
 
-While building **Cloud Library Management System**, our team needed to manage not only book metadata and user accounts but also documents and images used for online reading. A book may include a cover image, PDF files, chapters, or documents uploaded by an author. These files have different storage requirements from ordinary database records.
+While building Cloud Library Management System, our team needed to manage not only book metadata and user accounts but also documents and images used for online reading. A book may include a cover image, PDF files, chapters, or documents uploaded by an author. These files have different storage requirements from ordinary database records.
 
-This led me to study **Amazon Simple Storage Service (Amazon S3)**, AWS's object storage service, and its potential role in a digital library.
+This led me to study Amazon Simple Storage Service (Amazon S3), AWS's object storage service, and its potential role in a digital library.
 
 ## 1. Overview of Amazon S3
 
@@ -37,7 +37,7 @@ The Object Key identifies a stored object within a Bucket. For example, a librar
 - `books/pdfs/book001.pdf`
 - `authors/submissions/book002.pdf`
 
-These are **illustrative names**, not a confirmed listing of the project's actual object keys.
+These are illustrative names, not a confirmed listing of the project's actual object keys.
 
 ### Storage Class
 
@@ -51,8 +51,8 @@ S3 offers multiple storage classes for different access and cost needs. The appr
 
 Cloud Library combines library management with online reading. Its information can be divided into two categories:
 
-- **Book metadata and business records:** IDs, titles, authors, genres, descriptions, and operational data. These are suitable for DynamoDB.
-- **File data:** Covers, PDF documents, and user-uploaded materials. These are suitable for consideration as S3 objects.
+- Book metadata and business records: IDs, titles, authors, genres, descriptions, and operational data. These are suitable for DynamoDB.
+- File data: Covers, PDF documents, and user-uploaded materials. These are suitable for consideration as S3 objects.
 
 Separating these categories helps assign clear responsibilities to the database and object storage components.
 

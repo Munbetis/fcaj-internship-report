@@ -8,14 +8,14 @@ pre: " <b> 3.4. </b> "
 
 # Understanding AWS Amplify: Architecture and Practical Considerations
 
-**Prepared with Quang Vỹ.**  
+Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/19rQ7f2TDL/)
 
 When I first explored how to publish a React/Vite website on AWS, the number of separate configuration steps felt overwhelming. A typical deployment can involve S3 for files, CloudFront for content delivery, AWS Certificate Manager for HTTPS certificates, and a CI/CD pipeline to avoid rebuilding and uploading everything by hand.
 
-That was my motivation for studying **AWS Amplify**. Exploring how it works and sketching its architecture helped me understand both its conveniences and the details that beginners can easily misunderstand.
+That was my motivation for studying AWS Amplify. Exploring how it works and sketching its architecture helped me understand both its conveniences and the details that beginners can easily misunderstand.
 
-*Scope note:* This article documents a study of Amplify. **Cloud Library uses AWS CLI and AWS CloudFormation for deployment activities; it was not deployed using Amplify.**
+*Scope note:* This article documents a study of Amplify. Cloud Library uses AWS CLI and AWS CloudFormation for deployment activities; it was not deployed using Amplify.
 
 ## 1. What Is AWS Amplify?
 
@@ -23,8 +23,8 @@ AWS Amplify is not a separate cloud infrastructure replacing AWS services. It pr
 
 AWS Amplify has evolved through two broad generations:
 
-- **Gen 1:** Primarily used an interactive CLI workflow and Amplify Studio, with CloudFormation templates generated underneath.
-- **Gen 2:** Takes a code-first approach using TypeScript and AWS CDK for backend components such as authentication, data, storage, and functions. Developers can also use isolated cloud sandbox environments.
+- Gen 1: Primarily used an interactive CLI workflow and Amplify Studio, with CloudFormation templates generated underneath.
+- Gen 2: Takes a code-first approach using TypeScript and AWS CDK for backend components such as authentication, data, storage, and functions. Developers can also use isolated cloud sandbox environments.
 
 ## 2. How the AWS Amplify Architecture Works
 
@@ -36,8 +36,8 @@ The diagram highlights two flows. First, a developer pushes changes from a local
 
 Second, when users visit the application, the system involves:
 
-- **Amplify Hosting**, which delivers frontend assets through a content distribution network.
-- **Amplify Backend**, which helps connect common capabilities to underlying AWS services.
+- Amplify Hosting, which delivers frontend assets through a content distribution network.
+- Amplify Backend, which helps connect common capabilities to underlying AWS services.
 
 These capabilities include authentication using Amazon Cognito, storage using Amazon S3, data access commonly involving DynamoDB, and application functions using AWS Lambda.
 
@@ -45,7 +45,7 @@ These capabilities include authentication using Amazon Cognito, storage using Am
 
 ### Hosting and backend can be used separately
 
-Using Amplify Hosting does **not** require using Amplify Backend. A frontend hosted with Amplify can connect to external services or separately created AWS resources such as Cognito, API Gateway, Lambda, DynamoDB, and S3.
+Using Amplify Hosting does not require using Amplify Backend. A frontend hosted with Amplify can connect to external services or separately created AWS resources such as Cognito, API Gateway, Lambda, DynamoDB, and S3.
 
 ### Single-page application routes can return 404
 
@@ -53,7 +53,7 @@ A React or Vue application may load its home page successfully but show a 404 wh
 
 ### Frontend environment variables are not a place for secrets
 
-Environment variables in a hosting console are convenient for API URLs or public app configuration. However, values exposed through `VITE_` or `NEXT_PUBLIC_` are included in browser-accessible code. AWS access keys and secret keys must **never** be placed there.
+Environment variables in a hosting console are convenient for API URLs or public app configuration. However, values exposed through `VITE_` or `NEXT_PUBLIC_` are included in browser-accessible code. AWS access keys and secret keys must never be placed there.
 
 ### When a different deployment approach may be preferable
 

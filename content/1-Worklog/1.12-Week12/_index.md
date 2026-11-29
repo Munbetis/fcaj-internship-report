@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-**Period:** 07/12/2026 – 12/12/2026. **Status:** Planned, not yet completed.
+Period: 07/12/2026 – 12/12/2026. Status: Planned, not yet completed.
 
 ### Week 12 Objectives
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-**Period:** 30/11/2026 – 05/12/2026. **Status:** Planned, not yet completed.
+Period: 30/11/2026 – 05/12/2026. Status: Planned, not yet completed.
 
 ### Week 11 Objectives
 

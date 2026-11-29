@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-**Period:** 26/10/2026 – 31/10/2026. **Status:** Recorded in the internship diary.
+Period: 26/10/2026 – 31/10/2026. Status: Recorded in the internship diary.
 
 ### Week 6 Objectives
 

@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 # Tìm hiểu Amazon DynamoDB và ứng dụng vào dự án Cloud Library Management System
 
-**Bài viết chia sẻ cùng Quang Vỹ.**  
+Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/19uBdTjbJs/)
 
 Xin chào mọi người,
@@ -25,11 +25,11 @@ Một điểm thuận tiện của DynamoDB là người dùng không cần tự
 
 DynamoDB tổ chức dữ liệu thông qua ba thành phần cơ bản:
 
-- **Table:** Nơi lưu trữ tập hợp dữ liệu.
+- Table: Nơi lưu trữ tập hợp dữ liệu.
 
-- **Item:** Một bản ghi trong bảng.
+- Item: Một bản ghi trong bảng.
 
-- **Attribute:** Các thuộc tính của bản ghi.
+- Attribute: Các thuộc tính của bản ghi.
 
 Mỗi Item được xác định bằng Primary Key. Tùy theo thiết kế, khóa chính có thể chỉ gồm Partition Key hoặc kết hợp Partition Key với Sort Key.
 

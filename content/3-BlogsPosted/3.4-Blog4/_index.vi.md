@@ -8,7 +8,7 @@ pre: " <b> 3.4. </b> "
 
 # Tìm hiểu AWS Amplify: Cách mình nhìn lại kiến trúc và những lưu ý khi dùng thực tế
 
-**Bài viết chia sẻ cùng Quang Vỹ.**  
+Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/19rQ7f2TDL/)
 
 Hồi mới bắt đầu tìm cách đưa một trang web React/Vite lên AWS, cảm giác đầu tiên của mình là khá ngợp. Để web chạy được đúng chuẩn, thường sẽ phải tự tay dựng hàng loạt thứ rời rạc: tạo S3 để chứa file, nối CloudFront làm CDN, xin chứng chỉ SSL trên ACM, rồi cấu hình thêm đường ống CI/CD để mỗi lần sửa code không phải build tay rồi upload lại.
@@ -47,17 +47,17 @@ Nhìn vào sơ đồ trên, cách Amplify vận hành được tách thành 2 lu
 
 Khi người dùng truy cập trang web, yêu cầu sẽ đi qua 2 phần chính:
 
-- **Amplify Hosting:** Chịu trách nhiệm phân phối giao diện web (hỗ trợ cả SPA như React/Vue lẫn SSR như Next.js/Nuxt) qua mạng CDN toàn cầu.
+- Amplify Hosting: Chịu trách nhiệm phân phối giao diện web (hỗ trợ cả SPA như React/Vue lẫn SSR như Next.js/Nuxt) qua mạng CDN toàn cầu.
 
-- **Amplify Backend:** Gom 4 nhóm tính năng cơ bản nhất của một ứng dụng:
+- Amplify Backend: Gom 4 nhóm tính năng cơ bản nhất của một ứng dụng:
 
-- **Authentication:** Đăng ký, đăng nhập, phân quyền và cấp JWT Token (chạy trên Amazon Cognito).
+- Authentication: Đăng ký, đăng nhập, phân quyền và cấp JWT Token (chạy trên Amazon Cognito).
 
-- **Storage:** Lưu trữ ảnh, file PDF, tài liệu (chạy trên Amazon S3).
+- Storage: Lưu trữ ảnh, file PDF, tài liệu (chạy trên Amazon S3).
 
-- **Database:** Lưu trữ dữ liệu ứng dụng có khả năng tự mở rộng (chạy trên Amazon DynamoDB).
+- Database: Lưu trữ dữ liệu ứng dụng có khả năng tự mở rộng (chạy trên Amazon DynamoDB).
 
-- **Function:** Chạy các hàm xử lý logic phía server theo sự kiện (chạy trên AWS Lambda).
+- Function: Chạy các hàm xử lý logic phía server theo sự kiện (chạy trên AWS Lambda).
 
 ## 3. Những điểm dễ hiểu nhầm & Lưu ý khi dùng thực tế
 
@@ -67,7 +67,7 @@ Khi người dùng truy cập trang web, yêu cầu sẽ đi qua 2 phần chính
 
 - Lỗi 404 khi F5 trên ứng dụng SPA (React/Vue): Khi deploy xong, trang chủ mở bình thường nhưng vào trang con (ví dụ /books/123) rồi bấm tải lại trang rất dễ dính lỗi 404. Nguyên nhân là server tìm file vật lý không thấy; cách xử lý là vào mục Hosting → Rewrites and redirects trên Amplify Console, thêm rule 200 (Rewrite) trỏ về /index.html.
 
-- **Cẩn thận với biến môi trường ở Frontend:** Trên Amplify Console có mục Environment variables rất tiện để gắn link API hay ID của Cognito. Tuy nhiên, mọi biến bắt đầu bằng VITE_ (hoặc NEXT_PUBLIC_) đều sẽ được đóng gói thẳng xuống trình duyệt người dùng. Tuyệt đối không đặt AWS Access Key hay Secret Key vào đây.
+- Cẩn thận với biến môi trường ở Frontend: Trên Amplify Console có mục Environment variables rất tiện để gắn link API hay ID của Cognito. Tuy nhiên, mọi biến bắt đầu bằng VITE_ (hoặc NEXT_PUBLIC_) đều sẽ được đóng gói thẳng xuống trình duyệt người dùng. Tuyệt đối không đặt AWS Access Key hay Secret Key vào đây.
 
 - Khi nào không nên dùng Amplify? Nếu hệ thống cần tùy biến sâu về mạng nội bộ (VPC phức tạp), chạy Microservices trên Kubernetes (EKS) hoặc cần tinh chỉnh chi tiết từng chính sách cache trên CloudFront/WAF, việc tự lắp ghép từng dịch vụ AWS riêng lẻ sẽ chủ động hơn nhiều.
 

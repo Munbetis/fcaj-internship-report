@@ -16,11 +16,11 @@ Below are the three events I participated in during my internship.
 
 ### [Event 1: BUILDRATHON KICKOFF - CODE THE FUTURE WITH CMC GLOBAL](4.1-Event1/)
 
-**Date of Attendance:** 26/09/2026
+Date of Attendance: 26/09/2026
 
-**Role:** Attendee
+Role: Attendee
 
-**Main Activities:**
+Main Activities:
 
 - Learn about the technology industry and the product development process.
 - Explore activities related to programming and innovation.
@@ -30,11 +30,11 @@ Below are the three events I participated in during my internship.
 
 ### [Event 2: AWS CLOUD DAY AND AI DAY HANOI - WATCH PARTY](4.2-Event2/)
 
-**Date of Attendance:** 29/09/2026
+Date of Attendance: 29/09/2026
 
-**Role:** Attendee
+Role: Attendee
 
-**Main Activities:**
+Main Activities:
 
 - Follow the program's content related to AWS Cloud and Artificial Intelligence (AI).
 - Learn about emerging technology trends.
@@ -44,11 +44,11 @@ Below are the three events I participated in during my internship.
 
 ### [Event 3: FIRESIDE CHAT WITH DR. WERNER VOGELS](4.3-Event3/)
 
-**Date of Attendance:** 02/10/2026
+Date of Attendance: 02/10/2026
 
-**Role:** Attendee
+Role: Attendee
 
-**Main Activities:**
+Main Activities:
 
 - Follow discussions related to technology, Cloud Computing, and AWS.
 - Learn about future technology development trends.

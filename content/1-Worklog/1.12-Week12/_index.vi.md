@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.12 </b> "
 ---
 
-**Thời gian:** 07/12/2026 – 12/12/2026. **Trạng thái:** Kế hoạch, chưa thực hiện.
+Thời gian: 07/12/2026 – 12/12/2026. Trạng thái: Kế hoạch, chưa thực hiện.
 
 ### Mục tiêu tuần 12
 

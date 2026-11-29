@@ -7,23 +7,23 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Lê Minh Trâm Anh
+&emsp; Họ và tên: Lê Minh Trâm Anh
 
-&emsp; **Số điện thoại:** 0937320581
+&emsp; Số điện thoại: 0937320581
 
-&emsp; **Email:** munbetis1112@gmail.com
+&emsp; Email: munbetis1112@gmail.com
 
-&emsp; **Trường:** Trường Đại học Quản lý và Công nghệ TP.HCM
+&emsp; Trường: Trường Đại học Quản lý và Công nghệ TP.HCM
 
-&emsp; **Chuyên ngành:** Kỹ thuật phần mềm
+&emsp; Chuyên ngành: Kỹ thuật phần mềm
 
-&emsp; **Lớp:** IT2307V
+&emsp; Lớp: IT2307V
 
-&emsp; **Công ty thực tập:** Amazon Web Services Viet Nam Company Limited
+&emsp; Công ty thực tập: Amazon Web Services Viet Nam Company Limited
 
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; Vị trí thực tập: Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 21/09/2026 đến ngày 12/12/2026
+&emsp; Thời gian thực tập: Từ ngày 21/09/2026 đến ngày 12/12/2026
 
 ![Ảnh chân dung sinh viên](/images/student-portrait-it2307v-20261129.jpg)
 

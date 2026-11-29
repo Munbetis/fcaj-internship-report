@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Thời gian:** 12/10/2026 – 17/10/2026. **Trạng thái:** Theo nhật ký thực tập.
+Thời gian: 12/10/2026 – 17/10/2026. Trạng thái: Theo nhật ký thực tập.
 
 ### Mục tiêu tuần 4
 

@@ -8,7 +8,7 @@ pre: " <b> 7. </b> "
 
 ## Giới thiệu
 
-Trong quá trình tham gia chương trình thực tập **First Cloud AI Journey (FCAJ)**, em có cơ hội tiếp cận nhiều kiến thức mới về điện toán đám mây, tìm hiểu các dịch vụ Amazon Web Services (AWS) và vận dụng kiến thức vào những bài thực hành cũng như đề tài nghiên cứu.
+Trong quá trình tham gia chương trình thực tập First Cloud AI Journey (FCAJ), em có cơ hội tiếp cận nhiều kiến thức mới về điện toán đám mây, tìm hiểu các dịch vụ Amazon Web Services (AWS) và vận dụng kiến thức vào những bài thực hành cũng như đề tài nghiên cứu.
 
 Bên cạnh việc học tập các kiến thức kỹ thuật, chương trình còn giúp em rèn luyện khả năng tự nghiên cứu, giải quyết vấn đề, quản lý tiến độ công việc và trình bày những nội dung đã tìm hiểu.
 
@@ -46,7 +46,7 @@ Theo em, nội dung chương trình FCAJ có sự liên hệ rõ ràng với lĩ
 
 Trong quá trình thực tập, em tìm hiểu các dịch vụ AWS như Amazon DynamoDB, AWS Lambda, Amazon API Gateway và Amazon S3. Những kiến thức này có thể liên hệ với các nội dung đã học về cơ sở dữ liệu, lập trình, thiết kế hệ thống và phát triển ứng dụng.
 
-Đặc biệt, khi nghiên cứu đề tài **Cloud Library Management System**, em có cơ hội xem xét cách kết hợp nhiều dịch vụ AWS để xây dựng kiến trúc cho một hệ thống quản lý thư viện.
+Đặc biệt, khi nghiên cứu đề tài Cloud Library Management System, em có cơ hội xem xét cách kết hợp nhiều dịch vụ AWS để xây dựng kiến trúc cho một hệ thống quản lý thư viện.
 
 Qua đó, em nhận thấy việc phát triển ứng dụng không chỉ dừng lại ở viết mã nguồn mà còn liên quan đến lựa chọn dịch vụ, tổ chức dữ liệu, bảo mật, khả năng mở rộng và chi phí vận hành.
 
@@ -58,9 +58,9 @@ Những trải nghiệm này giúp em hiểu rõ hơn cách kiến thức đư�
 
 Về kiến thức kỹ thuật, em có cơ hội tìm hiểu thêm về điện toán đám mây và kiến trúc Serverless trên AWS.
 
-Trong quá trình nghiên cứu **Amazon DynamoDB**, em tìm hiểu cách tổ chức dữ liệu NoSQL, thiết kế khóa và thực hiện các thao tác với cơ sở dữ liệu. Việc thực hành với dữ liệu sách cũng giúp em hình dung rõ hơn cách áp dụng kiến thức vào đề tài Cloud Library.
+Trong quá trình nghiên cứu Amazon DynamoDB, em tìm hiểu cách tổ chức dữ liệu NoSQL, thiết kế khóa và thực hiện các thao tác với cơ sở dữ liệu. Việc thực hành với dữ liệu sách cũng giúp em hình dung rõ hơn cách áp dụng kiến thức vào đề tài Cloud Library.
 
-Bên cạnh đó, khi chuẩn bị các bài viết kỹ thuật, em có cơ hội nghiên cứu thêm về **AWS Cost Optimization**, các công cụ hỗ trợ theo dõi chi phí, cũng như **Amazon Bedrock Knowledge Bases và Retrieval-Augmented Generation (RAG)**.
+Bên cạnh đó, khi chuẩn bị các bài viết kỹ thuật, em có cơ hội nghiên cứu thêm về AWS Cost Optimization, các công cụ hỗ trợ theo dõi chi phí, cũng như Amazon Bedrock Knowledge Bases và Retrieval-Augmented Generation (RAG).
 
 Ngoài chuyên môn, chương trình còn giúp em phát triển những kỹ năng như:
 
@@ -150,19 +150,19 @@ Em cho rằng đây sẽ là trải nghiệm phù hợp với những bạn sẵ
 
 Từ những trải nghiệm trong quá trình tham gia chương trình, em có một số đề xuất như sau:
 
-**Thứ nhất, bổ sung lộ trình thực hành theo từng giai đoạn.**
+Thứ nhất, bổ sung lộ trình thực hành theo từng giai đoạn.
 
 Một lộ trình với những mục tiêu nhỏ và kết quả mong đợi rõ ràng sẽ giúp sinh viên mới dễ theo dõi tiến độ.
 
-**Thứ hai, tăng cường những buổi hướng dẫn thực hành và giải đáp kỹ thuật.**
+Thứ hai, tăng cường những buổi hướng dẫn thực hành và giải đáp kỹ thuật.
 
 Đặc biệt, các buổi trao đổi về những lỗi thường gặp khi cấu hình AWS, thiết lập quyền IAM hoặc kết nối các dịch vụ sẽ giúp sinh viên tiết kiệm thời gian trong quá trình học tập.
 
-**Thứ ba, cung cấp thêm hướng dẫn quản lý chi phí AWS.**
+Thứ ba, cung cấp thêm hướng dẫn quản lý chi phí AWS.
 
 Đây là nội dung cần thiết để thực tập sinh có thể yên tâm thực hành, biết cách thiết lập cảnh báo ngân sách và kiểm tra tài nguyên sau khi sử dụng.
 
-**Thứ tư, tăng cơ hội trao đổi và chia sẻ giữa các thực tập sinh.**
+Thứ tư, tăng cơ hội trao đổi và chia sẻ giữa các thực tập sinh.
 
 Những buổi chia sẻ kiến thức, trình bày tiến độ hoặc thảo luận về bài toán kỹ thuật sẽ giúp sinh viên học hỏi thêm các cách tiếp cận khác nhau.
 

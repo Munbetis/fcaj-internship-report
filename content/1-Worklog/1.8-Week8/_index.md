@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Period:** 09/11/2026 – 14/11/2026. **Status:** Recorded in the internship diary.
+Period: 09/11/2026 – 14/11/2026. Status: Recorded in the internship diary.
 
 ### Week 8 Objectives
 

@@ -10,23 +10,23 @@ chapter: false
 
 ### Student Information:
 
-&emsp; **Full Name:** Le Minh Tram Anh
+&emsp; Full Name: Le Minh Tram Anh
 
-&emsp; **Phone Number:** 0937320581
+&emsp; Phone Number: 0937320581
 
-&emsp; **Email:** munbetis1112@gmail.com
+&emsp; Email: munbetis1112@gmail.com
 
-&emsp; **University:** Ho Chi Minh City University of Management and Technology
+&emsp; University: Ho Chi Minh City University of Management and Technology
 
-&emsp; **Major:** Software Engineering
+&emsp; Major: Software Engineering
 
-&emsp; **Class:** IT2307V
+&emsp; Class: IT2307V
 
-&emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
+&emsp; Internship Company: Amazon Web Services Viet Nam Company Limited
 
-&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; Internship Position: Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From September 21, 2026 to December 12, 2026
+&emsp; Internship Duration: From September 21, 2026 to December 12, 2026
 
 ![Student portrait](/images/student-portrait-it2307v-20261129.jpg)
 

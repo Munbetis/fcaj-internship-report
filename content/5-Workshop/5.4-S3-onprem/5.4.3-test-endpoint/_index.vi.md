@@ -10,7 +10,7 @@ pre : " <b> 5.4.3 </b> "
 
 ## 1. Xác thực người dùng
 
-Cloud Library sử dụng **Amazon Cognito User Pool** để thực hiện đăng ký, xác minh email, đăng nhập và quản lý phiên. User Pool của môi trường dự án được ghi nhận với tên **`CloudLibrary-Team`**, website dùng App Client **`cloud-library-team-web`**, tại Region **Singapore**.
+Cloud Library sử dụng Amazon Cognito User Pool để thực hiện đăng ký, xác minh email, đăng nhập và quản lý phiên. User Pool của môi trường dự án được ghi nhận với tên `CloudLibrary-Team`, website dùng App Client `cloud-library-team-web`, tại Region Singapore.
 
 ```text
 Đăng ký → nhận mã email → xác minh email → đăng nhập
@@ -22,7 +22,7 @@ Cloud Library sử dụng **Amazon Cognito User Pool** để thực hiện đăn
                               Truy cập chức năng được phép
 ```
 
-Đăng nhập được xác nhận bởi Cognito, nhưng **vai trò và quyền thực hiện thao tác** cần được backend kiểm tra với trạng thái tài khoản và chính sách của hệ thống.
+Đăng nhập được xác nhận bởi Cognito, nhưng vai trò và quyền thực hiện thao tác cần được backend kiểm tra với trạng thái tài khoản và chính sách của hệ thống.
 
 ![Tổng quan Amazon Cognito User Pool CloudLibrary-Team.](/images/5-Workshop/minh-chung-final/A08-1-cognito-pool.png)
 
@@ -37,7 +37,7 @@ Cloud Library sử dụng **Amazon Cognito User Pool** để thực hiện đăn
 | Thủ thư | Xác nhận bàn giao, nhận trả, gia hạn và quản lý bản sách |
 | Quản trị viên | Duyệt tác giả/tác phẩm, quản lý sách, tài khoản và quy định |
 
-Một tài khoản **Cognito của Cloud Library không phải IAM User** và không được dùng để đăng nhập AWS Console. Vai trò trên giao diện không thể thay thế việc backend xác minh quyền.
+Một tài khoản Cognito của Cloud Library không phải IAM User và không được dùng để đăng nhập AWS Console. Vai trò trên giao diện không thể thay thế việc backend xác minh quyền.
 
 ![Bốn nhóm quyền reader, author, librarian và admin trong Amazon Cognito.](/images/5-Workshop/minh-chung-final/A08-2-cognito-groups.png)
 
@@ -45,7 +45,7 @@ Một tài khoản **Cognito của Cloud Library không phải IAM User** và kh
 
 ## 3. Quy trình kiểm tra
 
-1. Vào **Amazon Cognito → User pools**, mở `CloudLibrary-Team` và xem ứng dụng trong **App clients**.
+1. Vào Amazon Cognito → User pools, mở `CloudLibrary-Team` và xem ứng dụng trong App clients.
 2. Kiểm tra phương thức đăng ký, xác minh email và các nhóm người dùng nếu đã được cấu hình.
 3. Mở website Cloud Library; thử đăng ký bằng email thử nghiệm được phép sử dụng.
 4. Hoàn thành xác minh email và đăng nhập.
@@ -54,7 +54,7 @@ Một tài khoản **Cognito của Cloud Library không phải IAM User** và kh
 
 Không ghi hình OTP, mật khẩu, JWT, Session Cookie hoặc thông tin định danh cá nhân của người khác. Không chỉnh quyền IAM để sửa một lỗi phân quyền nghiệp vụ khi chưa xác định nguyên nhân.
 
-**Mã nguồn:** [Cognito/auth backend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/auth.mjs) · [Trang xác thực](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AuthPage.jsx) · [Xử lý xác minh/khôi phục](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AccountRecovery.jsx) · [Kiểm tra quyền nghiệp vụ](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/library.mjs).
+Mã nguồn: [Cognito/auth backend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/auth.mjs) · [Trang xác thực](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AuthPage.jsx) · [Xử lý xác minh/khôi phục](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AccountRecovery.jsx) · [Kiểm tra quyền nghiệp vụ](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/library.mjs).
 
 ![Giao diện đăng nhập tài khoản Cloud Library.](/images/5-Workshop/minh-chung-final/A09-1-login.png)
 

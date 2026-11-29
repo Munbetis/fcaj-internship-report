@@ -10,13 +10,13 @@ pre: " <b> 6. </b> "
 
 ## 1. Giới thiệu
 
-Trong quá trình tham gia chương trình thực tập **First Cloud AI Journey (FCAJ)**, em có cơ hội tìm hiểu và tiếp cận các công nghệ điện toán đám mây thông qua hệ sinh thái Amazon Web Services (AWS).
+Trong quá trình tham gia chương trình thực tập First Cloud AI Journey (FCAJ), em có cơ hội tìm hiểu và tiếp cận các công nghệ điện toán đám mây thông qua hệ sinh thái Amazon Web Services (AWS).
 
 Các hoạt động nghiên cứu, thực hành và chuẩn bị báo cáo giúp em vận dụng những kiến thức đã học tại trường vào quá trình tìm hiểu các giải pháp công nghệ thực tế.
 
 Trong đó, em tập trung nghiên cứu các dịch vụ như Amazon DynamoDB, AWS Lambda, Amazon API Gateway và Amazon S3, đồng thời tìm hiểu kiến trúc Serverless và cách ứng dụng AWS vào hệ thống quản lý thư viện.
 
-Trong dự án nhóm **Cloud Library Management System**, em phụ trách thiết kế và quản lý dữ liệu, tham gia tích hợp các dịch vụ lưu trữ và xác thực AWS, phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai. Em cũng phối hợp biên soạn bốn bài blog chia sẻ kiến thức về Amazon DynamoDB, Amazon Cognito, Amazon S3 và AWS Amplify. Bài viết về Amplify thuộc phạm vi tìm hiểu, không phải công cụ triển khai cuối của Cloud Library.
+Trong dự án nhóm Cloud Library Management System, em phụ trách thiết kế và quản lý dữ liệu, tham gia tích hợp các dịch vụ lưu trữ và xác thực AWS, phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai. Em cũng phối hợp biên soạn bốn bài blog chia sẻ kiến thức về Amazon DynamoDB, Amazon Cognito, Amazon S3 và AWS Amplify. Bài viết về Amplify thuộc phạm vi tìm hiểu, không phải công cụ triển khai cuối của Cloud Library.
 
 Thông qua những hoạt động này, em từng bước phát triển kiến thức chuyên môn, khả năng tự học, kỹ năng giải quyết vấn đề và tinh thần trách nhiệm trong công việc.
 
@@ -93,7 +93,7 @@ Mặc dù đã tiếp cận một số dịch vụ AWS và thực hành với c�
 
 Đặc biệt, em cần nâng cao khả năng kết nối nhiều dịch vụ AWS thành một hệ thống hoàn chỉnh, hiểu rõ các cơ chế bảo mật và cách xử lý những vấn đề phát sinh trong quá trình triển khai.
 
-**Hướng cải thiện:**
+Hướng cải thiện:
 
 - Tiếp tục thực hành với các dịch vụ AWS đã nghiên cứu.
 - Tăng cường tìm hiểu tài liệu kỹ thuật chính thức.
@@ -106,7 +106,7 @@ Em nhận thấy bản thân cần cải thiện khả năng trình bày vấn �
 
 Đặc biệt, khi giải thích những nội dung kỹ thuật, em cần luyện tập cách sử dụng thuật ngữ chính xác và diễn đạt sao cho người nghe dễ hiểu.
 
-**Hướng cải thiện:**
+Hướng cải thiện:
 
 - Chủ động tham gia trao đổi và thảo luận.
 - Luyện tập trình bày những nội dung kỹ thuật đã học.
@@ -119,7 +119,7 @@ Trong quá trình nghiên cứu đề tài Cloud Library Management System, em n
 
 Bản thân em cần tiếp tục cải thiện khả năng trao đổi tiến độ, thống nhất cách thực hiện và chủ động phối hợp khi công việc của mình có liên quan đến những thành phần khác.
 
-**Hướng cải thiện:**
+Hướng cải thiện:
 
 - Thống nhất mục tiêu và nhiệm vụ trước khi thực hiện.
 - Chủ động cập nhật tiến độ công việc.
@@ -132,7 +132,7 @@ Khi gặp những lỗi kỹ thuật hoặc vấn đề chưa quen thuộc, em �
 
 Vì vậy, em mong muốn cải thiện khả năng phân tích vấn đề theo từng bước thay vì thử nhiều phương án mà chưa xác định rõ nguyên nhân.
 
-**Hướng cải thiện:**
+Hướng cải thiện:
 
 - Đọc kỹ thông báo lỗi và tài liệu liên quan.
 - Chia vấn đề lớn thành những phần nhỏ.
@@ -146,7 +146,7 @@ Trong quá trình thực tập, em cần cân đối thời gian giữa việc t
 
 Do có nhiều hạng mục phải thực hiện song song, em nhận thấy bản thân cần xây dựng kế hoạch cụ thể hơn để chủ động theo dõi tiến độ.
 
-**Hướng cải thiện:**
+Hướng cải thiện:
 
 - Lập kế hoạch công việc theo tuần.
 - Xác định mức độ ưu tiên của từng nhiệm vụ.
@@ -158,7 +158,7 @@ Do có nhiều hạng mục phải thực hiện song song, em nhận thấy b�
 
 ## 5. Đánh giá tổng thể
 
-Dựa trên quá trình học tập và thực hiện các công việc trong giai đoạn thực tập hiện tại, em tự đánh giá bản thân ở mức **Khá**.
+Dựa trên quá trình học tập và thực hiện các công việc trong giai đoạn thực tập hiện tại, em tự đánh giá bản thân ở mức Khá.
 
 Em nhận thấy mình có tinh thần học hỏi, thái độ tích cực và sự chủ động trong quá trình nghiên cứu kiến thức AWS.
 

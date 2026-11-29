@@ -8,12 +8,12 @@ pre: " <b> 3.2. </b> "
 
 # Amazon Cognito and User Authentication in Cloud Library
 
-**Prepared with Quang Vỹ.**  
+Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/1F4Kb9ockL/)
 
-While developing **Cloud Library Management System**, user authentication and account management became essential requirements. The application serves several user groups, including readers, authors, librarians, and administrators, so it needs a reliable way to verify identity and support access controls.
+While developing Cloud Library Management System, user authentication and account management became essential requirements. The application serves several user groups, including readers, authors, librarians, and administrators, so it needs a reliable way to verify identity and support access controls.
 
-Our team chose **Amazon Cognito**, an AWS service for user identity and authentication. This article introduces Cognito User Pools and App Clients and describes their role in registration, email verification, and login in Cloud Library.
+Our team chose Amazon Cognito, an AWS service for user identity and authentication. This article introduces Cognito User Pools and App Clients and describes their role in registration, email verification, and login in Cloud Library.
 
 ## 1. Overview of Amazon Cognito
 
@@ -21,18 +21,18 @@ Amazon Cognito provides identity and authentication capabilities for web and mob
 
 Two important Cognito components are:
 
-- **User Pools:** Manage application user accounts and authenticate users.
-- **Identity Pools:** Can provide temporary AWS credentials so applications can access permitted AWS resources.
+- User Pools: Manage application user accounts and authenticate users.
+- Identity Pools: Can provide temporary AWS credentials so applications can access permitted AWS resources.
 
-Cloud Library primarily uses Cognito **User Pools**.
+Cloud Library primarily uses Cognito User Pools.
 
 ## 2. User Pools and App Clients
 
-A **User Pool** maintains the accounts for an application. Depending on its settings, users may register with an email address, verify the account, and sign in using the permitted authentication methods.
+A User Pool maintains the accounts for an application. Depending on its settings, users may register with an email address, verify the account, and sign in using the permitted authentication methods.
 
-An **App Client** represents an application connecting to the User Pool. It defines relevant authentication flows and application settings.
+An App Client represents an application connecting to the User Pool. It defines relevant authentication flows and application settings.
 
-I created and configured a User Pool and App Client for Cloud Library in the **Asia Pacific (Singapore)** AWS Region, then used this setup to test the account features.
+I created and configured a User Pool and App Client for Cloud Library in the Asia Pacific (Singapore) AWS Region, then used this setup to test the account features.
 
 ![Cloud Library Amazon Cognito User Pool](/images/3-Blogs/Blogs2/blog2_image4.png)
 
@@ -68,7 +68,7 @@ Cognito handles identity verification while DynamoDB stores business information
 
 ## 4. Authentication vs. Authorization
 
-**Authentication** checks who the user is, for example by validating sign-in credentials. **Authorization** determines which operations that authenticated user may perform.
+Authentication checks who the user is, for example by validating sign-in credentials. Authorization determines which operations that authenticated user may perform.
 
 In Cloud Library, readers can browse and save favorites, authors can submit books for review, librarians manage library operations, and administrators access system management functions.
 

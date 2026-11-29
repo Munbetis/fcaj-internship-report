@@ -8,19 +8,19 @@ pre: " <b> 5. </b> "
 
 # Workshop: Building and Deploying Cloud Library Management System on AWS
 
-**Cloud Library Management System** is an online library application that supports readers, authors, librarians and administrators in one system. This workshop covers the complete workflow: source code organization, frontend and API development, AWS service integration, website deployment, testing and operations.
+Cloud Library Management System is an online library application that supports readers, authors, librarians and administrators in one system. This workshop covers the complete workflow: source code organization, frontend and API development, AWS service integration, website deployment, testing and operations.
 
-The source of truth is the project's **`final` branch**. Its React/Vite frontend and Node.js/Express backend integrate with Amazon Cognito, DynamoDB, S3, API Gateway, Lambda, CloudFront and AWS deployment tooling. The library assistant uses **Google Gemini** through the backend, with its API key managed server-side.
+The source of truth is the project's `final` branch. Its React/Vite frontend and Node.js/Express backend integrate with Amazon Cognito, DynamoDB, S3, API Gateway, Lambda, CloudFront and AWS deployment tooling. The library assistant uses Google Gemini through the backend, with its API key managed server-side.
 
-- **Source code:** [Cloud Library Management System, final branch](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
-- **Setup and usage:** [README.md on final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/README.md)
-- **Published website:** [Cloud Library on Amazon CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/)
+- Source code: [Cloud Library Management System, final branch](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
+- Setup and usage: [README.md on final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/README.md)
+- Published website: [Cloud Library on Amazon CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/)
 
-**My contribution:** I was responsible for data design and management, and also participated in integrating AWS storage and authentication services, source code integration, testing, troubleshooting and deployment updates. This workshop documents the team system rather than attributing all frontend, backend, AI or deployment work to one person.
+My contribution: I was responsible for data design and management, and also participated in integrating AWS storage and authentication services, source code integration, testing, troubleshooting and deployment updates. This workshop documents the team system rather than attributing all frontend, backend, AI or deployment work to one person.
 
-The `final` release supports `npm start` to serve the frontend on a local computer while using the shared AWS backend. Actions may change real shared data, so the workshop distinguishes **using**, **developing** and **deploying** the application. Optional services, such as scheduled email reminders, must be validated separately before being considered fully operational.
+The `final` release supports `npm start` to serve the frontend on a local computer while using the shared AWS backend. Actions may change real shared data, so the workshop distinguishes using, developing and deploying the application. Optional services, such as scheduled email reminders, must be validated separately before being considered fully operational.
 
-**Evidence updated on 29 November 2026:** Figures in the workshop subpages come from the team's Cloud Library app and AWS Console. Account details are masked where needed; a captured status does not replace ongoing operational testing.
+Evidence updated on 29 November 2026: Figures in the workshop subpages come from the team's Cloud Library app and AWS Console. Account details are masked where needed; a captured status does not replace ongoing operational testing.
 
 ## Project demo video
 
