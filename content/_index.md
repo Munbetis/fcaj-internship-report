@@ -16,11 +16,9 @@ chapter: false
 
 &emsp; Email: munbetis1112@gmail.com
 
-&emsp; University: Ho Chi Minh City University of Management and Technology
+&emsp; University: Ho Chi Minh City University of Management and Technology (UMT)
 
 &emsp; Major: Software Engineering
-
-&emsp; Class: IT2307V
 
 &emsp; Internship Company: Amazon Web Services Viet Nam Company Limited
 

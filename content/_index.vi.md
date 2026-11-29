@@ -13,11 +13,9 @@ chapter: false
 
 &emsp; Email: munbetis1112@gmail.com
 
-&emsp; Trường: Trường Đại học Quản lý và Công nghệ TP.HCM
+&emsp; Trường: Trường Đại học Quản lý và Công nghệ TP.HCM (UMT)
 
 &emsp; Chuyên ngành: Kỹ thuật phần mềm
-
-&emsp; Lớp: IT2307V
 
 &emsp; Công ty thực tập: Amazon Web Services Viet Nam Company Limited
 
