@@ -27,8 +27,8 @@ Phiên bản `final` có chế độ `npm start` để mở giao diện trên m�
 Video giới thiệu các chức năng của Cloud Library Management System và hoạt động của hệ thống trên AWS.
 
 <div style="width:100%;max-width:960px;margin:16px auto 22px;">
-  <iframe src="https://drive.google.com/file/d/1jwUAY5cwsq5o9GBwMClu1hHyWsWKlZFc/preview" title="Video demo Cloud Library Management System" style="display:block;width:100%;aspect-ratio:16 / 9;border:0;border-radius:8px;background:#111;" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
-  <p style="margin:10px 0 0;"><a href="https://drive.google.com/file/d/1jwUAY5cwsq5o9GBwMClu1hHyWsWKlZFc/view?usp=sharing" target="_blank" rel="noopener noreferrer">Xem video demo trực tiếp trên Google Drive</a></p>
+  <iframe src="https://drive.google.com/file/d/17DuRGNf56qKrVUPLyCdFL8xBnC2mhYUh/preview" title="Video demo Cloud Library Management System" style="display:block;width:100%;aspect-ratio:16 / 9;border:0;border-radius:8px;background:#111;" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <p style="margin:10px 0 0;"><a href="https://drive.google.com/file/d/17DuRGNf56qKrVUPLyCdFL8xBnC2mhYUh/view?usp=sharing" target="_blank" rel="noopener noreferrer">Xem video demo trực tiếp trên Google Drive</a></p>
 </div>
 
 ## Nội dung Workshop

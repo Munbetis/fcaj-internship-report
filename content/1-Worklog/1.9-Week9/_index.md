@@ -21,7 +21,7 @@ pre: " <b> 1.9. </b> "
 | 3 | Checked S3 book assets, chapter content and associated access behavior. | 17/11/2026 | 17/11/2026 | [Cloud Library](../../2-proposal/) |
 | 4 | Tested Cognito registration and role access and checked favorites persistence. | 18/11/2026 | 18/11/2026 | [Cloud Library](../../2-proposal/) |
 | 5 | Helped test borrowing, returns, requests, author submissions and approval records. | 19/11/2026 | 19/11/2026 | [Cloud Library](../../2-proposal/) |
-| 6 | Researched SES and EventBridge Scheduler for possible return-date reminders. | 20/11/2026 | 20/11/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
+| 6 | Researched SES and EventBridge Scheduler for possible return-date reminders. | 20/11/2026 | 20/11/2026 | [Google Drive – Worklog evidence](https://drive.google.com/drive/folders/1VDQeDAiaAYQBBhHDnUk2l30euKb1CAEl?usp=sharing) |
 | 7 | Planned technical blog topics with a teammate and collected documentation evidence. | 21/11/2026 | 21/11/2026 | [Cloud Library](../../2-proposal/) |
 
 ### Recorded Outcomes

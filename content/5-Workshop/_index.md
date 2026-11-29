@@ -27,8 +27,8 @@ The `final` release supports `npm start` to serve the frontend on a local comput
 This video introduces the Cloud Library Management System features and its AWS deployment.
 
 <div style="width:100%;max-width:960px;margin:16px auto 22px;">
-  <iframe src="https://drive.google.com/file/d/1jwUAY5cwsq5o9GBwMClu1hHyWsWKlZFc/preview" title="Cloud Library Management System demo video" style="display:block;width:100%;aspect-ratio:16 / 9;border:0;border-radius:8px;background:#111;" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
-  <p style="margin:10px 0 0;"><a href="https://drive.google.com/file/d/1jwUAY5cwsq5o9GBwMClu1hHyWsWKlZFc/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo video on Google Drive</a></p>
+  <iframe src="https://drive.google.com/file/d/17DuRGNf56qKrVUPLyCdFL8xBnC2mhYUh/preview" title="Cloud Library Management System demo video" style="display:block;width:100%;aspect-ratio:16 / 9;border:0;border-radius:8px;background:#111;" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <p style="margin:10px 0 0;"><a href="https://drive.google.com/file/d/17DuRGNf56qKrVUPLyCdFL8xBnC2mhYUh/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo video on Google Drive</a></p>
 </div>
 
 ## Workshop contents

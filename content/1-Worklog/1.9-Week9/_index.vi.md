@@ -21,7 +21,7 @@ pre: " <b> 1.9. </b> "
 | 3 | Tổ chức dữ liệu sách và tài liệu trên Amazon S3. Kiểm tra khả năng truy xuất ảnh bìa, nội dung chương sách và quyền truy cập tài nguyên. | 17/11/2026 | 17/11/2026 | [Cloud Library](../../2-proposal/) |
 | 4 | Kiểm tra luồng đăng ký, đăng nhập và phân quyền bằng Amazon Cognito. Rà soát khả năng lưu trữ danh sách yêu thích và dữ liệu người dùng. | 18/11/2026 | 18/11/2026 | [Cloud Library](../../2-proposal/) |
 | 5 | Phối hợp với nhóm kiểm tra chức năng mượn, trả sách, gửi yêu cầu, đăng bản thảo và duyệt xuất bản. Ghi nhận các vấn đề liên quan đến dữ liệu Cloud Library. | 19/11/2026 | 19/11/2026 | [Cloud Library](../../2-proposal/) |
-| 6 | Tìm hiểu tích hợp Amazon SES và EventBridge Scheduler cho chức năng nhắc hạn trả sách. Chuẩn bị tài liệu mô tả các dịch vụ AWS sử dụng trong dự án. | 20/11/2026 | 20/11/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
+| 6 | Tìm hiểu tích hợp Amazon SES và EventBridge Scheduler cho chức năng nhắc hạn trả sách. Chuẩn bị tài liệu mô tả các dịch vụ AWS sử dụng trong dự án. | 20/11/2026 | 20/11/2026 | [Google Drive – Tài liệu và ảnh minh chứng](https://drive.google.com/drive/folders/1VDQeDAiaAYQBBhHDnUk2l30euKb1CAEl?usp=sharing) |
 | 7 | Cùng bạn Quang Vỹ lên ý tưởng cho bốn bài blog chia sẻ kiến thức AWS và kinh nghiệm làm Cloud Library. Chuẩn bị hình ảnh minh chứng, tiếp tục cập nhật Workshop song ngữ. | 21/11/2026 | 21/11/2026 | [Cloud Library](../../2-proposal/) |
 
 ### Kết quả ghi nhận tuần 9
