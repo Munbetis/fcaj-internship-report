@@ -1,32 +1,42 @@
 ---
-title : "Clean up"
+title: "Cleanup"
 date : 2024-01-01
 weight : 6
 chapter : false
 pre : " <b> 5.6. </b> "
 ---
-Congratulations on completing this workshop! 
-In this workshop, you learned architecture patterns for accessing Amazon S3 without using the Public Internet. 
-+ By creating a gateway endpoint, you enabled direct communication between EC2 resources and Amazon S3, without traversing an Internet Gateway. 
-+ By creating an interface endpoint you extended S3 connectivity to resources running in your on-premises data center via AWS Site-to-Site VPN or Direct Connect. 
 
-#### clean up
-1. Navigate to Hosted Zones on the left side of Route 53 console. Click the name of *s3.us-east-1.amazonaws.com* zone. Click Delete and confirm deletion by typing delete. 
+# AWS operations and resource cleanup
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
+## 1. Shared environment versus temporary resources
 
-2. Disassociate the Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
+Cloud Library uses AWS resources containing real accounts and books. The DynamoDB table, content S3 bucket, Cognito User Pool, Lambda/API and CloudFront website may remain in use after the workshop. **Do not delete the shared CloudFormation stack or production data to complete a cleanup exercise.**
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
+Running the `final` application with `npm start` does not automatically create an AWS stack. Stop the local launcher with **`Ctrl + C`**. There is no reason to delete DynamoDB or S3 just to stop the local interface.
 
-4. Open the CloudFormation console  and delete the two CloudFormation Stacks that you created for this lab:
-+ PLOnpremSetup
-+ PLCloudSetup
+## 2. Checks before infrastructure changes
 
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
+1. Confirm the **AWS Account**, `ap-southeast-1` Region and authorized identity.
+2. Identify the active stack and compare it with the project's private deployment configuration.
+3. Identify resources holding existing data, including `CloudLibraryWorkspace`, the content bucket and Cognito User Pool.
+4. Inspect the **CloudFormation Change Set** and stop if unexpected `Replacement` or `Deletion` is proposed.
+5. Maintain `existingResources` and `requireExistingStack` settings when updating code while preserving accounts and books.
+6. Back up configuration and prepare a recovery plan before changing Cognito settings, S3 CORS or access policies.
 
-5. Delete S3 buckets
-+ Open S3 console
-+ Choose the bucket we created for the lab, click and confirm empty. Click delete and confirm delete.
+Records in different User Pools or tables are **not merged automatically**. Updating `.env` alone also does not change the backend Lambda configuration.
 
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+## 3. Authorized cleanup of temporary lab resources
+
+Only remove resources created exclusively for a lab, after verifying they are unused and obtaining authorization from the AWS account owner. Review artifact buckets, builds, logs, retention policies and billable resources. Do not delete a stack merely because it is named `cloud-library` without understanding its data retention settings.
+
+Resources with a **Retain** policy may survive stack deletion, while other resources may be removed. Review the exact impact before executing any cleanup.
+
+## 4. Cost monitoring after the workshop
+
+In **Billing & Cost Management**, review CloudFront, Lambda, API Gateway, DynamoDB, S3 and CloudWatch usage. Check optional SES, Scheduler and Gemini usage where applicable. Budgets are alerts, not automatic shutdown switches, so monitor spending or implement separately approved controls.
+
+## 5. Conclusion
+
+This workshop documents a multi-role library application with AWS serverless hosting, DynamoDB business records, S3 files, Cognito authentication and a Gemini assistant. The `final` branch is the source-code reference, while infrastructure updates and cleanup must prioritize **protecting existing users and data**.
+
+**Code and documentation:** [Preserve existing data](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/DEPLOY_KEEP_EXISTING_DATA.md) · [AWS deployment guide](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/AWS_DEPLOYMENT.md) · [Deploy script](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/deploy-aws.mjs) · [Final branch](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final).

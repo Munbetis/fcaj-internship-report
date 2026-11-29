@@ -1,242 +1,83 @@
 ---
-title : "Các bước chuẩn bị"
+title: "Các bước chuẩn bị"
 date : 2024-01-01 
 weight : 2
 chapter : false
 pre : " <b> 5.2. </b> "
 ---
 
-#### IAM permissions
-Gắn IAM permission policy sau vào tài khoản aws user của bạn để triển khai và dọn dẹp tài nguyên trong workshop này.
+# Chuẩn bị môi trường và chạy mã nguồn nhánh final
+
+## 1. Yêu cầu
+
+Sử dụng Windows 11 với PowerShell và VS Code (hoặc môi trường tương đương). Cài **Git**, **Node.js từ 22.12 trở lên**, npm và Internet. Không cần Docker, Java hay DynamoDB Local để chạy chế độ chia sẻ `npm start` của bản `final`.
+
+Kiểm tra công cụ:
+
+```powershell
+git --version
+node --version
+npm --version
 ```
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": [
-                "cloudformation:*",
-                "cloudwatch:*",
-                "ec2:AcceptTransitGatewayPeeringAttachment",
-                "ec2:AcceptTransitGatewayVpcAttachment",
-                "ec2:AllocateAddress",
-                "ec2:AssociateAddress",
-                "ec2:AssociateIamInstanceProfile",
-                "ec2:AssociateRouteTable",
-                "ec2:AssociateSubnetCidrBlock",
-                "ec2:AssociateTransitGatewayRouteTable",
-                "ec2:AssociateVpcCidrBlock",
-                "ec2:AttachInternetGateway",
-                "ec2:AttachNetworkInterface",
-                "ec2:AttachVolume",
-                "ec2:AttachVpnGateway",
-                "ec2:AuthorizeSecurityGroupEgress",
-                "ec2:AuthorizeSecurityGroupIngress",
-                "ec2:CreateClientVpnEndpoint",
-                "ec2:CreateClientVpnRoute",
-                "ec2:CreateCustomerGateway",
-                "ec2:CreateDhcpOptions",
-                "ec2:CreateFlowLogs",
-                "ec2:CreateInternetGateway",
-                "ec2:CreateLaunchTemplate",
-                "ec2:CreateNetworkAcl",
-                "ec2:CreateNetworkInterface",
-                "ec2:CreateNetworkInterfacePermission",
-                "ec2:CreateRoute",
-                "ec2:CreateRouteTable",
-                "ec2:CreateSecurityGroup",
-                "ec2:CreateSubnet",
-                "ec2:CreateSubnetCidrReservation",
-                "ec2:CreateTags",
-                "ec2:CreateTransitGateway",
-                "ec2:CreateTransitGatewayPeeringAttachment",
-                "ec2:CreateTransitGatewayPrefixListReference",
-                "ec2:CreateTransitGatewayRoute",
-                "ec2:CreateTransitGatewayRouteTable",
-                "ec2:CreateTransitGatewayVpcAttachment",
-                "ec2:CreateVpc",
-                "ec2:CreateVpcEndpoint",
-                "ec2:CreateVpcEndpointConnectionNotification",
-                "ec2:CreateVpcEndpointServiceConfiguration",
-                "ec2:CreateVpnConnection",
-                "ec2:CreateVpnConnectionRoute",
-                "ec2:CreateVpnGateway",
-                "ec2:DeleteCustomerGateway",
-                "ec2:DeleteFlowLogs",
-                "ec2:DeleteInternetGateway",
-                "ec2:DeleteNetworkInterface",
-                "ec2:DeleteNetworkInterfacePermission",
-                "ec2:DeleteRoute",
-                "ec2:DeleteRouteTable",
-                "ec2:DeleteSecurityGroup",
-                "ec2:DeleteSubnet",
-                "ec2:DeleteSubnetCidrReservation",
-                "ec2:DeleteTags",
-                "ec2:DeleteTransitGateway",
-                "ec2:DeleteTransitGatewayPeeringAttachment",
-                "ec2:DeleteTransitGatewayPrefixListReference",
-                "ec2:DeleteTransitGatewayRoute",
-                "ec2:DeleteTransitGatewayRouteTable",
-                "ec2:DeleteTransitGatewayVpcAttachment",
-                "ec2:DeleteVpc",
-                "ec2:DeleteVpcEndpoints",
-                "ec2:DeleteVpcEndpointServiceConfigurations",
-                "ec2:DeleteVpnConnection",
-                "ec2:DeleteVpnConnectionRoute",
-                "ec2:Describe*",
-                "ec2:DetachInternetGateway",
-                "ec2:DisassociateAddress",
-                "ec2:DisassociateRouteTable",
-                "ec2:GetLaunchTemplateData",
-                "ec2:GetTransitGatewayAttachmentPropagations",
-                "ec2:ModifyInstanceAttribute",
-                "ec2:ModifySecurityGroupRules",
-                "ec2:ModifyTransitGatewayVpcAttachment",
-                "ec2:ModifyVpcAttribute",
-                "ec2:ModifyVpcEndpoint",
-                "ec2:ReleaseAddress",
-                "ec2:ReplaceRoute",
-                "ec2:RevokeSecurityGroupEgress",
-                "ec2:RevokeSecurityGroupIngress",
-                "ec2:RunInstances",
-                "ec2:StartInstances",
-                "ec2:StopInstances",
-                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
-                "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
-                "iam:AddRoleToInstanceProfile",
-                "iam:AttachRolePolicy",
-                "iam:CreateInstanceProfile",
-                "iam:CreatePolicy",
-                "iam:CreateRole",
-                "iam:DeleteInstanceProfile",
-                "iam:DeletePolicy",
-                "iam:DeleteRole",
-                "iam:DeleteRolePolicy",
-                "iam:DetachRolePolicy",
-                "iam:GetInstanceProfile",
-                "iam:GetPolicy",
-                "iam:GetRole",
-                "iam:GetRolePolicy",
-                "iam:ListPolicyVersions",
-                "iam:ListRoles",
-                "iam:PassRole",
-                "iam:PutRolePolicy",
-                "iam:RemoveRoleFromInstanceProfile",
-                "lambda:CreateFunction",
-                "lambda:DeleteFunction",
-                "lambda:DeleteLayerVersion",
-                "lambda:GetFunction",
-                "lambda:GetLayerVersion",
-                "lambda:InvokeFunction",
-                "lambda:PublishLayerVersion",
-                "logs:CreateLogGroup",
-                "logs:DeleteLogGroup",
-                "logs:DescribeLogGroups",
-                "logs:PutRetentionPolicy",
-                "route53:ChangeTagsForResource",
-                "route53:CreateHealthCheck",
-                "route53:CreateHostedZone",
-                "route53:CreateTrafficPolicy",
-                "route53:DeleteHostedZone",
-                "route53:DisassociateVPCFromHostedZone",
-                "route53:GetHostedZone",
-                "route53:ListHostedZones",
-                "route53domains:ListDomains",
-                "route53domains:ListOperations",
-                "route53domains:ListTagsForDomain",
-                "route53resolver:AssociateResolverEndpointIpAddress",
-                "route53resolver:AssociateResolverRule",
-                "route53resolver:CreateResolverEndpoint",
-                "route53resolver:CreateResolverRule",
-                "route53resolver:DeleteResolverEndpoint",
-                "route53resolver:DeleteResolverRule",
-                "route53resolver:DisassociateResolverEndpointIpAddress",
-                "route53resolver:DisassociateResolverRule",
-                "route53resolver:GetResolverEndpoint",
-                "route53resolver:GetResolverRule",
-                "route53resolver:ListResolverEndpointIpAddresses",
-                "route53resolver:ListResolverEndpoints",
-                "route53resolver:ListResolverRuleAssociations",
-                "route53resolver:ListResolverRules",
-                "route53resolver:ListTagsForResource",
-                "route53resolver:UpdateResolverEndpoint",
-                "route53resolver:UpdateResolverRule",
-                "s3:AbortMultipartUpload",
-                "s3:CreateBucket",
-                "s3:DeleteBucket",
-                "s3:DeleteObject",
-                "s3:GetAccountPublicAccessBlock",
-                "s3:GetBucketAcl",
-                "s3:GetBucketOwnershipControls",
-                "s3:GetBucketPolicy",
-                "s3:GetBucketPolicyStatus",
-                "s3:GetBucketPublicAccessBlock",
-                "s3:GetObject",
-                "s3:GetObjectVersion",
-                "s3:GetBucketVersioning",
-                "s3:ListAccessPoints",
-                "s3:ListAccessPointsForObjectLambda",
-                "s3:ListAllMyBuckets",
-                "s3:ListBucket",
-                "s3:ListBucketMultipartUploads",
-                "s3:ListBucketVersions",
-                "s3:ListJobs",
-                "s3:ListMultipartUploadParts",
-                "s3:ListMultiRegionAccessPoints",
-                "s3:ListStorageLensConfigurations",
-                "s3:PutAccountPublicAccessBlock",
-                "s3:PutBucketAcl",
-                "s3:PutBucketPolicy",
-                "s3:PutBucketPublicAccessBlock",
-                "s3:PutObject",
-                "secretsmanager:CreateSecret",
-                "secretsmanager:DeleteSecret",
-                "secretsmanager:DescribeSecret",
-                "secretsmanager:GetSecretValue",
-                "secretsmanager:ListSecrets",
-                "secretsmanager:ListSecretVersionIds",
-                "secretsmanager:PutResourcePolicy",
-                "secretsmanager:TagResource",
-                "secretsmanager:UpdateSecret",
-                "sns:ListTopics",
-                "ssm:DescribeInstanceProperties",
-                "ssm:DescribeSessions",
-                "ssm:GetConnectionStatus",
-                "ssm:GetParameters",
-                "ssm:ListAssociations",
-                "ssm:ResumeSession",
-                "ssm:StartSession",
-                "ssm:TerminateSession"
-            ],
-            "Resource": "*"
-        }
-    ]
+
+## 2. Tải đúng mã nguồn từ GitHub
+
+```powershell
+git clone --branch final --single-branch https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem.git
+cd CloudLibraryManagementSystem/app
+npm ci
+```
+
+Lệnh `--branch final` lấy đúng phiên bản Workshop. Các lệnh npm phải chạy trong thư mục **`app`**, nơi có `package.json`.
+
+## 3. Chạy nhanh, sử dụng backend AWS dùng chung
+
+```powershell
+npm start
+```
+
+Mở **http://127.0.0.1:5173/** hoặc địa chỉ terminal thông báo. Launcher sẽ chuẩn bị frontend nếu cần và chuyển tiếp các yêu cầu `/api/v1` đến backend AWS. Chế độ này **không cần** file `.env`, AWS CLI, User IAM hay chạy `npm run api` riêng. Người dùng đăng nhập bằng tài khoản Cloud Library, không phải tài khoản AWS Console.
+
+Ứng dụng dùng dữ liệu AWS chung. Khi demo, chỉ sử dụng tài khoản và dữ liệu thử nghiệm đã được phép; thao tác tạo, sửa, xóa có thể ảnh hưởng người dùng khác. Dừng ứng dụng bằng `Ctrl + C`.
+
+![Khởi động giao diện cục bộ bằng npm start, sử dụng backend AWS dùng chung.](/images/5-Workshop/minh-chung-final/A04-npm-start.png)
+
+*Khởi động giao diện cục bộ bằng npm start, sử dụng backend AWS dùng chung.*
+
+## 4. Chạy phục vụ phát triển backend
+
+Nếu cần chỉnh sửa API hoặc chạy backend tại máy, cần có AWS CLI, quyền truy cập tài nguyên dự án và cấu hình riêng trong `app/.env`.
+
+```powershell
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
 }
-
+aws login --profile cloud-library-new --region ap-southeast-1
+aws sts get-caller-identity --profile cloud-library-new --region ap-southeast-1
+npm run dev
 ```
 
-#### Khởi tạo tài nguyên bằng CloudFormation
+Các biến `APP_MODE=aws`, `AWS_PROFILE`, `DYNAMODB_TABLE`, `CONTENT_BUCKET`, `COGNITO_USER_POOL_ID` và cấu hình liên quan phải khớp tài nguyên thực tế đã được cấp quyền. **Không giữ `DYNAMODB_ENDPOINT` trỏ DynamoDB Local khi dùng AWS thật**. Không nhập khóa API Gemini, mật khẩu hoặc access key vào frontend hay GitHub.
 
-Trong lab này, chúng ta sẽ dùng N.Virginia region (us-east-1).
+Khi tách thành hai terminal để kiểm tra:
 
-Để chuẩn bị cho môi trường làm workshop, chúng ta deploy CloudFormation template sau (click link): [PrivateLinkWorkshop ](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.us-east-1.amazonaws.com/reinvent-endpoints-builders-session/Nested.yaml&stackName=PLCloudSetup). Để nguyên các lựa chọn mặc định.
+```powershell
+# Terminal 1
+npm run api
+```
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack1.png)
+```powershell
+# Terminal 2
+npm run dev:frontend
+```
 
-+ Lựa chọn 2 mục acknowledgement 
-+ Chọn Create stack
+## 5. Mở bản website công khai
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack2.png)
+Website ghi trong README của nhánh `final`: **[https://d1l9tu0i42lvdu.cloudfront.net/](https://d1l9tu0i42lvdu.cloudfront.net/)**. Trang này sử dụng hạ tầng AWS; không cần chạy Hugo hoặc `npm start` để người dùng bên ngoài truy cập.
 
-Quá trình triển khai CloudFormation cần khoảng 15 phút để hoàn thành.
+**Liên kết mã nguồn:** [README nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/README.md) · [package.json và scripts](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/package.json) · [Script npm start](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/start-share.mjs) · [Cấu hình máy chia sẻ](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/share.config.json) · [Hướng dẫn chạy chia sẻ](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/ONE_COMMAND_SHARE.md).
 
-![complete](/images/5-Workshop/5.2-Prerequisite/complete.png)
+![Giao diện website Cloud Library được phân phối qua Amazon CloudFront.](/images/5-Workshop/minh-chung-final/A03-cloudfront-website.png)
 
-+ 2 VPCs đã được tạo
+*Giao diện website Cloud Library được phân phối qua Amazon CloudFront.*
 
-![vpcs](/images/5-Workshop/5.2-Prerequisite/vpcs.png)
-
-+ 3 EC2s đã được tạo
-
-![EC2](/images/5-Workshop/5.2-Prerequisite/ec2.png)

@@ -1,55 +1,66 @@
 ---
-title : "Kiểm tra Interface Endpoint"
+title: "Kiểm tra Amazon Cognito"
 date : 2024-01-01
 weight : 3
 chapter : false
 pre : " <b> 5.4.3 </b> "
 ---
 
-#### Lấy regional DNS name (tên DNS khu vực) của S3 interface endpoint
-1. Trong Amazon VPC menu, chọn Endpoints.
+# Amazon Cognito và phân quyền theo vai trò
 
-2. Click tên của endpoint chúng ta mới tạo ở mục 4.2: s3-interface-endpoint. Click details và lưu lại regional DNS name của endpoint (cái đầu tiên) vào text-editor của bạn để dùng ở các bước sau.
+## 1. Xác thực người dùng
 
-![dns name](/images/5-Workshop/5.4-S3-onprem/dns.png)
+Cloud Library sử dụng **Amazon Cognito User Pool** để thực hiện đăng ký, xác minh email, đăng nhập và quản lý phiên. User Pool của môi trường dự án được ghi nhận với tên **`CloudLibrary-Team`**, website dùng App Client **`cloud-library-team-web`**, tại Region **Singapore**.
 
-#### Kết nối đến EC2 instance ở trong "VPC On-prem" (giả lập môi trường truyền thống)
-
-1. Đi đến **Session manager** bằng cách gõ "session manager" vào ô tìm kiếm
-
-2. Click **Start Session**, chọn EC2 instance có tên **Test-Interface-Endpoint**. EC2 instance này đang chạy trên "VPC On-prem" và sẽ được sử dụng để kiểm tra kết nối đến Amazon S3 thông qua Interface endpoint. Session Manager sẽ mở 1 browser tab mới với shell prompt: **sh-4.2 $**
-
-![Start session](/images/5-Workshop/5.4-S3-onprem/start-session.png)
-
-3. Đi đến ssm-user's home directory với lệnh "cd ~"
-
-4. Tạo 1 file tên testfile2.xyz
-```
-fallocate -l 1G testfile2.xyz
+```text
+Đăng ký → nhận mã email → xác minh email → đăng nhập
+                                            ↓
+                                  Phiên / token hợp lệ
+                                            ↓
+                           Backend kiểm tra quyền nghiệp vụ
+                                            ↓
+                              Truy cập chức năng được phép
 ```
 
-![user](/images/5-Workshop/5.4-S3-onprem/cli1.png)
+Đăng nhập được xác nhận bởi Cognito, nhưng **vai trò và quyền thực hiện thao tác** cần được backend kiểm tra với trạng thái tài khoản và chính sách của hệ thống.
 
-5. Copy file vào S3 bucket mình tạo ở section 4.2
-```
-aws s3 cp --endpoint-url https://bucket.<Regional-DNS-Name> testfile2.xyz s3://<your-bucket-name>
-``` 
-+ Câu lệnh này yêu cầu thông số --endpoint-url, bởi vì bạn cần sử dụng DNS name chỉ định cho endpoint để truy cập vào S3 thông qua Interface endpoint.
-+ Không lấy ' * ' khi copy/paste tên DNS khu vực.
-+ Cung cấp tên S3 bucket của bạn
+![Tổng quan Amazon Cognito User Pool CloudLibrary-Team.](/images/5-Workshop/minh-chung-final/A08-1-cognito-pool.png)
 
-![copy file](/images/5-Workshop/5.4-S3-onprem/cli2.png)
+*Tổng quan Amazon Cognito User Pool CloudLibrary-Team.*
 
-Bây giờ tệp đã được thêm vào bộ chứa S3 của bạn. Hãy kiểm tra bộ chứa S3 của bạn trong bước tiếp theo.
+## 2. Bốn nhóm người dùng
 
-#### Kiểm tra Object trong S3 bucket
+| Vai trò | Chức năng chính |
+| --- | --- |
+| Độc giả | Tra cứu, đọc sách, yêu thích, gửi và theo dõi phiếu mượn |
+| Tác giả | Nộp hồ sơ tác giả, quản lý bản thảo và gửi xét duyệt |
+| Thủ thư | Xác nhận bàn giao, nhận trả, gia hạn và quản lý bản sách |
+| Quản trị viên | Duyệt tác giả/tác phẩm, quản lý sách, tài khoản và quy định |
 
-1. Đi đến S3 console
-2. Click Buckets
-3. Click tên bucket của bạn và bạn sẽ thấy testfile2.xyz đã được thêm vào s3 bucket của bạn
+Một tài khoản **Cognito của Cloud Library không phải IAM User** và không được dùng để đăng nhập AWS Console. Vai trò trên giao diện không thể thay thế việc backend xác minh quyền.
 
-![check bucket](/images/5-Workshop/5.4-S3-onprem/check-bucket.png)
+![Bốn nhóm quyền reader, author, librarian và admin trong Amazon Cognito.](/images/5-Workshop/minh-chung-final/A08-2-cognito-groups.png)
 
+*Bốn nhóm quyền reader, author, librarian và admin trong Amazon Cognito.*
 
+## 3. Quy trình kiểm tra
 
+1. Vào **Amazon Cognito → User pools**, mở `CloudLibrary-Team` và xem ứng dụng trong **App clients**.
+2. Kiểm tra phương thức đăng ký, xác minh email và các nhóm người dùng nếu đã được cấu hình.
+3. Mở website Cloud Library; thử đăng ký bằng email thử nghiệm được phép sử dụng.
+4. Hoàn thành xác minh email và đăng nhập.
+5. Đối chiếu chức năng hiển thị với vai trò, rồi thử một thao tác yêu cầu phân quyền để kiểm tra kết quả trả về từ backend.
+6. Thử đăng xuất và đăng nhập lại; kiểm tra phiên và dữ liệu yêu thích được gắn với đúng tài khoản.
+
+Không ghi hình OTP, mật khẩu, JWT, Session Cookie hoặc thông tin định danh cá nhân của người khác. Không chỉnh quyền IAM để sửa một lỗi phân quyền nghiệp vụ khi chưa xác định nguyên nhân.
+
+**Mã nguồn:** [Cognito/auth backend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/auth.mjs) · [Trang xác thực](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AuthPage.jsx) · [Xử lý xác minh/khôi phục](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AccountRecovery.jsx) · [Kiểm tra quyền nghiệp vụ](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/library.mjs).
+
+![Giao diện đăng nhập tài khoản Cloud Library.](/images/5-Workshop/minh-chung-final/A09-1-login.png)
+
+*Giao diện đăng nhập tài khoản Cloud Library.*
+
+![Giao diện đăng ký tài khoản độc giả Cloud Library.](/images/5-Workshop/minh-chung-final/A09-2-register.png)
+
+*Giao diện đăng ký tài khoản độc giả Cloud Library.*
 

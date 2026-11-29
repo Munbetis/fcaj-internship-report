@@ -5,54 +5,25 @@ weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian:** 26/10/2026 – 31/10/2026. **Trạng thái:** Theo nhật ký thực tập.
 
-### Mục tiêu tuần 6:
+### Mục tiêu tuần 6
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tìm hiểu SQS, SNS, EventBridge và Step Functions.
+- Tiếp cận Cognito, xác thực tài khoản và kiểm tra dữ liệu yêu thích trong Cloud Library.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành dự kiến / thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Tìm hiểu Application Integration, Amazon SQS và SNS. Nghiên cứu cơ chế hàng đợi, thông báo và khả năng ứng dụng vào quy trình quản lý thư viện. | 26/10/2026 | 26/10/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 3 | Nghiên cứu Amazon SQS và thao tác gửi, nhận thông điệp. Tiếp tục hoàn thiện dữ liệu sách, kiểm tra khả năng truy xuất và phối hợp với thành viên Backend. | 27/10/2026 | 27/10/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 4 | Tìm hiểu Amazon SNS và mô hình Publish/Subscribe. Nghiên cứu Amazon Cognito User Pool và Hosted UI để hỗ trợ đăng ký, đăng nhập trong Cloud Library. | 28/10/2026 | 28/10/2026 | [Cloud Library](../../2-proposal/) |
+| 5 | Tìm hiểu Amazon EventBridge, Event Bus, Rules và Targets. Khảo sát khả năng tự động hóa thông báo nhắc hạn trả sách bằng EventBridge Scheduler và Amazon SES. | 29/10/2026 | 29/10/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 6 | Nghiên cứu AWS Step Functions. Phối hợp với Backend và Frontend kiểm tra đăng ký, xác minh email, đăng nhập và lưu danh sách sách yêu thích của Cloud Library. | 30/10/2026 | 30/10/2026 | [Cloud Library](../../2-proposal/) |
+| 7 | Tham khảo bài thực hành Event-driven Architecture. Tổng hợp kiến thức tích hợp dịch vụ, cập nhật nhật ký và bổ sung nội dung kỹ thuật cho website Workshop. | 31/10/2026 | 31/10/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả ghi nhận tuần 6
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Tìm hiểu ứng dụng Cognito User Pool cho đăng ký, xác minh email và đăng nhập; phối hợp kiểm tra dữ liệu yêu thích và nghiên cứu phương án nhắc hạn trả.

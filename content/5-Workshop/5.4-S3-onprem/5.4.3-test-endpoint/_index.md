@@ -1,59 +1,66 @@
 ---
-title : "Test the Interface Endpoint"
+title: "Inspect Amazon Cognito"
 date : 2024-01-01
 weight : 3
 chapter : false
 pre : " <b> 5.4.3 </b> "
 ---
 
-#### Get the regional DNS name of S3 interface endpoint
-1. From the Amazon VPC menu, choose Endpoints.
+# Amazon Cognito and role-based authorization
 
-2. Click the name of newly created endpoint: s3-interface-endpoint. Click details and save the regional DNS name of the endpoint (the first one) to your text-editor for later use. 
+## 1. User authentication
 
-![dns name](/images/5-Workshop/5.4-S3-onprem/dns.png)
+Cloud Library uses an **Amazon Cognito User Pool** for registration, email confirmation, sign-in and sessions. The project environment records the User Pool **`CloudLibrary-Team`** and website App Client **`cloud-library-team-web`** in the **Singapore** Region.
 
-
-#### Connect to EC2 instance in "VPC On-prem"
-
-1. Navigate to **Session manager** by typing "session manager" in the search box 
-
-2. Click **Start Session**, and select the EC2 instance named **Test-Interface-Endpoint**. This EC2 instance is running in "VPC On-prem" and will be used to test connectivty to Amazon S3 through the Interface endpoint we just created. Session Manager will open a new browser tab with a shell prompt: **sh-4.2 $**
-
-![Start session](/images/5-Workshop/5.4-S3-onprem/start-session.png)
-
-3. Change to the ssm-user's home directory with command "cd ~"
-
-4. Create a file named testfile2.xyz
-```
-fallocate -l 1G testfile2.xyz
+```text
+Sign up → email code → confirm email → sign in
+                                        ↓
+                               Valid session / tokens
+                                        ↓
+                          Backend validates business role
+                                        ↓
+                              Access approved features
 ```
 
-![user](/images/5-Workshop/5.4-S3-onprem/cli1.png)
+Cognito handles identity verification, but **business roles and permissions** must still be evaluated by the backend against account state and application policies.
 
+![Amazon Cognito CloudLibrary-Team User Pool overview.](/images/5-Workshop/minh-chung-final/A08-1-cognito-pool.png)
 
-5. Copy file to the same S3 bucket we created in section 3.2
+*Amazon Cognito CloudLibrary-Team User Pool overview.*
 
-```
-aws s3 cp --endpoint-url https://bucket.<Regional-DNS-Name> testfile2.xyz s3://<your-bucket-name>
-``` 
-+ This command requires the --endpoint-url parameter, because you need to use the endpoint-specific DNS name to access S3 using an Interface endpoint.
-+ Do not include the leading ' * ' when copying/pasting the regional DNS name.
-+ Provide your S3 bucket name created earlier
+## 2. Four application roles
 
-![copy file](/images/5-Workshop/5.4-S3-onprem/cli2.png)
+| Role | Main features |
+| --- | --- |
+| Reader | Catalog, reading, favorites and loan requests |
+| Author | Author registration, manuscript drafts and submissions |
+| Librarian | Handover, returns, renewals and copy management |
+| Administrator | Review authors/books, manage accounts, books and policies |
 
+A **Cognito application account is not an AWS IAM user** and does not grant AWS Console access. UI role displays do not replace backend authorization checks.
 
-Now the file has been added to your S3 bucket. Let check your S3 bucket in the next step.
+![The reader, author, librarian and admin groups in Amazon Cognito.](/images/5-Workshop/minh-chung-final/A08-2-cognito-groups.png)
 
-#### Check Object in S3 bucket
+*The reader, author, librarian and admin groups in Amazon Cognito.*
 
-1. Navigate to S3 console
-2. Click Buckets
-3. Click the name of your bucket and you will see testfile2.xyz has been added to your bucket
+## 3. Validation workflow
 
-![check bucket](/images/5-Workshop/5.4-S3-onprem/check-bucket.png)
+1. Open **Amazon Cognito → User pools**, select `CloudLibrary-Team` and review **App clients**.
+2. Inspect sign-up, email confirmation and configured user groups where available.
+3. Open Cloud Library and register with an approved test email.
+4. Complete email confirmation and sign in.
+5. Compare available screens with the account role, then test an authorized business action and its backend response.
+6. Sign out and sign in again to verify the session and account-specific favorites.
 
+Do not record OTPs, passwords, JWTs, session cookies or other people's personal identifiers. Diagnose business authorization separately from IAM permissions.
 
+**Source links:** [Cognito/auth backend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/auth.mjs) · [Authentication screen](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AuthPage.jsx) · [Confirmation and recovery](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AccountRecovery.jsx) · [Backend authorization](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/library.mjs).
 
+![Cloud Library account sign-in screen.](/images/5-Workshop/minh-chung-final/A09-1-login.png)
+
+*Cloud Library account sign-in screen.*
+
+![Cloud Library reader registration screen.](/images/5-Workshop/minh-chung-final/A09-2-register.png)
+
+*Cloud Library reader registration screen.*
 

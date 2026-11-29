@@ -1,18 +1,18 @@
 ---
-title : "Truy cập S3 từ VPC"
+title: "Dữ liệu sách với DynamoDB"
 date : 2024-01-01 
 weight : 3
 chapter : false
 pre : " <b> 5.3. </b> "
 ---
 
-#### Sử dụng Gateway endpoint
+# Cơ sở dữ liệu và nguồn sách
 
-Trong phần này, bạn sẽ tạo một Gateway endpoint để truy cập Amazon S3 từ một EC2 instance. Gateway endpoint sẽ cho phép tải một object lên S3 bucket mà không cần sử dụng Internet Công cộng. Để tạo endpoint, bạn phải chỉ định VPC mà bạn muốn tạo endpoint và dịch vụ (trong trường hợp này là S3) mà bạn muốn thiết lập kết nối.
+Dữ liệu của Cloud Library được chia thành **dữ liệu nghiệp vụ** và **nội dung tệp**. Amazon DynamoDB lưu những bản ghi có khóa và trạng thái, gồm sách, tài khoản ứng dụng, yêu thích, phiếu mượn, yêu cầu và bản thảo. Amazon S3 quản lý các tệp như ảnh bìa, PDF và nội dung chương. Các bản sách đọc trực tuyến sử dụng nguồn **Standard Ebooks**, không chuyển người đọc sang Gutendex/Gutenberg.
 
-![overview](/images/5-Workshop/5.3-S3-vpc/diagram2.png)
+Quy trình quan trọng là **lưu metadata và trạng thái trong DynamoDB, quản lý tệp riêng trên S3, rồi để backend kiểm tra quyền trước khi cung cấp dữ liệu cho frontend**.
 
-#### Nội dung
+1. [5.3.1. Tổ chức và truy vấn DynamoDB](5.3.1-create-gwe/)
+2. [5.3.2. Chuẩn bị nguồn Standard Ebooks](5.3.2-test-gwe/)
 
-- [Tạo gateway endpoint](3.1-create-gwe/)
-- [Test gateway endpoint](3.2-test-gwe/)
+**Mã nguồn:** [repository.mjs](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/repository.mjs) · [standard-ebooks.mjs](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/standard-ebooks.mjs) · [Tài liệu API và DynamoDB](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/API_DYNAMODB.md).

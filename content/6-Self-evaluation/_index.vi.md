@@ -16,7 +16,7 @@ Các hoạt động nghiên cứu, thực hành và chuẩn bị báo cáo giúp
 
 Trong đó, em tập trung nghiên cứu các dịch vụ như Amazon DynamoDB, AWS Lambda, Amazon API Gateway và Amazon S3, đồng thời tìm hiểu kiến trúc Serverless và cách ứng dụng AWS vào hệ thống quản lý thư viện.
 
-Bên cạnh đó, em tham gia nghiên cứu và xây dựng nội dung cho đề tài nhóm **Cloud Library Management System**, đồng thời chuẩn bị các bài blog chia sẻ kiến thức về Amazon DynamoDB, AWS Cost Optimization và Amazon Bedrock Knowledge Bases kết hợp Retrieval-Augmented Generation (RAG).
+Trong dự án nhóm **Cloud Library Management System**, em phụ trách thiết kế và quản lý dữ liệu, tham gia tích hợp các dịch vụ lưu trữ và xác thực AWS, phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai. Em cũng phối hợp biên soạn bốn bài blog chia sẻ kiến thức về Amazon DynamoDB, Amazon Cognito, Amazon S3 và AWS Amplify. Bài viết về Amplify thuộc phạm vi tìm hiểu, không phải công cụ triển khai cuối của Cloud Library.
 
 Thông qua những hoạt động này, em từng bước phát triển kiến thức chuyên môn, khả năng tự học, kỹ năng giải quyết vấn đề và tinh thần trách nhiệm trong công việc.
 

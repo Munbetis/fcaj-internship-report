@@ -1,40 +1,58 @@
 ---
-title : "Tạo một Gateway Endpoint"
+title: "Kiểm tra bảng DynamoDB"
 date : 2024-01-01 
 weight : 1
 chapter : false
 pre : " <b> 5.3.1 </b> "
 ---
 
-1. Mở [Amazon VPC console](https://us-east-1.console.aws.amazon.com/vpc/home?region=us-east-1#Home:)
-2. Trong thanh điều hướng, chọn **Endpoints**, click **Create Endpoint**:
+# Tổ chức và truy vấn dữ liệu bằng Amazon DynamoDB
 
-{{% notice note %}}
-Bạn sẽ thấy 6 điểm cuối VPC hiện có hỗ trợ AWS Systems Manager (SSM). Các điểm cuối này được Mẫu CloudFormation triển khai tự động cho workshop này.
-{{% /notice %}}
+## 1. Bảng dữ liệu của hệ thống
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/endpoints.png)
+Tại **AWS Console → DynamoDB → Tables**, Cloud Library sử dụng bảng **`CloudLibraryWorkspace`**, Region **`ap-southeast-1` (Singapore)**. Bảng dùng khóa chính kết hợp gồm `PK` (Partition Key) và `SK` (Sort Key), đều ở dạng chuỗi. Một bảng chứa nhiều loại Item để phục vụ các chức năng khác nhau, theo hướng *single-table design*.
 
-3. Trong Create endpoint console:
-+ Đặt tên cho endpoint: s3-gwe
-+ Trong service category, chọn **aws services**
+| Thuộc tính | Giá trị đã quan sát | Ý nghĩa |
+| --- | --- | --- |
+| `PK` | `LIBRARY` | Phân vùng dữ liệu thư viện |
+| `SK` | `books#aws-foundations` | Khóa bản ghi sách |
+| `SK` | `books#data-design` | Một bản ghi sách khác |
+| `SK` | `accessLogs#...` | Nhóm bản ghi nhật ký truy cập |
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/create-s3-gwe1.png)
+Các dòng `books#...` được quan sát trên AWS Console, trong khi những Item khác như `REQUEST`, `UPLOAD` và `LIBRARY` thể hiện nhiều nhóm dữ liệu dùng chung bảng.
 
-+ Trong **Services**, gõ "s3" trong hộp tìm kiếm và chọn dịch vụ với loại **gateway**
+![Bảng DynamoDB CloudLibraryWorkspace: PK/SK dạng String, On-demand và trạng thái Active.](/images/5-Workshop/minh-chung-final/A05-1-dynamodb-settings.png)
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/services.png)
+*Bảng DynamoDB CloudLibraryWorkspace: PK/SK dạng String, On-demand và trạng thái Active.*
 
-+ Đối với VPC, chọn **VPC Cloud** từ drop-down menu.
-+ Đối với Route tables, chọn bảng định tuyến mà đã liên kết với 2 subnets (lưu ý: đây không phải là bảng định tuyến chính cho VPC mà là bảng định tuyến thứ hai do CloudFormation tạo).
+## 2. Tìm dữ liệu sách bằng Query
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/vpc.png)
+1. Mở **DynamoDB → Explore items**.
+2. Chọn bảng `CloudLibraryWorkspace`.
+3. Chuyển sang chế độ **Query** thay cho Scan toàn bảng.
+4. Nhập **Partition key `PK` = `LIBRARY`**.
+5. Chọn điều kiện **Sort key `SK` begins with `books#`** rồi chạy truy vấn.
+6. Đối chiếu các Item sách với danh mục trên website; chọn một Item để xem thuộc tính thật được lưu.
 
-+ Đối với Policy, để tùy chọn mặc định là Full access để cho phép toàn quyền truy cập vào dịch vụ. Bạn sẽ triển khai VPC endpoint policy trong phần sau để chứng minh việc hạn chế quyền truy cập vào S3 bucket dựa trên các policies.
+Ví dụ về biểu thức truy vấn ứng dụng sử dụng:
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/policy.png)
+```text
+PK = "LIBRARY"
+begins_with(SK, "books#")
+```
 
-+ Không thêm tag vào VPC endpoint.
-+ Click Create endpoint, click x sau khi nhận được thông báo tạo thành công.
+Khi thử lọc `SK contains "book"` trước đó, Console đã trả về **16 Item trong tổng 328 Item được quét**. Kết quả đó minh họa dữ liệu sách tồn tại, nhưng Query theo `PK` và tiền tố `SK` là hướng truy xuất phù hợp hơn cho mẫu khóa này. Số lượng bản ghi có thể thay đổi khi dự án cập nhật.
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/complete.png)
+![Truy vấn các bản ghi sách theo PK=LIBRARY và SK bắt đầu bằng books#: 16 bản ghi.](/images/5-Workshop/minh-chung-final/A05-2-dynamodb-books.png)
+
+*Truy vấn các bản ghi sách theo PK=LIBRARY và SK bắt đầu bằng books#: 16 bản ghi.*
+
+**Kết quả chụp ngày 29/11/2026:** Query trả về 16 bản ghi sách, bao gồm bản ghi có trạng thái `archived=true`. Vì vậy không đồng nhất số bản ghi `books#` với số đầu sách đang hiển thị công khai. Bảng `CloudLibraryWorkspace` có PITR ở trạng thái **Off** tại thời điểm ghi nhận.
+
+## 3. Dữ liệu và thao tác nghiệp vụ
+
+Backend quản lý việc đọc/ghi dữ liệu, các thay đổi trạng thái phiếu, bản thảo, thông tin người dùng và danh sách yêu thích. Các thao tác nhiều bước cần kiểm tra điều kiện và tính nhất quán trước khi ghi; không để frontend tự quyết định quyền hay số bản sách còn lại.
+
+Phần quản lý dữ liệu được cài đặt trong `app/server/repository.mjs` và được lớp nghiệp vụ ở `app/server/library.mjs` gọi. Mã và tài liệu API trên nhánh `final` là cơ sở để đối chiếu Access Patterns, không dựa vào các ví dụ khóa giả định của một database khác.
+
+**Mã nguồn:** [DynamoDB repository](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/repository.mjs) · [Nghiệp vụ thư viện](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/library.mjs) · [Tài liệu DynamoDB](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/API_DYNAMODB.md).

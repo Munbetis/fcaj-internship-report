@@ -5,55 +5,25 @@ weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian:** 19/10/2026 – 24/10/2026. **Trạng thái:** Theo nhật ký thực tập.
 
-### Mục tiêu tuần 5:
+### Mục tiêu tuần 5
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tìm hiểu Lambda, API Gateway và mô hình xử lý serverless.
+- Thử nghiệm thao tác dữ liệu với DynamoDB Local và thống nhất hướng kết nối backend.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành dự kiến / thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Tìm hiểu Serverless Computing, AWS Lambda và Triggers. Nghiên cứu DynamoDB Local, chuẩn bị môi trường thử nghiệm cơ sở dữ liệu cho Cloud Library. | 19/10/2026 | 19/10/2026 | [Cloud Library](../../2-proposal/) |
+| 3 | Tìm hiểu Runtime, Handler và Execution Role của Lambda. Thử nghiệm DynamoDB Local, thiết kế khóa và kiểm tra thao tác thêm, đọc, cập nhật, xóa dữ liệu sách. | 20/10/2026 | 20/10/2026 | [Cloud Library](../../2-proposal/) |
+| 4 | Lên công ty học tập, tìm hiểu kết nối Lambda với API Gateway. Tiếp tục xây dựng website báo cáo Workshop, biên soạn nội dung và chuẩn bị bản tiếng Anh. | 21/10/2026 | 21/10/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 5 | Nghiên cứu API Gateway, Resource, Method và Stage. Trao đổi với thành viên Backend về các API quản lý sách và cách kết nối với cơ sở dữ liệu. | 22/10/2026 | 22/10/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 6 | Tìm hiểu Amazon DynamoDB, Table, Item, Attribute, Partition Key và Sort Key. Bổ sung cấu trúc dữ liệu tài khoản, danh sách yêu thích và thông tin mượn sách. | 23/10/2026 | 23/10/2026 | [Cloud Library](../../2-proposal/) |
+| 7 | Tham khảo bài thực hành REST API Backend với Lambda, API Gateway và DynamoDB. Kiểm tra dữ liệu mẫu của dự án và ghi chú nội dung phục vụ Workshop. | 24/10/2026 | 24/10/2026 | [Cloud Library](../../2-proposal/) |
 
-### Kết quả đạt được tuần 5:
+### Kết quả ghi nhận tuần 5
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Thử nghiệm CRUD với DynamoDB Local, tìm hiểu PK/SK và API Gateway, trao đổi hướng truy xuất với thành viên Backend.

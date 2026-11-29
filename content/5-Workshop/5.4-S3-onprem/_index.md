@@ -1,20 +1,20 @@
 ---
-title : "Access S3 from on-premises"
+title: "Storage and authentication"
 date : 2024-01-01
 weight : 4
 chapter : false
 pre : " <b> 5.4. </b> "
 ---
 
-#### Overview
+# Application and AWS service integrations
 
-+ In this section, you will create an Interface endpoint to access Amazon S3 from a simulated on-premises environment. The Interface endpoint will allow you to route to Amazon S3 over a VPN connection from your simulated on-premises environment.
+This section explains how Cloud Library components work together: **React/Vite** renders the interface, **Node.js/Express** handles APIs, **Cognito** authenticates users, **DynamoDB** stores business states, **S3** stores files, and **CloudFront/API Gateway/Lambda** serve the AWS-hosted frontend and backend.
 
-+ Why using **Interface endpoint**: 
-    + Gateway endpoints only work with resources running in the VPC where they are created. Interface endpoints work with resources running in VPC, and also resources running in on-premises environments. Connectivty from your on-premises environment to the cloud can be provided by AWS Site-to-Site VPN or AWS Direct Connect.
-    + Interface endpoints allow you to connect to services powered by AWS PrivateLink. These services include some AWS services, services hosted by other AWS customers and partners in their own VPCs (referred to as PrivateLink Endpoint Services), and supported AWS Marketplace Partner services. For this workshop, we will focus on connecting to Amazon S3.
+The `final` branch documents a public CloudFront website, an `npm start` shared-backend mode and successful **Google Gemini** assistant checks. Borrowing, author and librarian workflows should still be demonstrated with appropriate accounts and fresh validation.
 
-![Interface endpoint architecture](/images/5-Workshop/5.4-S3-onprem/diagram3.png)
+1. [5.4.1. Frontend, backend and website deployment](5.4.1-prepare/)
+2. [5.4.2. Amazon S3 and file management](5.4.2-create-interface-enpoint/)
+3. [5.4.3. Amazon Cognito and authorization](5.4.3-test-endpoint/)
+4. [5.4.4. Library workflows and the Gemini assistant](5.4.4-dns-simulation/)
 
-
-
+**Source links:** [Full app on final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app) · [README](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/README.md).

@@ -1,118 +1,102 @@
 ---
-title : "Mô phỏng On-premises DNS "
+title: "Kiểm tra tích hợp ứng dụng"
 date : 2024-01-01
 weight : 4
 chapter : false
 pre : " <b> 5.4.4 </b> "
 ---
 
- AWS PrivateLink endpoint có một địa chỉ IP cố định trong từng AZ nơi chúng được triển khai, trong suốt thời gian tồn tại của endpoint (cho đến khi endpoint bị xóa). Các địa chỉ IP này được gắn vào Elastic network interface (ENI). AWS khuyến nghị sử dụng DNS để resolve địa chỉ IP cho endpoint để các ứng dụng downstream sử dụng địa chỉ IP mới nhất khi ENIs được thêm vào AZ mới hoặc bị xóa theo thời gian.
+# Các quy trình nghiệp vụ và trợ lý Gemini
 
-Trong phần này, bạn sẽ tạo một quy tắc chuyển tiếp (forwarding rule) để gửi các yêu cầu resolve DNS từ môi trường truyền thống (mô phỏng) đến Private Hosted Zone trên Route 53. Phần này tận dụng cơ sở hạ tầng do CloudFormation triển khai trong phần Chuẩn bị môi trường.
+## 1. Đọc sách, yêu thích và tiến độ đọc
 
-#### Tạo DNS Alias Records cho Interface endpoint
-1. Click link để đi đến [Route 53 management console](https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones?region=us-east-1#) (Hosted Zones section).  Mẫu CloudFormation mà bạn triển khai trong phần Chuẩn bị môi trường đã tạo Private Hosted Zone này. Nhấp vào tên của Private Hosted Zone, s3.us-east-1.amazonaws.com:
+Độc giả tra cứu sách, mở chi tiết, đọc PDF hoặc văn bản theo chương ngay trên Cloud Library. Hệ thống hỗ trợ yêu thích, lịch sử và tiến độ đọc theo tài khoản. Với dữ liệu đã ghi nhận trước đó, danh sách yêu thích và vị trí đọc được giữ sau khi tải lại hoặc đăng nhập lại.
 
-![hosted zone](/images/5-Workshop/5.4-S3-onprem/hosted-zone.png)
+Luồng kiểm tra: **đăng nhập → mở sách → thêm yêu thích → đọc và chuyển chương → tải lại/đăng nhập lại → xác nhận trạng thái còn lưu**.
 
-2. Tạo 1 record mới trong Private Hosted Zone:
+![Danh sách sách yêu thích đã lưu trong tài khoản độc giả.](/images/5-Workshop/minh-chung-final/A10-1-favorites.png)
 
-![Create record](/images/5-Workshop/5.4-S3-onprem/create-record1.png)
+*Danh sách sách yêu thích đã lưu trong tài khoản độc giả.*
 
-+ Giữ nguyên Record name và record type
-+ Alias Button: click để enable
-+ Route traffic to: Alias to VPC Endpoint
-+ Region: US East (N. Virginia) [us-east-1]
-+ Chọn endpoint: Paste tên (Regional VPC Endpoint DNS) bạn đã lưu lại ở phần 4.3
+## 2. Mượn, trả và gia hạn
 
-![record1](/images/5-Workshop/5.4-S3-onprem/record1.png)
+Độc giả gửi yêu cầu mượn; thủ thư xử lý bàn giao, xác nhận nhận trả và cập nhật số bản có thể mượn. Yêu cầu gia hạn, đặt trước và hàng chờ được kiểm tra theo quy định thư viện. Những thay đổi trạng thái cần đồng bộ ở backend/DynamoDB, không chỉ thay đổi nhãn trên giao diện.
 
-3. Click Add another record, và add 1 cái record thứ 2 sử dụng những thông số sau:
-+ Record name: *.
-+ Record type: giữ giá trị default (type A)
-+ Alias Button: Click để enable
-+ Route traffic to: Alias to VPC Endpoint
-+ Region: US East (N. Virginia) [us-east-1]
-+ Chọn endpoint: Paste tên (Regional VPC Endpoint DNS) bạn đã lưu lại ở phần 4.3
-+ Click **Create records** 
+Luồng kiểm tra: **gửi yêu cầu → thủ thư xử lý → xem danh sách sách đang mượn → trả sách → đối chiếu tồn kho/trạng thái**.
 
-![record 2](/images/5-Workshop/5.4-S3-onprem/record2.png)
+![Giao diện sách đang mượn và tổng quan trạng thái mượn của độc giả.](/images/5-Workshop/minh-chung-final/A10-2-current-loans.png)
 
-Record mới xuất hiện trên giao diện Route 53.
+*Giao diện sách đang mượn và tổng quan trạng thái mượn của độc giả.*
 
-![result](/images/5-Workshop/5.4-S3-onprem/result.png)
+![Giao diện theo dõi và yêu cầu gia hạn sách của độc giả.](/images/5-Workshop/minh-chung-final/A10-3-loan-request.png)
 
-#### Tạo một Resolver Forwarding Rule
+*Giao diện theo dõi và yêu cầu gia hạn sách của độc giả.*
 
-**Route 53 Resolver Forwarding Rules** cho phép bạn chuyển tiếp các DNS queries từ VPC của bạn đến các nguồn khác để resolve name. Bên ngoài môi trường workshop, bạn có thể sử dụng tính năng này để chuyển tiếp các DNS queries từ VPC của bạn đến các máy chủ DNS chạy trên on-premises. Trong phần này, bạn sẽ mô phỏng một on-premises conditional forwarder bằng cách tạo một forwarding rule để chuyển tiếp các DNS queries for Amazon S3 đến một Private Hosted Zone chạy trong "VPC Cloud" để resolve PrivateLink interface endpoint regional DNS name.
+![Danh sách phiếu mượn của độc giả với trạng thái đang mượn và đã trả.](/images/5-Workshop/minh-chung-final/A10-5-loan-records.png)
 
-1. Từ giao diện  **Route 53**, chọn **Inbound endpoints** trên thanh bên trái
+*Danh sách phiếu mượn của độc giả với trạng thái đang mượn và đã trả.*
 
-2. Trong giao diện **Inbound endpoint**, Chọn ID của Inbound endpoint.
+![Tổng quan quản lý mượn trả dành cho thủ thư.](/images/5-Workshop/minh-chung-final/A12-1-librarian-dashboard.png)
 
-![Inbound endpoint](/images/5-Workshop/5.4-S3-onprem/route53-1.png)
+*Tổng quan quản lý mượn trả dành cho thủ thư.*
 
-3. Sao chép 2 địa chỉ IP trong danh sách vào trình chỉnh sửa.
+![Thủ thư theo dõi phiếu đang mượn với tùy chọn nhận trả sách.](/images/5-Workshop/minh-chung-final/A12-2-librarian-loan.png)
 
-![Ip addresses](/images/5-Workshop/5.4-S3-onprem/route53-2.png)
+*Thủ thư theo dõi phiếu đang mượn với tùy chọn nhận trả sách.*
 
-4. Từ giao diện Route 53, chọn  **Resolver** > **Rules** và chọn **Create rule**
+## 3. Đăng ký tác giả, bản thảo và xét duyệt
 
-![Ip addresses](/images/5-Workshop/5.4-S3-onprem/route53-3.png)
+Tác giả gửi hồ sơ đăng ký; sau khi được duyệt có thể tạo bản thảo, viết chương, tải PDF/bìa và gửi tác phẩm xét duyệt. Quản trị viên xử lý trạng thái duyệt và việc xuất bản; chỉ nội dung được phép công khai mới xuất hiện trong danh mục đọc. Dự án đã ghi nhận thử nghiệm một tác phẩm hai chương và quá trình cập nhật ảnh bìa.
 
-5. Trong giao diện **Create rule**
+Luồng kiểm tra: **đăng ký tác giả → duyệt → tạo/lưu bản thảo → gửi duyệt → xuất bản → mở đọc trong danh mục**.
 
-+ Name: myS3Rule
-+ Rule type: Forward
-+ Domain name: s3.us-east-1.amazonaws.com
+![Khu vực tác giả với danh sách bản thảo và các thao tác biên tập.](/images/5-Workshop/minh-chung-final/A11-1-author-workspace.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-4.png)
+*Khu vực tác giả với danh sách bản thảo và các thao tác biên tập.*
 
-+ VPC: VPC On-prem
-+ Outbound endpoint: VPCOnpremOutboundEndpoint
+![Tác giả xem trước nội dung tác phẩm theo chương.](/images/5-Workshop/minh-chung-final/A11-2-author-preview.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-5.png)
+*Tác giả xem trước nội dung tác phẩm theo chương.*
 
-+ Target IP Addresses: điền cả hai IP bạn đã lưu trữ trên trình soạn thảo (inbound endpoint addresses) và sau đó chọn **Submit**
+![Biểu mẫu chỉnh sửa thông tin bản thảo.](/images/5-Workshop/minh-chung-final/A11-3-draft-editor.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-6.png)
+*Biểu mẫu chỉnh sửa thông tin bản thảo.*
 
-Bạn đã tạo thành công resolver forwarding rule. 
+![Thông tin ảnh bìa và tùy chọn hiển thị của tác phẩm.](/images/5-Workshop/minh-chung-final/A11-4-cover-settings.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-7.png)
+*Thông tin ảnh bìa và tùy chọn hiển thị của tác phẩm.*
 
-#### Kiểm tra on-premises DNS mô phỏng.
+![Biểu mẫu soạn thảo và quản lý nội dung chương sách.](/images/5-Workshop/minh-chung-final/A11-5-chapter-editor.png)
 
-1. Kết nối đến **Test-Interface-Endpoint EC2 instance** với **Session Manager**
+*Biểu mẫu soạn thảo và quản lý nội dung chương sách.*
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/test1.png)
+![Các thao tác lưu bản thảo và xem trước nội dung.](/images/5-Workshop/minh-chung-final/A11-6-save-draft.png)
 
-2. Kiểm tra DNS resolution. Lệnh dig sẽ trả về địa chỉ IP được gán cho VPC endpoint interface đang chạy trên VPC (địa chỉ IP của bạn sẽ khác):
+*Các thao tác lưu bản thảo và xem trước nội dung.*
 
-```
-dig +short s3.us-east-1.amazonaws.com 
-```
-{{% notice note %}}
-Các địa chỉ IP được trả về là các địa chỉ IP VPC enpoint, KHÔNG phải là các địa chỉ IP Resolver mà bạn đã dán từ trình chỉnh sửa văn bản của mình. Các địa chỉ IP của  Resolver endpoint  và  VPC endpoin trông giống nhau vì chúng đều từ khối CIDR VPC Cloud.
-{{% /notice %}}
+![Khu vực quản trị viên xét duyệt tác phẩm.](/images/5-Workshop/minh-chung-final/A13-admin-reviews.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/dig.png)
+*Khu vực quản trị viên xét duyệt tác phẩm.*
 
-3. Truy cập vào menu VPC (phần Endpoints), chọn S3 interface endpoint. Nhấp vào tab Subnets và xác nhận rằng các địa chỉ IP được trả về bởi lệnh Dig khớp với VPC endpoint:
+## 4. Trợ lý AI tích hợp Google Gemini
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/subnet.png)
+Bản `final` sử dụng Gemini qua backend để trả lời các câu hỏi liên quan đến sách và quy định thư viện. Khóa Gemini nằm trong cấu hình phía máy chủ, kết hợp AWS Secrets Manager và quyền IAM phù hợp; frontend không được truy cập trực tiếp khóa bí mật.
 
-4. Hãy quay lại shell của bạn và sử dụng AWS CLI để kiểm tra danh sách các bucket S3 của bạn:
+Tài liệu ngày **28/11/2026** ghi nhận hai câu hỏi được xử lý trên website CloudFront: hỏi sách còn sẵn và hỏi giới hạn/thời hạn mượn. Trợ lý trả lời **3 phiếu, 14 ngày** kèm nguồn quy định, đồng thời hội thoại vẫn được lưu sau khi tải lại. Đây là minh chứng cho các ca đã thử, không phải đánh giá toàn bộ độ chính xác của mô hình.
 
-```
-aws s3 ls --endpoint-url https://s3.us-east-1.amazonaws.com
-```
+Để trình diễn, có thể hỏi một câu về sách và một câu về quy định, sau đó kiểm tra dữ liệu có nguồn và thử mở lại cuộc hội thoại. Khi trợ lý không có nguồn đáng tin cậy, cần kiểm tra cách trả lời thay vì giả định mô hình luôn đúng.
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/endpoint.png)
+![Trợ lý Gemini trả lời câu hỏi thư viện trong giao diện Cloud Library.](/images/5-Workshop/minh-chung-final/A14-gemini-chat.png)
 
-5. Kết thúc phiên làm việc của Session Manager của bạn:
+*Trợ lý Gemini trả lời câu hỏi thư viện trong giao diện Cloud Library.*
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/terminal.png)
+## 5. Các chức năng bổ trợ
 
+Ứng dụng có chức năng **nghe nội dung bằng giọng đọc của trình duyệt**. Nhắc hạn qua **Amazon SES và EventBridge Scheduler** là tính năng có cấu hình trong dự án, còn trạng thái gửi email thật phụ thuộc quyền và cấu hình triển khai; không đánh đồng với chức năng giọng đọc. Những tích hợp Bedrock/Knowledge Bases trong template không thay thế nhà cung cấp Gemini đã ghi nhận ở bản này.
 
-Trong phần này, bạn đã tạo một  **Interface Endpoint**  cho Amazon S3. Điểm cuối này có thể được truy cập từ on-premises thông qua Site-to-Site VPN hoặc AWS Direct Connect. Các điểm cuối Route 53 Resolver outbound giả lập chuyển tiếp các yêu cầu DNS từ on-premises đến một Private Hosted Zone đang chạy trên đám mây. Các điểm cuối Route 53 inbound nhận yêu cầu giải quyết và trả về một phản hồi chứa địa chỉ IP của  **Interface Endpoint**  VPC. Sử dụng DNS để giải quyết các địa chỉ IP của điểm cuối cung cấp tính sẵn sàng cao trong trường hợp một Availability Zone gặp sự cố.
+**Mã nguồn:** [Màn hình đọc sách](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/ReaderPage.jsx) · [Màn hình mượn sách](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/LoansPage.jsx) · [Khu tác giả](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AuthorWorkspacePage.jsx) · [Giao diện trợ lý](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AssistantPage.jsx) · [Adapter Gemini](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/gemini.mjs) · [Ghi nhận kiểm tra Gemini](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/AI_REPAIR_20261128.md).
+
+![Thông báo hạn trả sách hiển thị trong ứng dụng Cloud Library.](/images/5-Workshop/minh-chung-final/A10-4-due-notifications.png)
+
+*Thông báo hạn trả sách hiển thị trong ứng dụng Cloud Library.*
+

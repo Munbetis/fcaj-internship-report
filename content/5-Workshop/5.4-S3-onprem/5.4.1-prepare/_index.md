@@ -1,57 +1,62 @@
 ---
-title : "Prepare the environment"
+title: "Inspect S3 bucket"
 date : 2024-01-01
 weight : 1
 chapter : false
 pre : " <b> 5.4.1 </b> "
 ---
 
-To prepare for this part of the workshop you will need to:
-+ Deploying a CloudFormation stack 
-+ Modifying a VPC route table. 
+# Frontend, backend and Cloud Library website deployment
 
-These components work together to simulate on-premises DNS forwarding and name resolution.
+## 1. React/Vite frontend
 
-#### Deploy the CloudFormation stack
+The React/Vite interface includes the catalog and book details, chapter/PDF reader, registration and login, profiles, favorites, loan requests, author tools, librarian tools, administration and library assistant.
 
-The CloudFormation template will create additional services to support an on-premises simulation:
-+ One Route 53 Private Hosted Zone that hosts Alias records for the PrivateLink S3 endpoint
-+ One Route 53 Inbound Resolver endpoint that enables "VPC Cloud" to resolve inbound DNS resolution requests to the Private Hosted Zone
-+ One Route 53 Outbound Resolver endpoint that enables "VPC On-prem" to forward DNS requests for S3 to "VPC Cloud"
+Source files are in `app/src/`, with workflow screens in `app/src/pages/`, API clients in `app/src/api/` and reusable hooks in `app/src/hooks/`.
 
-![route 53 diagram](/images/5-Workshop/5.4-S3-onprem/route53.png)
+Quick start from the `final` branch:
 
-1. Click the following link to open the [AWS CloudFormation console](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.amazonaws.com/reinvent-endpoints-builders-session/R53CF.yaml&stackName=PLOnpremSetup). The required template will be pre-loaded into the menu. Accept all default and click Create stack.
+```powershell
+cd CloudLibraryManagementSystem/app
+npm ci
+npm start
+```
 
-![Create stack](/images/5-Workshop/5.4-S3-onprem/create-stack.png)
+Open **http://127.0.0.1:5173/**. In this mode, the frontend is served locally but the API and data remain on AWS. Starting localhost is therefore not a new cloud deployment.
 
-![Button](/images/5-Workshop/5.4-S3-onprem/create-stack-button.png)
+## 2. Backend and business logic
 
-It may take a few minutes for stack deployment to complete. You can continue with the next step without waiting for the deployemnt to finish.
+The Express backend in `app/server/` handles identity, books, reading progress, borrowing and returns, manuscript review, uploads and AI assistance. Important modules include:
 
-#### Update on-premise private route table
+| File | Responsibility |
+| --- | --- |
+| `server/app.mjs`, `server/rest.mjs` | App setup and API routes |
+| `server/library.mjs` | Business rules and user roles |
+| `server/repository.mjs` | DynamoDB persistence |
+| `server/storage.mjs`, `server/uploads.mjs` | S3 file access and upload workflows |
+| `server/auth.mjs` | Cognito and session authentication |
+| `server/gemini.mjs`, `server/ai.mjs` | Gemini-based assistant |
 
-This workshop uses a strongSwan VPN running on an EC2 instance to simulate connectivty between an on-premises datacenter and the AWS cloud. Most of the required components are provisioned before your start. To finalize the VPN configuration, you will modify the "VPC On-prem" routing table to direct traffic destined for the cloud to the strongSwan VPN instance.
+In the AWS deployment, requests travel through **CloudFront → API Gateway → Lambda** rather than directly to a developer's local Express process.
 
-1. Open the Amazon EC2 console 
+## 3. Updating the AWS site using CLI and CloudFormation
 
-2. Select the instance named infra-vpngw-test. From the Details tab, copy the Instance ID and paste this into your text editor
+The `final` source includes `app/scripts/deploy-aws.mjs` and `app/infra/` for infrastructure deployment. **This is an authorized operator action, not a required step for ordinary users.**
 
-![ec2 id](/images/5-Workshop/5.4-S3-onprem/ec2-onprem-id.png)
+The existing application has real accounts and data. Keep the existing stack, DynamoDB table, S3 bucket and Cognito User Pool. Use the already reviewed private `infra/deploy.local.json` configuration; never overwrite it with `deploy.example.json` or create a replacement stack only for this workshop.
 
-3. Navigate to the VPC menu by using the Search box at the top of the browser window.
+```powershell
+# From app, with an authorized AWS profile
+aws sts get-caller-identity --profile cloud-library-new --region ap-southeast-1
+npm run aws:deploy
+```
 
-4. Click on Route Tables, select the RT Private On-prem route table, select the Routes tab, and click Edit Routes.
+The default `aws:deploy` command prepares a **preview change set**. Apply only after reviewing the account, stack, data-retaining resources and destructive changes:
 
-![rt](/images/5-Workshop/5.4-S3-onprem/rt.png)
+```powershell
+npm run aws:deploy -- --apply
+```
 
-5. Click Add route.
-+ Destination: your Cloud VPC cidr range
-+ Target: ID of your infra-vpngw-test instance (you saved in your editor at step 1)
+After an authorized update, inspect **CloudFormation → Stacks → Outputs**, the HTTPS CloudFront site, API health, existing data and account login. Neither `npm start` nor a normal `git push` should be described as automatic infrastructure deployment.
 
-![add route](/images/5-Workshop/5.4-S3-onprem/add-route.png)
-
-6. Click Save changes
-
-
-
+**Source links:** [Frontend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/src) · [Screens](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/src/pages) · [Backend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/server) · [Deploy script](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/deploy-aws.mjs) · [Preserving existing data](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/DEPLOY_KEEP_EXISTING_DATA.md).

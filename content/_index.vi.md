@@ -17,15 +17,15 @@ chapter: false
 
 &emsp; **Chuyên ngành:** Kỹ thuật phần mềm
 
-&emsp; **Lớp:** BIT401V1T01
+&emsp; **Lớp:** IT2307V
 
 &emsp; **Công ty thực tập:** Amazon Web Services Viet Nam Company Limited
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 21/09/2026 đến ngày 21/12/2026
+&emsp; **Thời gian thực tập:** Từ ngày 21/09/2026 đến ngày 12/12/2026
 
-![Ảnh đại diện của bạn](/images/avatar.jpg)
+![Ảnh chân dung sinh viên](/images/student-portrait-it2307v-20261129.jpg)
 
 
 

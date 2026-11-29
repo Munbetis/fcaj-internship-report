@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 10"
 date: 2024-01-01
-weight: 2
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian:** 23/11/2026 – 28/11/2026. **Trạng thái:** Theo nhật ký thực tập.
 
-### Mục tiêu tuần 10:
+### Mục tiêu tuần 10
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tích hợp frontend, backend và dữ liệu Cloud Library.
+- Biên soạn nội dung blog và hoàn thiện tài liệu thực hành Workshop.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành dự kiến / thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Cùng nhóm tích hợp Backend, Frontend và Database của Cloud Library; kiểm tra cấu hình môi trường và dữ liệu khi chạy ứng dụng. Hoàn thiện nội dung website Workshop. | 23/11/2026 | 23/11/2026 | [Cloud Library](../../2-proposal/) |
+| 3 | Cùng bạn Quang Vỹ chuẩn bị, biên soạn và rà soát hai bài blog về Amazon DynamoDB và Amazon Cognito, liên hệ với quá trình làm dự án Cloud Library. | 24/11/2026 | 24/11/2026 | [Cloud Library](../../2-proposal/) |
+| 4 | Cùng bạn Quang Vỹ hoàn thiện và đăng hai bài blog về Amazon DynamoDB và Amazon Cognito, chia sẻ ứng dụng thực tế trong Cloud Library. Cập nhật báo cáo Workshop. | 25/11/2026 | 25/11/2026 | [Cloud Library](../../2-proposal/) |
+| 5 | Cùng bạn Quang Vỹ viết và đăng bài blog Amazon S3 về lưu trữ tài liệu, ảnh bìa sách trong Cloud Library. Phối hợp với nhóm kiểm tra dữ liệu và hình ảnh minh chứng. | 26/11/2026 | 26/11/2026 | [Cloud Library](../../2-proposal/) |
+| 6 | Cùng bạn Quang Vỹ đăng bài blog tìm hiểu AWS Amplify và lưu ý khi sử dụng thực tế. Phối hợp nhóm chuyển nguồn sách sang Standard Ebooks và kiểm tra nội dung đọc. | 27/11/2026 | 27/11/2026 | [Cloud Library](../../2-proposal/) |
+| 7 | Hoàn thành báo cáo Workshop trên website bằng tiếng Việt và tiếng Anh; rà soát nhật ký, hình ảnh và nội dung trước hạn nộp 30/11. Cùng nhóm kiểm tra tiến độ Cloud Library. | 28/11/2026 | 28/11/2026 | [Cloud Library](../../2-proposal/) |
 
-### Kết quả đạt được tuần 10:
+### Kết quả ghi nhận tuần 10
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Phối hợp tích hợp các thành phần Cloud Library; biên soạn các bài blog về DynamoDB, Cognito và S3, cập nhật nội dung workshop. Nhật ký còn ghi nhận một bài tìm hiểu Amplify, nhưng Amplify không phải công cụ triển khai cuối của nhóm.

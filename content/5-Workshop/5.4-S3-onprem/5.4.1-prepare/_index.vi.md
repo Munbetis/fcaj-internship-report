@@ -1,58 +1,62 @@
 ---
-title : "Chuẩn bị tài nguyên"
+title: "Kiểm tra S3 Bucket"
 date : 2024-01-01
 weight : 1
 chapter : false
 pre : " <b> 5.4.1 </b> "
 ---
 
-Để chuẩn bị cho phần này của workshop, bạn sẽ cần phải:
-+ Triển khai CloudFormation stack
-+ Sửa đổi bảng định tuyến VPC.
+# Frontend, backend và triển khai website Cloud Library
 
-Các thành phần này hoạt động cùng nhau để mô phỏng DNS forwarding và name resolution.
+## 1. Frontend React/Vite
 
-#### Triển khai CloudFormation stack
+Giao diện được xây dựng bằng React/Vite, gồm danh mục và chi tiết sách, trình đọc theo chương/PDF, trang đăng ký/đăng nhập, hồ sơ, yêu thích, phiếu mượn, khu vực tác giả, thủ thư, quản trị và trợ lý thư viện.
 
-Mẫu CloudFormation sẽ tạo các dịch vụ bổ sung để hỗ trợ mô phỏng môi trường truyền thống:
-+ Một Route 53 Private Hosted Zone lưu trữ các bản ghi Bí danh (Alias records) cho điểm cuối PrivateLink S3
-+ Một Route 53 Inbound Resolver endpoint cho phép "VPC Cloud" giải quyết các yêu cầu resolve DNS gửi đến Private Hosted Zone
-+ Một Route 53 Outbound Resolver endpoint cho phép "VPC On-prem" chuyển tiếp các yêu cầu DNS cho S3 sang "VPC Cloud"
+Mã nguồn nằm trong `app/src/`; các màn hình nghiệp vụ được tổ chức trong `app/src/pages/`, lớp gọi API trong `app/src/api/` và các hook trong `app/src/hooks/`.
 
-![route 53 diagram](/images/5-Workshop/5.4-S3-onprem/route53.png)
+Chế độ chạy nhanh của bản `final`:
 
-1. Click link sau để mở [AWS CloudFormation console](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.amazonaws.com/reinvent-endpoints-builders-session/R53CF.yaml&stackName=PLOnpremSetup). Mẫu yêu cầu sẽ được tải sẵn vào menu. Chấp nhận tất cả mặc định và nhấp vào Tạo stack.
+```powershell
+cd CloudLibraryManagementSystem/app
+npm ci
+npm start
+```
 
-![Create stack](/images/5-Workshop/5.4-S3-onprem/create-stack.png)
+Mở **http://127.0.0.1:5173/**. Trong chế độ này, giao diện chạy ở máy người dùng nhưng API và dữ liệu tiếp tục nằm trên AWS. Vì thế, việc mở máy chủ localhost không phải một lần triển khai AWS mới.
 
-![Button](/images/5-Workshop/5.4-S3-onprem/create-stack-button.png)
+## 2. Backend và xử lý nghiệp vụ
 
-Có thể mất vài phút để triển khai stack hoàn tất. Bạn có thể tiếp tục với bước tiếp theo mà không cần đợi quá trình triển khai kết thúc.
+Backend Express trong `app/server/` xử lý xác thực, tra cứu sách, lưu dữ liệu đọc, mượn trả, duyệt bản thảo, upload và trợ lý. Các thành phần tiêu biểu:
 
-####  Cập nhật bảng định tuyến private on-premise 
+| File | Vai trò |
+| --- | --- |
+| `server/app.mjs`, `server/rest.mjs` | Khởi tạo ứng dụng và định tuyến API |
+| `server/library.mjs` | Quy tắc nghiệp vụ và vai trò người dùng |
+| `server/repository.mjs` | Truy cập dữ liệu DynamoDB |
+| `server/storage.mjs`, `server/uploads.mjs` | Đọc/ghi tệp và các luồng upload S3 |
+| `server/auth.mjs` | Xác thực Cognito và phiên |
+| `server/gemini.mjs`, `server/ai.mjs` | Tích hợp trợ lý Gemini |
 
-Workshop này sử dụng StrongSwan VPN chạy trên EC2 instance để mô phỏng khả năng kết nối giữa trung tâm dữ liệu truyền thống và môi trường cloud AWS. Hầu hết các thành phần bắt buộc đều được cung cấp trước khi bạn bắt đầu. Để hoàn tất cấu hình VPN, bạn sẽ sửa đổi bảng định tuyến "VPC on-prem" để hướng lưu lượng đến cloud đi qua StrongSwan VPN instance.
+Trong môi trường AWS, các yêu cầu đi qua **CloudFront → API Gateway → Lambda**, thay vì gọi trực tiếp backend Express trên máy phát triển.
 
-1. Mở Amazon EC2 console 
+## 3. Cập nhật website bằng AWS CLI và CloudFormation
 
-2. Chọn instance tên infra-vpngw-test. Từ Details tab, copy Instance ID và paste vào text editor của bạn để sử dụng ở những bước tiếp theo
+Mã nguồn nhánh `final` có `app/scripts/deploy-aws.mjs` và `app/infra/` để quản lý hạ tầng. **Đây là thao tác dành cho người có quyền triển khai, không phải bước bắt buộc để trải nghiệm ứng dụng.**
 
-![ec2 id](/images/5-Workshop/5.4-S3-onprem/ec2-onprem-id.png)
+Với dự án đang có tài khoản và dữ liệu thật, cần giữ nguyên stack, bảng DynamoDB, bucket S3 và Cognito User Pool. Dùng cấu hình riêng `infra/deploy.local.json` đã được kiểm tra; không chép đè bằng `deploy.example.json` hay tạo stack mới chỉ để làm Workshop.
 
-3. Đi đến VPC menu bằng cách gõ "VPC" vào Search box
+```powershell
+# Trong thư mục app, sau khi đăng nhập đúng AWS profile
+aws sts get-caller-identity --profile cloud-library-new --region ap-southeast-1
+npm run aws:deploy
+```
 
-4. Click vào Route Tables, chọn RT Private On-prem route table, chọn Routes tab, và click Edit Routes.
+Lệnh `aws:deploy` ở chế độ mặc định chuẩn bị **change set xem trước**. Chỉ khi xác nhận đúng AWS Account, stack, các resource giữ dữ liệu và thay đổi không gây mất dữ liệu mới cân nhắc thực thi:
 
-![rt](/images/5-Workshop/5.4-S3-onprem/rt.png)
+```powershell
+npm run aws:deploy -- --apply
+```
 
-5. Click Add route.
-+ Destination: CIDR block của Cloud VPC
-+ Target: ID của infra-vpngw-test instance (bạn đã lưu lại ở bước trên)
+Khi cập nhật thành công, kiểm tra **CloudFormation → Stacks → Outputs**, website HTTPS qua CloudFront, API health, dữ liệu cũ và đăng nhập lại. Không ghi nhận `npm start` hoặc `git push` là đã tự động deploy hạ tầng.
 
-![add route](/images/5-Workshop/5.4-S3-onprem/add-route.png)
-
-6. Click Save changes
-
-
-
-
+**Mã nguồn:** [Frontend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/src) · [Trang giao diện](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/src/pages) · [Backend](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/server) · [Script triển khai](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/deploy-aws.mjs) · [Tài liệu giữ dữ liệu](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/DEPLOY_KEEP_EXISTING_DATA.md).

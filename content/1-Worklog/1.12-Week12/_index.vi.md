@@ -1,58 +1,29 @@
 ---
 title: "Worklog Tuần 12"
 date: 2024-01-01
-weight: 2
+weight: 12
 chapter: false
 pre: " <b> 1.12 </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-### Mục tiêu tuần 12:
+**Thời gian:** 07/12/2026 – 12/12/2026. **Trạng thái:** Kế hoạch, chưa thực hiện.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Mục tiêu tuần 12
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+- Đối chiếu dữ liệu, file nội dung và chức năng với yêu cầu.
+- Chuẩn bị tài liệu bàn giao database và tổng kết thực tập.
 
+### Kế hoạch trong tuần
 
-### Kết quả đạt được tuần 12:
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành dự kiến  | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | kiểm tra lần cuối cấu trúc bảng DynamoDB, dữ liệu sách và tài khoản. Đối chiếu kết quả với các yêu cầu chức năng đã xác định. | 07/12/2026 | 07/12/2026 | [Cloud Library](../../2-proposal/) |
+| 3 | rà soát tài liệu, ảnh bìa và nội dung chương sách trên S3. Kiểm tra quyền truy cập và khả năng hiển thị dữ liệu trên ứng dụng. | 08/12/2026 | 08/12/2026 | [Cloud Library](../../2-proposal/) |
+| 4 | phối hợp với nhóm kiểm tra các chức năng chính của Cloud Library. Tổng hợp kết quả, ghi nhận hạn chế và đề xuất hướng cải tiến. | 09/12/2026 | 09/12/2026 | [Cloud Library](../../2-proposal/) |
+| 5 | bàn giao phần cơ sở dữ liệu cho nhóm, hoàn thiện tài liệu cấu trúc khóa, các nhóm dữ liệu và hướng dẫn sử dụng dịch vụ AWS liên quan. | 10/12/2026 | 10/12/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
+| 6 | hoàn thiện báo cáo thực tập, rà soát hình ảnh minh chứng, nội dung công việc cá nhân và kết quả thực hiện dự án nhóm. | 11/12/2026 | 11/12/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
+| 7 | cùng nhóm hoàn thành và tổng kết dự án Cloud Library Management System, bàn giao phần Database, đánh giá kết quả. | 12/12/2026 | 12/12/2026 | [Cloud Library](../../2-proposal/) |
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả dự kiến tuần 12
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Đây là kế hoạch ghi trong sổ nhật ký, chưa được tính là kết quả đã hoàn thành. Dự kiến đối chiếu database, rà soát ảnh bìa, tài liệu số và tổng kết dự án.

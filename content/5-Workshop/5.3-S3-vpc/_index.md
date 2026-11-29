@@ -1,18 +1,18 @@
 ---
-title : "Access S3 from VPC"
+title: "Book data with DynamoDB"
 date : 2024-01-01
 weight : 3
 chapter : false
 pre : " <b> 5.3. </b> "
 ---
 
-#### Using Gateway endpoint
+# Database and book content
 
-In this section, you will create **a Gateway eendpoint** to access **Amazon S3** from **an EC2 instance**. **The Gateway endpoint** will allow upload an object to S3 buckets without using **the Public Internet**. To create an endpoint, you must specify the VPC in which you want to create the endpoint, and the service (in this case, S3) to which you want to establish the connection.
+Cloud Library separates **business records** from **file content**. Amazon DynamoDB stores keyed records and states for books, application users, favorites, loans, requests and manuscripts. Amazon S3 stores files such as covers, PDFs and chapters. Online reading includes curated **Standard Ebooks** editions without redirecting users to Gutendex or Gutenberg.
 
-![overview](/images/5-Workshop/5.3-S3-vpc/diagram2.png)
+The core pattern is to **keep metadata and workflow states in DynamoDB, files in S3 and have the backend validate access before exposing information to the frontend**.
 
-#### Content
+1. [5.3.1. Organizing and querying DynamoDB](5.3.1-create-gwe/)
+2. [5.3.2. Preparing Standard Ebooks content](5.3.2-test-gwe/)
 
-- [Create gateway endpoint](3.1-create-gwe/)
-- [Test gateway endpoint](3.2-test-gwe/)
+**Source links:** [repository.mjs](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/repository.mjs) · [standard-ebooks.mjs](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/standard-ebooks.mjs) · [API and DynamoDB documentation](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/API_DYNAMODB.md).

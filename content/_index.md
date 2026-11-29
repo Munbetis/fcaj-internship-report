@@ -20,15 +20,15 @@ chapter: false
 
 &emsp; **Major:** Software Engineering
 
-&emsp; **Class:** BIT401V1T01
+&emsp; **Class:** IT2307V
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From September 21, 2026 to December 21, 2026
+&emsp; **Internship Duration:** From September 21, 2026 to December 12, 2026
 
-![Your profile picture](/images/avatar.jpg)
+![Student portrait](/images/student-portrait-it2307v-20261129.jpg)
 
 ### Report Content
 

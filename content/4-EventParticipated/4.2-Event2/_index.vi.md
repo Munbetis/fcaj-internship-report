@@ -13,7 +13,7 @@ pre: " <b> 4.2. </b> "
 * **Tên sự kiện:** AWS CLOUD DAY AND AI DAY HANOI - WATCH PARTY
 * **Ngày tham gia:** 29/09/2026
 * **Hình thức tham gia:** Watch Party
-* **Địa điểm:** [Bổ sung địa điểm tham gia nếu có]
+* **Địa điểm:** Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh.
 * **Vai trò:** Người tham dự
 
 ### 2. Mục đích tham gia

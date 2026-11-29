@@ -1,0 +1,278 @@
+{
+  "source": "Ảnh project.docx",
+  "screenshots": [
+    {
+      "id": 1,
+      "file": "static/images/5-Workshop/minh-chung-final/A01-architecture.png",
+      "pixels": [
+        1432,
+        814
+      ]
+    },
+    {
+      "id": 2,
+      "file": "static/images/5-Workshop/minh-chung-final/A02-github-final.png",
+      "pixels": [
+        1903,
+        876
+      ]
+    },
+    {
+      "id": 3,
+      "file": "static/images/5-Workshop/minh-chung-final/A03-cloudfront-website.png",
+      "pixels": [
+        1894,
+        871
+      ]
+    },
+    {
+      "id": 4,
+      "file": "static/images/5-Workshop/minh-chung-final/A04-npm-start.png",
+      "pixels": [
+        1032,
+        342
+      ]
+    },
+    {
+      "id": 5,
+      "file": "static/images/5-Workshop/minh-chung-final/A05-1-dynamodb-settings.png",
+      "pixels": [
+        1894,
+        807
+      ]
+    },
+    {
+      "id": 6,
+      "file": "static/images/5-Workshop/minh-chung-final/A05-2-dynamodb-books.png",
+      "pixels": [
+        1900,
+        798
+      ]
+    },
+    {
+      "id": 7,
+      "file": "static/images/5-Workshop/minh-chung-final/A06-1-catalog.png",
+      "pixels": [
+        1878,
+        865
+      ]
+    },
+    {
+      "id": 8,
+      "file": "static/images/5-Workshop/minh-chung-final/A06-2-online-reader.png",
+      "pixels": [
+        1909,
+        871
+      ]
+    },
+    {
+      "id": 9,
+      "file": "static/images/5-Workshop/minh-chung-final/A07-1-s3-folders.png",
+      "pixels": [
+        1549,
+        540
+      ]
+    },
+    {
+      "id": 10,
+      "file": "static/images/5-Workshop/minh-chung-final/A07-2-s3-chapters.png",
+      "pixels": [
+        1534,
+        747
+      ]
+    },
+    {
+      "id": 11,
+      "file": "static/images/5-Workshop/minh-chung-final/A08-1-cognito-pool.png",
+      "pixels": [
+        936,
+        502
+      ]
+    },
+    {
+      "id": 12,
+      "file": "static/images/5-Workshop/minh-chung-final/A08-2-cognito-groups.png",
+      "pixels": [
+        1563,
+        463
+      ]
+    },
+    {
+      "id": 13,
+      "file": "static/images/5-Workshop/minh-chung-final/A09-1-login.png",
+      "pixels": [
+        1450,
+        718
+      ]
+    },
+    {
+      "id": 14,
+      "file": "static/images/5-Workshop/minh-chung-final/A09-2-register.png",
+      "pixels": [
+        1441,
+        798
+      ]
+    },
+    {
+      "id": 15,
+      "file": "static/images/5-Workshop/minh-chung-final/A10-1-favorites.png",
+      "pixels": [
+        1890,
+        858
+      ]
+    },
+    {
+      "id": 16,
+      "file": "static/images/5-Workshop/minh-chung-final/A10-2-current-loans.png",
+      "pixels": [
+        1869,
+        852
+      ]
+    },
+    {
+      "id": 17,
+      "file": "static/images/5-Workshop/minh-chung-final/A10-3-loan-request.png",
+      "pixels": [
+        1546,
+        544
+      ]
+    },
+    {
+      "id": 18,
+      "file": "static/images/5-Workshop/minh-chung-final/A10-4-due-notifications.png",
+      "pixels": [
+        681,
+        853
+      ]
+    },
+    {
+      "id": 19,
+      "file": "static/images/5-Workshop/minh-chung-final/A10-5-loan-records.png",
+      "pixels": [
+        1522,
+        709
+      ]
+    },
+    {
+      "id": 20,
+      "file": "static/images/5-Workshop/minh-chung-final/A11-1-author-workspace.png",
+      "pixels": [
+        1876,
+        862
+      ]
+    },
+    {
+      "id": 21,
+      "file": "static/images/5-Workshop/minh-chung-final/A11-2-author-preview.png",
+      "pixels": [
+        1570,
+        873
+      ]
+    },
+    {
+      "id": 22,
+      "file": "static/images/5-Workshop/minh-chung-final/A11-3-draft-editor.png",
+      "pixels": [
+        1567,
+        865
+      ]
+    },
+    {
+      "id": 23,
+      "file": "static/images/5-Workshop/minh-chung-final/A11-4-cover-settings.png",
+      "pixels": [
+        1513,
+        882
+      ]
+    },
+    {
+      "id": 24,
+      "file": "static/images/5-Workshop/minh-chung-final/A11-5-chapter-editor.png",
+      "pixels": [
+        1528,
+        874
+      ]
+    },
+    {
+      "id": 25,
+      "file": "static/images/5-Workshop/minh-chung-final/A11-6-save-draft.png",
+      "pixels": [
+        1567,
+        801
+      ]
+    },
+    {
+      "id": 26,
+      "file": "static/images/5-Workshop/minh-chung-final/A12-1-librarian-dashboard.png",
+      "pixels": [
+        1915,
+        871
+      ]
+    },
+    {
+      "id": 27,
+      "file": "static/images/5-Workshop/minh-chung-final/A12-2-librarian-loan.png",
+      "pixels": [
+        1890,
+        861
+      ]
+    },
+    {
+      "id": 28,
+      "file": "static/images/5-Workshop/minh-chung-final/A13-admin-reviews.png",
+      "pixels": [
+        1909,
+        867
+      ]
+    },
+    {
+      "id": 29,
+      "file": "static/images/5-Workshop/minh-chung-final/A14-gemini-chat.png",
+      "pixels": [
+        1900,
+        870
+      ]
+    },
+    {
+      "id": 30,
+      "file": "static/images/5-Workshop/minh-chung-final/A15-1-stack-status.png",
+      "pixels": [
+        1906,
+        829
+      ]
+    },
+    {
+      "id": 31,
+      "file": "static/images/5-Workshop/minh-chung-final/A15-2-stack-outputs.png",
+      "pixels": [
+        1908,
+        811
+      ]
+    },
+    {
+      "id": 32,
+      "file": "static/images/5-Workshop/minh-chung-final/A16-1-cloudwatch-groups.png",
+      "pixels": [
+        1903,
+        798
+      ]
+    },
+    {
+      "id": 33,
+      "file": "static/images/5-Workshop/minh-chung-final/A16-2-cloudwatch-events.png",
+      "pixels": [
+        1902,
+        802
+      ]
+    },
+    {
+      "id": 34,
+      "file": "static/images/5-Workshop/minh-chung-final/A17-budget-50.png",
+      "pixels": [
+        1909,
+        605
+      ]
+    }
+  ],
+  "privacy": "Images adjusted to mask identified personal/account information. Original Word kept untouched."
+}

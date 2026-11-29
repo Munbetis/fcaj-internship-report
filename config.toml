@@ -1,4 +1,4 @@
-baseURL = "https://workshop-sample.awsfcaj.com/"
+baseURL = "https://munbetis.github.io/fcaj-internship-report/"
 relativeURLs = false
 canonifyURLs = false
 defaultContentLanguage = "en"
@@ -16,7 +16,7 @@ home = [ "HTML", "RSS", "JSON"]
   # Git hub repo link
   editURL = ""
   description = ""
-  author = "thienlh@thienlu.com"
+  author = "Cloud Library FCAJ Internship Report"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false
@@ -30,7 +30,7 @@ languageName = "English"
 [[Languages.en.menu.shortcuts]]
 name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
 identifier = "AWS Study Group"
-url = "https://awsstudygroup.com"
+url = "https://www.facebook.com/groups/660548818043427/user/100055909175090"
 weight = 20
 
 [[Languages.en.menu.shortcuts]]
@@ -38,6 +38,12 @@ name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
 identifier = "AWS Study Group FB"
 url = "https://www.facebook.com/groups/awsstudygroupfcj"
 weight = 20
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> My GitHub"
+identifier = "My GitHub"
+url = "https://github.com/Munbetis"
+weight = 30
 
 [Languages.vi]
 title = "Báo cáo thực tập"
@@ -47,7 +53,7 @@ languageName = "Tiếng Việt"
 [[Languages.vi.menu.shortcuts]]
 name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
 identifier = "AWS Study Group"
-url = "http://awsstudygroup.com"
+url = "https://www.facebook.com/groups/660548818043427/user/100055909175090"
 weight = 20
 
 [[Languages.vi.menu.shortcuts]]
@@ -55,6 +61,12 @@ name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
 identifier = "AWS Study Group FB"
 url = "https://www.facebook.com/groups/awsstudygroupfcj"
 weight = 20
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> GitHub cá nhân"
+identifier = "GitHub cá nhân"
+url = "https://github.com/Munbetis"
+weight = 30
 
 [markup]
   [markup.goldmark]

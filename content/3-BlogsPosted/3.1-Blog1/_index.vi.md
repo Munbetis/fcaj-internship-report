@@ -1,574 +1,149 @@
 ---
-title: "Blog 1: Amazon DynamoDB - Xây dựng cơ sở dữ liệu NoSQL trên AWS"
-date: 2024-01-01
+title: "Blog 1: Tìm hiểu Amazon DynamoDB và ứng dụng vào dự án Cloud Library Management System"
+date: 2026-11-28
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# AMAZON DYNAMODB
+# Tìm hiểu Amazon DynamoDB và ứng dụng vào dự án Cloud Library Management System
 
-## Xây dựng cơ sở dữ liệu NoSQL với Amazon DynamoDB và ứng dụng trong Cloud Library
+**Bài viết chia sẻ cùng Quang Vỹ.**  
+[Bài đăng trên Facebook](https://www.facebook.com/share/p/19uBdTjbJs/)
 
-Khi phát triển một ứng dụng web, cơ sở dữ liệu là thành phần quan trọng giúp lưu trữ, tổ chức và truy xuất thông tin. Đối với một hệ thống quản lý thư viện, dữ liệu không chỉ bao gồm tên sách và tác giả mà còn liên quan đến hồ sơ độc giả, số lượng bản sách, lịch sử mượn trả và các yêu cầu đặt trước.
+Xin chào mọi người,
 
-Một trong những dịch vụ cơ sở dữ liệu nổi bật của Amazon Web Services (AWS) là **Amazon DynamoDB**. Đây là dịch vụ cơ sở dữ liệu NoSQL được quản lý hoàn toàn, có khả năng hỗ trợ các ứng dụng cần tốc độ truy xuất nhanh và mở rộng linh hoạt.
+Mình hiện đang tham gia chương trình thực tập First Cloud AI Journey (FCAJ). Trong quá trình tìm hiểu các dịch vụ AWS và thực hiện dự án nhóm Cloud Library Management System, mình được phân công phụ trách phần cơ sở dữ liệu.
 
-Điểm đáng chú ý là nhà phát triển không cần tự quản lý máy chủ cơ sở dữ liệu, cài đặt hệ điều hành hay cấu hình các cụm database truyền thống. Thay vào đó, họ có thể tập trung vào thiết kế dữ liệu và phát triển ứng dụng.
+Ban đầu, mình chủ yếu làm việc với các kiến thức về cơ sở dữ liệu quan hệ đã học ở trường. Khi bắt đầu tìm hiểu Amazon DynamoDB, mình nhận thấy cách thiết kế và truy xuất dữ liệu của NoSQL có khá nhiều điểm khác biệt. Vì vậy, mình muốn chia sẻ một số kiến thức và kinh nghiệm đã tìm hiểu trong quá trình thực hiện dự án.
 
-Trong bài viết này, chúng ta sẽ tìm hiểu cách DynamoDB hoạt động, các thành phần cơ bản, phương pháp thiết kế khóa, cách thực hiện CRUD, đồng thời liên hệ với bài toán quản lý sách trong dự án **Cloud Library Management System**.
+## 1. Tổng quan về Amazon DynamoDB
 
-### Các điểm chính cần nắm
+Amazon DynamoDB là dịch vụ cơ sở dữ liệu NoSQL được AWS quản lý hoàn toàn. Dịch vụ này hỗ trợ lưu trữ và truy xuất dữ liệu với độ trễ thấp, đồng thời có khả năng mở rộng theo nhu cầu sử dụng.
 
-- **Fully Managed:** AWS quản lý hạ tầng và việc vận hành dịch vụ cơ sở dữ liệu.
-- **NoSQL:** Hỗ trợ mô hình dữ liệu key-value và document.
-- **Table, Item, Attribute:** Các thành phần cơ bản để tổ chức dữ liệu.
-- **Partition Key và Sort Key:** Xác định cách nhận diện và truy xuất các bản ghi.
-- **Global Secondary Index (GSI):** Hỗ trợ những nhu cầu truy vấn bổ sung.
-- **CRUD Operations:** Thêm, đọc, cập nhật và xóa dữ liệu.
-- **Capacity Modes:** Cho phép lựa chọn On-demand hoặc Provisioned.
-- **Conditional Writes:** Chỉ cập nhật dữ liệu khi điều kiện được đáp ứng.
-- **Transactions:** Hỗ trợ cập nhật nhiều bản ghi theo nguyên tắc tất cả thành công hoặc cùng thất bại.
-- **AWS Integration:** Có thể tích hợp với AWS Lambda, API Gateway, IAM và nhiều dịch vụ khác.
+Một điểm thuận tiện của DynamoDB là người dùng không cần tự quản lý máy chủ cơ sở dữ liệu. AWS đảm nhận các công việc liên quan đến hạ tầng, giúp nhà phát triển tập trung hơn vào việc thiết kế dữ liệu và xây dựng chức năng ứng dụng.
 
-### 1. Tổng quan về Amazon DynamoDB
+DynamoDB tổ chức dữ liệu thông qua ba thành phần cơ bản:
 
-#### 1.1. Amazon DynamoDB là gì?
+- **Table:** Nơi lưu trữ tập hợp dữ liệu.
 
-Amazon DynamoDB là dịch vụ cơ sở dữ liệu NoSQL do AWS cung cấp, được thiết kế để hỗ trợ các ứng dụng cần khả năng truy xuất dữ liệu với độ trễ thấp và mở rộng theo nhu cầu.
+- **Item:** Một bản ghi trong bảng.
 
-Khác với các cơ sở dữ liệu quan hệ như MySQL hoặc PostgreSQL, DynamoDB không sử dụng mô hình bảng quan hệ cùng những phép JOIN truyền thống để giải quyết mọi nhu cầu truy vấn.
+- **Attribute:** Các thuộc tính của bản ghi.
 
-Thay vào đó, DynamoDB khuyến khích nhà phát triển xác định trước các **Access Patterns**, tức những cách ứng dụng sẽ truy vấn dữ liệu, rồi thiết kế khóa và chỉ mục phù hợp.
+Mỗi Item được xác định bằng Primary Key. Tùy theo thiết kế, khóa chính có thể chỉ gồm Partition Key hoặc kết hợp Partition Key với Sort Key.
 
-Ví dụ, trong hệ thống thư viện, những câu hỏi cần được hỗ trợ có thể là:
+Khác với cách thiết kế cơ sở dữ liệu quan hệ, khi sử dụng DynamoDB, mình cần quan tâm nhiều hơn đến cách ứng dụng sẽ truy xuất dữ liệu. Đây cũng là điểm mình mất khá nhiều thời gian tìm hiểu lúc bắt đầu.
 
-- Tìm thông tin sách theo mã sách.
-- Hiển thị danh sách các bản của một đầu sách.
-- Xem lịch sử mượn của một độc giả.
-- Kiểm tra trạng thái một phiếu mượn.
-- Tìm những yêu cầu đặt trước đang chờ xử lý.
+## 2. Giới thiệu về dự án Cloud Library Management System
 
-Mỗi nhu cầu truy vấn có thể ảnh hưởng đến cách thiết kế bảng và chỉ mục DynamoDB.
+Cloud Library Management System là dự án nhóm xây dựng hệ thống quản lý thư viện, hướng đến việc hỗ trợ người dùng tìm kiếm sách, đọc sách trực tuyến và quản lý những thông tin liên quan đến thư viện.
 
-#### 1.2. Những đặc điểm nổi bật
+Hệ thống được phát triển với nhiều nhóm chức năng như quản lý sách, tài khoản người dùng, danh sách yêu thích và quy trình gửi sách của tác giả.
 
-**Không cần quản lý máy chủ**
+Trong dự án, nhóm mình tìm hiểu và sử dụng một số dịch vụ AWS, trong đó Amazon Cognito hỗ trợ xác thực người dùng, còn Amazon DynamoDB được sử dụng để lưu trữ các dữ liệu nghiệp vụ của ứng dụng.
 
-DynamoDB là dịch vụ Fully Managed. AWS chịu trách nhiệm vận hành hạ tầng cơ sở dữ liệu, giúp nhà phát triển giảm công việc quản trị hệ thống.
+Phần mình phụ trách tập trung vào việc tổ chức dữ liệu và thử nghiệm những thao tác liên quan đến cơ sở dữ liệu.
 
-**Khả năng mở rộng**
 
-DynamoDB được thiết kế để hỗ trợ lưu lượng đọc và ghi lớn, đáp ứng nhu cầu của những ứng dụng có số lượng người dùng thay đổi.
+![Giao diện danh mục sách của Cloud Library](/images/3-Blogs/Blogs1/blog1_image1.png)
 
-**Tính sẵn sàng cao**
+*Giao diện danh mục sách của Cloud Library.*
 
-Trong một AWS Region, DynamoDB lưu trữ dữ liệu trên nhiều Availability Zones nhằm hỗ trợ khả năng sẵn sàng và độ bền dữ liệu.
 
-**Mô hình dữ liệu linh hoạt**
+## 3. Ứng dụng DynamoDB vào hệ thống
 
-Các Item trong một Table không bắt buộc phải có toàn bộ Attribute giống nhau, ngoại trừ các yêu cầu liên quan đến khóa chính.
+Khi bắt đầu thiết kế database, mình cần xác định những loại dữ liệu hệ thống sẽ quản lý và cách các chức năng truy cập đến chúng.
 
-**Tích hợp với AWS**
+Đối với thông tin sách, dữ liệu có thể bao gồm mã sách, tên sách, tác giả, thể loại và các thuộc tính mô tả. Trong đó, bookId được sử dụng để định danh từng cuốn sách.
 
-DynamoDB có thể kết hợp với AWS Lambda để xử lý nghiệp vụ, IAM để quản lý quyền truy cập và CloudWatch để theo dõi hoạt động.
+Với dữ liệu người dùng, mình cần phân biệt giữa thông tin phục vụ xác thực và thông tin phục vụ chức năng của hệ thống.
 
-#### 1.3. DynamoDB khác gì cơ sở dữ liệu SQL?
+Amazon Cognito đảm nhận quá trình đăng ký, xác minh email và đăng nhập. DynamoDB lưu những dữ liệu nghiệp vụ cần thiết, chẳng hạn thông tin liên quan đến danh sách sách yêu thích.
 
-| Tiêu chí | DynamoDB | Cơ sở dữ liệu quan hệ |
-| --- | --- | --- |
-| Mô hình dữ liệu | NoSQL, key-value và document | Các bảng có quan hệ |
-| Truy vấn | Chủ yếu dựa trên khóa và index | SQL |
-| JOIN | Không hỗ trợ JOIN như SQL | Hỗ trợ JOIN |
-| Thiết kế | Ưu tiên Access Patterns | Thường dựa trên quan hệ dữ liệu |
-| Vận hành | Dịch vụ do AWS quản lý | Tùy hệ thống và dịch vụ sử dụng |
-| Phù hợp | Truy vấn theo khóa, ứng dụng có nhu cầu mở rộng | Nghiệp vụ quan hệ và truy vấn phức tạp |
+Trong quá trình thực hành, mình đã thử nghiệm chức năng thêm sách vào danh sách yêu thích và kiểm tra dữ liệu sau khi đăng xuất, đăng nhập lại. Kết quả cho thấy thông tin yêu thích vẫn được lưu và có thể truy xuất khi người dùng đăng nhập trở lại.
 
-Không có loại cơ sở dữ liệu nào phù hợp với mọi hệ thống. Việc lựa chọn phụ thuộc vào cấu trúc dữ liệu, nhu cầu truy vấn và đặc điểm ứng dụng.
+Qua bước thử nghiệm này, mình hiểu rõ hơn cách ứng dụng liên kết dữ liệu với tài khoản người dùng và duy trì trạng thái dữ liệu giữa các phiên đăng nhập.
 
-### 2. Cấu trúc dữ liệu trong DynamoDB
 
-#### 2.1. Table, Item và Attribute
+![Các bản ghi sách trong Amazon DynamoDB](/images/3-Blogs/Blogs1/blog1_image2.png)
 
-DynamoDB sử dụng ba thành phần cơ bản:
+*Các bản ghi sách trong Amazon DynamoDB.*
 
-| Thành phần | Ý nghĩa | Ví dụ |
-| --- | --- | --- |
-| **Table** | Tập hợp các Item. | Books |
-| **Item** | Một bản ghi dữ liệu. | Sách BOOK001 |
-| **Attribute** | Thuộc tính của một Item. | title, author, availableCopies |
 
-Ví dụ, một Item trong bảng `Books`:
+Ngoài ra, dự án còn có những nghiệp vụ liên quan đến tác giả gửi sách xét duyệt và quản lý quá trình mượn trả. Đây là những phần cần tiếp tục nghiên cứu cách tổ chức dữ liệu phù hợp khi tích hợp các chức năng của hệ thống.
 
-```json
-{
-  "bookId": "BOOK001",
-  "title": "AWS Fundamentals",
-  "author": "Example Author",
-  "category": "Cloud Computing",
-  "totalCopies": 3,
-  "availableCopies": 2,
-  "status": "ACTIVE"
-}
-```
+## 4. Những điểm cần chú ý khi thiết kế dữ liệu
 
-Trong đó:
+Trong quá trình tìm hiểu DynamoDB, mình nhận thấy một số khái niệm quan trọng cần chú ý.
 
-- `bookId`: Mã định danh của đầu sách.
-- `title`: Tên sách.
-- `author`: Tác giả.
-- `category`: Thể loại.
-- `totalCopies`: Tổng số bản sách.
-- `availableCopies`: Số bản còn có thể mượn.
-- `status`: Trạng thái lưu hành.
+### Thứ nhất là thiết kế Primary Key
 
-#### 2.2. Partition Key
+Việc lựa chọn Partition Key và Sort Key ảnh hưởng trực tiếp đến cách dữ liệu được tổ chức và truy xuất. Vì vậy, cần xác định trước những yêu cầu truy vấn phổ biến của ứng dụng.
 
-Partition Key là thành phần bắt buộc của Primary Key.
+### Thứ hai là lựa chọn thao tác truy xuất dữ liệu
 
-DynamoDB sử dụng giá trị Partition Key để xác định cách phân phối dữ liệu. Khi bảng chỉ sử dụng Partition Key, giá trị khóa phải xác định duy nhất một Item.
+DynamoDB hỗ trợ các thao tác như GetItem, Query và Scan.
 
-Ví dụ, bảng `Books` sử dụng `bookId` làm Partition Key:
+- GetItem phù hợp khi cần lấy một Item dựa trên đầy đủ khóa chính.
 
-| bookId | title | availableCopies |
-| --- | --- | --- |
-| BOOK001 | AWS Fundamentals | 2 |
-| BOOK002 | Learning Python | 5 |
-| BOOK003 | Introduction to AI | 3 |
+- Query được sử dụng khi cần truy xuất dữ liệu theo điều kiện khóa.
 
-Ứng dụng có thể sử dụng `GetItem` với `bookId = BOOK001` để đọc thông tin sách tương ứng.
+- Scan đọc dữ liệu trong bảng hoặc chỉ mục và có thể tiêu thụ nhiều tài nguyên nếu sử dụng không phù hợp.
 
-#### 2.3. Sort Key
+Ví dụ, khi hệ thống cần lấy thông tin một cuốn sách theo bookId, việc truy xuất theo khóa chính sẽ phù hợp hơn so với đọc toàn bộ bảng rồi lọc kết quả.
 
-Sort Key là thành phần tùy chọn của Primary Key.
+### Thứ ba là xác định Access Patterns.
 
-Khi một bảng sử dụng cả Partition Key và Sort Key, hai giá trị kết hợp với nhau sẽ xác định duy nhất một Item.
+Trước khi thiết kế bảng, mình cần đặt ra những câu hỏi như:
 
-Ví dụ, bảng `BookCopies` có thể được thiết kế như sau:
+- Người dùng sẽ tìm sách theo thông tin nào?
 
-| bookId (PK) | copyId (SK) | status |
-| --- | --- | --- |
-| BOOK001 | COPY001 | AVAILABLE |
-| BOOK001 | COPY002 | BORROWED |
-| BOOK001 | COPY003 | AVAILABLE |
+- Hệ thống cần lấy danh sách yêu thích theo người dùng hay theo sách?
 
-Với cấu trúc này, ứng dụng có thể sử dụng `Query` để tìm những bản sách thuộc `BOOK001`.
+- Những dữ liệu nào cần được truy xuất thường xuyên?
 
-#### 2.4. Global Secondary Index (GSI)
+- Có cần sử dụng thêm chỉ mục để hỗ trợ các truy vấn khác không?
 
-Trong thực tế, không phải mọi truy vấn đều sử dụng khóa chính của bảng.
+Việc trả lời những câu hỏi này giúp mình hiểu rằng thiết kế database trên DynamoDB cần xuất phát từ nhu cầu của ứng dụng, thay vì chỉ tập trung vào cấu trúc lưu trữ.
 
-Ví dụ, bảng `Loans` sử dụng `loanId` làm Partition Key. Thiết kế này thuận tiện khi cần tìm một phiếu mượn theo mã phiếu, nhưng chưa trực tiếp đáp ứng nhu cầu xem toàn bộ lịch sử mượn của một độc giả.
+## 5. Những khó khăn và kinh nghiệm rút ra
 
-Một giải pháp là tạo Global Secondary Index (GSI), chẳng hạn:
+Khó khăn ban đầu của mình là chưa quen với cách tổ chức dữ liệu của DynamoDB. Khi đã học cơ sở dữ liệu quan hệ, mình thường suy nghĩ theo hướng tạo các bảng riêng và liên kết dữ liệu thông qua khóa ngoại.
 
-- GSI Partition Key: `readerId`.
-- GSI Sort Key: `borrowDate`.
+Tuy nhiên, khi tìm hiểu DynamoDB, mình phải thay đổi cách tiếp cận và chú ý hơn đến những thao tác truy xuất mà ứng dụng cần thực hiện.
 
-Ứng dụng có thể truy vấn các phiếu mượn của cùng một độc giả thông qua chỉ mục này.
+Bên cạnh đó, việc kết hợp dữ liệu từ DynamoDB với quá trình xác thực bằng Cognito cũng yêu cầu mình hiểu rõ vai trò của từng dịch vụ.
 
-Tuy nhiên, dữ liệu đọc từ GSI sử dụng cơ chế **Eventually Consistent Read**, nên có thể chưa phản ánh ngay một cập nhật vừa được thực hiện.
+Thông qua các bước thực hành, mình rút ra một số kinh nghiệm:
 
+- Cần xác định yêu cầu chức năng trước khi thiết kế database.
 
-### 3. Các thao tác CRUD trong DynamoDB
+- Không nên lựa chọn khóa chính một cách tùy ý.
 
-CRUD là bốn nhóm thao tác cơ bản khi làm việc với cơ sở dữ liệu.
+- Nên thử nghiệm với dữ liệu nhỏ trước khi mở rộng.
 
-| Thao tác | Chức năng | DynamoDB API |
-| --- | --- | --- |
-| **Create** | Thêm bản ghi mới | PutItem |
-| **Read** | Đọc dữ liệu | GetItem, Query, Scan |
-| **Update** | Cập nhật bản ghi | UpdateItem |
-| **Delete** | Xóa bản ghi | DeleteItem |
+- Cần kiểm tra việc lưu và truy xuất dữ liệu sau các thao tác của người dùng.
 
-#### 3.1. Create - Thêm dữ liệu
+- Nên chú ý đến quyền truy cập, hiệu năng và chi phí ngay từ giai đoạn thiết kế.
 
-Khi thủ thư thêm một đầu sách mới, ứng dụng cần tạo bản ghi tương ứng trong DynamoDB.
+Mặc dù những phần mình đã thực hiện mới là một phần của hệ thống Cloud Library, quá trình này giúp mình hiểu rõ hơn cách đưa kiến thức về cơ sở dữ liệu vào một dự án có nhiều chức năng.
 
-Ví dụ:
+## 6. Kết luận
 
-```json
-{
-  "bookId": "BOOK004",
-  "title": "Cloud Computing Basics",
-  "author": "Example Author",
-  "category": "Cloud Computing",
-  "totalCopies": 5,
-  "availableCopies": 5
-}
-```
+Qua quá trình tìm hiểu và sử dụng Amazon DynamoDB, mình nhận thấy đây là một dịch vụ phù hợp với nhiều ứng dụng cần quản lý dữ liệu NoSQL và mở rộng theo nhu cầu.
 
-DynamoDB hỗ trợ `PutItem` để ghi Item vào bảng.
+Điều mình học được không chỉ là cách tạo bảng hay thực hiện các thao tác CRUD, mà còn là cách suy nghĩ về cấu trúc dữ liệu dựa trên nhu cầu truy xuất thực tế.
 
-Cần lưu ý rằng PutItem có thể ghi đè một Item đã tồn tại với cùng khóa chính. Vì vậy, ứng dụng có thể sử dụng Condition Expression để chỉ cho phép tạo khi Item chưa tồn tại.
+Trong thời gian tới, mình sẽ tiếp tục tìm hiểu thêm về thiết kế Access Patterns, Global Secondary Index và cách tối ưu truy vấn để áp dụng tốt hơn vào Cloud Library Management System.
 
-#### 3.2. Read - Đọc dữ liệu
+Mình hy vọng bài viết có thể hữu ích cho những bạn mới bắt đầu tìm hiểu DynamoDB. Nếu mọi người đã từng sử dụng dịch vụ này trong dự án thực tế, mình rất mong được tham khảo thêm những kinh nghiệm về cách thiết kế và tối ưu cơ sở dữ liệu.
 
-DynamoDB hỗ trợ nhiều phương pháp đọc dữ liệu:
+## Tài liệu tham khảo
 
-**GetItem**
+Amazon DynamoDB Developer Guide: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/
 
-Dùng để đọc một Item dựa trên đầy đủ Primary Key.
+Amazon Cognito Developer Guide:
+https://docs.aws.amazon.com/cognito/latest/developerguide/
 
-Ví dụ: tìm sách có mã `BOOK001`.
-
-**Query**
-
-Dùng để truy vấn các Item dựa trên điều kiện khóa chính hoặc khóa của một chỉ mục.
-
-Ví dụ: xem các bản sách có cùng `bookId`.
-
-**Scan**
-
-Dùng để đọc dữ liệu trong Table hoặc Index. Với bảng lớn, Scan có thể tốn tài nguyên vì phải đọc nhiều Item.
-
-Khi thiết kế ứng dụng thực tế, nên ưu tiên các Access Patterns có thể đáp ứng bằng GetItem và Query.
-
-#### 3.3. Update - Cập nhật dữ liệu
-
-Giả sử một đầu sách có 3 bản còn sẵn.
-
-Sau khi thủ thư xác nhận cho mượn một bản, hệ thống cần giảm số lượng từ 3 xuống 2.
-
-DynamoDB hỗ trợ `UpdateItem` để thay đổi những thuộc tính cần thiết mà không phải ghi lại toàn bộ Item.
-
-Đối với các thao tác cập nhật số lượng, nên kết hợp điều kiện kiểm tra để tránh giảm số bản sách xuống dưới 0.
-
-#### 3.4. Delete - Xóa dữ liệu
-
-`DeleteItem` cho phép xóa Item theo khóa chính.
-
-Tuy nhiên, trong hệ thống thư viện, không phải lúc nào ngưng lưu hành sách cũng nên xóa bản ghi.
-
-Ví dụ, một đầu sách đã có lịch sử mượn trả có thể được chuyển sang trạng thái `INACTIVE` để tiếp tục phục vụ công tác quản lý và tra cứu lịch sử.
-
-### 4. Hướng dẫn thực hành DynamoDB
-
-Phần này minh họa quy trình tạo bảng, thêm dữ liệu và thực hiện các thao tác cơ bản bằng AWS Management Console.
-
-#### Bước 1: Truy cập Amazon DynamoDB
-
-1. Đăng nhập AWS Management Console.
-2. Tìm kiếm dịch vụ `DynamoDB`.
-3. Chọn `Tables`.
-4. Nhấn `Create table`.
-
-#### Bước 2: Tạo bảng Books
-
-Thiết lập những thông tin minh họa:
-
-| Cấu hình | Giá trị |
-| --- | --- |
-| Table name | Books |
-| Partition key | bookId |
-| Key type | String |
-| Sort key | Không sử dụng |
-| Capacity mode | On-demand |
-
-Với On-demand mode, DynamoDB quản lý thông lượng theo nhu cầu sử dụng và tính phí theo hoạt động đọc, ghi cùng các thành phần tính phí liên quan.
-
-Đây là lựa chọn phù hợp để thử nghiệm khi lưu lượng chưa ổn định, nhưng không đồng nghĩa với việc sử dụng hoàn toàn miễn phí.
-
-Sau khi kiểm tra cấu hình, chọn `Create table` và chờ bảng chuyển sang trạng thái `Active`.
-
-#### Bước 3: Thêm dữ liệu mẫu
-
-Trong trang quản lý bảng `Books`:
-
-1. Chọn `Explore table items`.
-2. Chọn `Create item`.
-3. Nhập `bookId = BOOK001`.
-4. Thêm các thuộc tính như `title`, `category`, `totalCopies` và `availableCopies`.
-5. Lưu Item.
-
-Ví dụ:
-
-```json
-{
-  "bookId": "BOOK001",
-  "title": "AWS Fundamentals",
-  "category": "Cloud Computing",
-  "totalCopies": 3,
-  "availableCopies": 3
-}
-```
-
-#### Bước 4: Đọc và cập nhật dữ liệu
-
-Sau khi tạo Item, có thể sử dụng giao diện DynamoDB để tìm bản ghi theo khóa.
-
-Tiếp theo, thử cập nhật `availableCopies` từ 3 xuống 2 và kiểm tra lại kết quả.
-
-Trong ứng dụng thực tế, những thao tác này thường được thực hiện thông qua AWS SDK thay vì chỉnh sửa thủ công trên Console.
-
-#### Bước 5: Ví dụ sử dụng AWS SDK với Node.js
-
-AWS SDK for JavaScript v3 hỗ trợ thao tác DynamoDB trong ứng dụng Node.js.
-
-Cài đặt các thư viện cần thiết:
-
-```bash
-npm install @aws-sdk/client-dynamodb @aws-sdk/lib-dynamodb
-```
-
-Ví dụ sử dụng `UpdateCommand` để giảm số bản sách còn sẵn:
-
-```javascript
-import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import {
-  DynamoDBDocumentClient,
-  UpdateCommand
-} from "@aws-sdk/lib-dynamodb";
-
-const client = new DynamoDBClient({
-  region: "ap-southeast-1"
-});
-
-const db = DynamoDBDocumentClient.from(client);
-
-const result = await db.send(
-  new UpdateCommand({
-    TableName: "Books",
-    Key: {
-      bookId: "BOOK001"
-    },
-    UpdateExpression:
-      "SET availableCopies = availableCopies - :one",
-    ConditionExpression:
-      "attribute_exists(bookId) AND availableCopies >= :one",
-    ExpressionAttributeValues: {
-      ":one": 1
-    },
-    ReturnValues: "ALL_NEW"
-  })
-);
-
-console.log(result.Attributes);
-```
-
-**Giải thích:**
-
-- `TableName`: Bảng cần cập nhật.
-- `Key`: Xác định Item thông qua Primary Key.
-- `UpdateExpression`: Giảm số bản còn sẵn đi một đơn vị.
-- `ConditionExpression`: Chỉ cập nhật khi Item tồn tại và còn ít nhất một bản.
-- `ExpressionAttributeValues`: Cung cấp giá trị cho biểu thức.
-- `ReturnValues`: Trả về dữ liệu sau khi cập nhật thành công.
-
-Đoạn code giả định bảng Books đã tồn tại, AWS Region phù hợp và môi trường thực thi đã có thông tin xác thực cùng quyền truy cập cần thiết.
-
-**Lưu ý:** Ví dụ này chỉ minh họa cập nhật một Item. Nó chưa phải toàn bộ quy trình mượn sách vì hệ thống còn cần tạo phiếu mượn và cập nhật trạng thái từng bản sách.
-
-Khi thực hành xong, cần kiểm tra và xóa những tài nguyên thử nghiệm không còn sử dụng để tránh phát sinh chi phí không cần thiết.
-
-### 5. Tích hợp DynamoDB với AWS Serverless
-
-Một trong những cách ứng dụng DynamoDB là kết hợp với Amazon API Gateway và AWS Lambda để xây dựng backend Serverless.
-
-Trong mô hình này, frontend không trực tiếp sử dụng thông tin xác thực AWS để đọc hoặc chỉnh sửa database.
-
-Thay vào đó, các yêu cầu được gửi đến backend để kiểm tra quyền và xử lý nghiệp vụ.
-
-#### Sơ đồ kiến trúc đề xuất
-
-![Sơ đồ kiến trúc AWS Serverless và DynamoDB trong Cloud Library](/images/3-Blogs/Blogs1/dynamodb-data-model.png)
-
-#### Luồng hoạt động
-
-1. Người dùng đăng nhập thông qua Amazon Cognito.
-2. Giao diện React gửi yêu cầu đến Amazon API Gateway.
-3. API Gateway xác thực token theo cấu hình.
-4. AWS Lambda tiếp nhận và xử lý yêu cầu.
-5. Lambda kiểm tra quyền nghiệp vụ của người dùng.
-6. Lambda đọc hoặc cập nhật dữ liệu trong Amazon DynamoDB.
-7. Kết quả xử lý được trả về cho frontend.
-
-#### Vai trò của từng dịch vụ
-
-| Dịch vụ | Vai trò |
-| --- | --- |
-| **React** | Xây dựng giao diện web. |
-| **Amazon Cognito** | Xác thực và quản lý danh tính người dùng. |
-| **Amazon API Gateway** | Tiếp nhận yêu cầu API và hỗ trợ xác thực. |
-| **AWS Lambda** | Xử lý nghiệp vụ và kiểm tra quyền truy cập. |
-| **Amazon DynamoDB** | Lưu và truy xuất dữ liệu nghiệp vụ. |
-| **AWS IAM** | Cấp quyền truy cập DynamoDB cho Lambda. |
-
-Để truy cập DynamoDB, Lambda có thể sử dụng IAM Execution Role với những quyền cần thiết.
-
-Cách tiếp cận này giúp tránh phải lưu AWS Access Keys trực tiếp trong mã nguồn ứng dụng.
-
-### 6. Ứng dụng DynamoDB trong Cloud Library Management System
-
-#### 6.1. Giới thiệu bài toán
-
-Cloud Library Management System là dự án xây dựng ứng dụng quản lý thư viện trên AWS, kết hợp các chức năng quản lý sách, độc giả, giao dịch mượn trả và trợ lý AI.
-
-Trong kiến trúc đề xuất, DynamoDB đóng vai trò cơ sở dữ liệu nghiệp vụ chính.
-
-Hệ thống cần quản lý các nhóm dữ liệu sau:
-
-| Nhóm dữ liệu | Chức năng |
-| --- | --- |
-| **Books** | Lưu thông tin đầu sách và số lượng. |
-| **Readers** | Quản lý hồ sơ độc giả. |
-| **Loans** | Lưu phiếu mượn trả, hạn trả và tiền phạt. |
-| **BookCopies** | Theo dõi từng bản sách vật lý. |
-| **Reservations** | Quản lý đặt trước và hàng chờ. |
-| **Favorites** | Lưu danh sách sách yêu thích. |
-| **Notifications** | Quản lý thông báo. |
-
-Đây là những nhóm dữ liệu nghiệp vụ từ đề cương dự án, không nhất thiết tương ứng với bảy bảng DynamoDB vật lý.
-
-Nhóm có thể lựa chọn mô hình nhiều bảng hoặc Single-table Design tùy theo Access Patterns thực tế.
-
-#### 6.2. Bài toán quản lý số lượng sách
-
-Giả sử thư viện có một đầu sách với:
-
-- Mã sách: `BOOK001`.
-- Tổng số bản: 3.
-- Số bản còn sẵn: 3.
-- Một độc giả gửi yêu cầu mượn.
-
-Khi thủ thư xác nhận giao sách, hệ thống cần:
-
-1. Kiểm tra giới hạn mượn của độc giả.
-2. Kiểm tra sách còn bản có thể mượn.
-3. Xác định bản sách được giao.
-4. Tạo hoặc cập nhật phiếu mượn.
-5. Cập nhật trạng thái bản sách.
-6. Giảm số lượng sách còn sẵn từ 3 xuống 2.
-
-Nếu các thao tác cập nhật không được phối hợp đúng cách, hệ thống có thể xuất hiện tình trạng sai lệch dữ liệu.
-
-Ví dụ, hai yêu cầu đồng thời đều đọc được số lượng còn sẵn là 1. Nếu ứng dụng không kiểm soát điều kiện ghi, cả hai yêu cầu có thể cùng được chấp nhận dù chỉ còn một bản sách.
-
-#### 6.3. Sử dụng Conditional Writes và Transactions
-
-DynamoDB cung cấp Condition Expressions để kiểm tra điều kiện trước khi cập nhật Item.
-
-Ví dụ:
-
-```text
-availableCopies >= 1
-```
-
-Điều kiện này có thể được dùng để ngăn thao tác giảm số lượng khi không còn sách.
-
-Tuy nhiên, một giao dịch mượn sách có thể liên quan đến nhiều Item, chẳng hạn:
-
-- Item trong Books.
-- Item trong BookCopies.
-- Item trong Loans.
-
-Để phối hợp các cập nhật này, DynamoDB hỗ trợ `TransactWriteItems`.
-
-Các thao tác trong một giao dịch được xử lý theo nguyên tắc:
-
-**Tất cả cùng thành công hoặc tất cả cùng thất bại.**
-
-Đối với Cloud Library, một giao dịch đề xuất có thể gồm:
-
-1. Kiểm tra và giảm `availableCopies` với điều kiện còn sách.
-2. Cập nhật trạng thái bản sách từ `AVAILABLE` sang `BORROWED`.
-3. Tạo phiếu mượn trong `Loans`, với điều kiện mã phiếu chưa tồn tại.
-
-Nếu một điều kiện không được đáp ứng, giao dịch không được hoàn tất.
-
-Ngoài ra, backend cần thiết kế cơ chế chống xử lý trùng và kiểm tra giới hạn mượn để bảo đảm đúng quy tắc nghiệp vụ.
-
-#### 6.4. Quy trình trả sách
-
-Khi độc giả trả sách, thủ thư thực hiện xác nhận trên hệ thống.
-
-Backend cần:
-
-1. Kiểm tra phiếu mượn còn ở trạng thái `BORROWED`.
-2. Xác định ngày trả thực tế.
-3. Tính tiền phạt nếu quá hạn.
-4. Cập nhật trạng thái phiếu thành `RETURNED`.
-5. Cập nhật bản sách thành `AVAILABLE`.
-6. Tăng số bản còn sẵn.
-
-Ví dụ, khi số lượng còn sẵn là 2 và một bản được trả thành công, số lượng tăng thành 3.
-
-Cần sử dụng điều kiện phù hợp để cùng một phiếu trả sách không bị xử lý nhiều lần.
-
-#### 6.5. Vì sao thiết kế database quan trọng?
-
-Trong Cloud Library, chỉ lưu dữ liệu thành công là chưa đủ.
-
-Hệ thống còn phải bảo đảm:
-
-- Không cho mượn vượt số lượng sách thực tế.
-- Không cập nhật phiếu mượn sai trạng thái.
-- Không tăng số lượng sách nhiều lần khi một thao tác trả bị lặp.
-- Không cho phép độc giả xem giao dịch của người khác.
-- Hỗ trợ tìm kiếm và truy vấn theo những nhu cầu thực tế.
-
-Do đó, thiết kế DynamoDB cần đi cùng với thiết kế nghiệp vụ và phân quyền ứng dụng.
-
-### 7. Bảo mật, hiệu năng và tối ưu chi phí
-
-#### 7.1. Bảo mật dữ liệu
-
-Một số nguyên tắc quan trọng khi sử dụng DynamoDB:
-
-- Sử dụng AWS IAM để kiểm soát quyền truy cập.
-- Áp dụng nguyên tắc Least Privilege.
-- Không lưu AWS Access Keys trực tiếp trong mã nguồn.
-- Chỉ cấp quyền Lambda đối với những bảng và hành động cần thiết.
-- Kiểm tra quyền sở hữu dữ liệu tại backend.
-- Sử dụng Amazon Cognito để hỗ trợ xác thực người dùng ứng dụng.
-
-#### 7.2. Thiết kế truy vấn hiệu quả
-
-Cần xác định rõ những Access Patterns như:
-
-- Tìm sách theo `bookId`.
-- Xem phiếu mượn theo `loanId`.
-- Xem lịch sử mượn theo `readerId`.
-- Tìm bản sách thuộc một đầu sách.
-
-Sau đó lựa chọn khóa chính và GSI phù hợp.
-
-Việc thiết kế đúng các truy vấn thường dùng giúp giảm những thao tác đọc không cần thiết.
-
-#### 7.3. On-demand và Provisioned Capacity
-
-DynamoDB hỗ trợ hai chế độ thông lượng chính:
-
-| Chế độ | Đặc điểm |
-| --- | --- |
-| **On-demand** | Tự điều chỉnh thông lượng theo nhu cầu, tính phí dựa trên hoạt động sử dụng. |
-| **Provisioned** | Cấu hình thông lượng đọc/ghi, phù hợp khi có thể dự đoán khối lượng sử dụng. |
-
-Đối với ứng dụng thử nghiệm có lưu lượng chưa ổn định, On-demand thường là lựa chọn thuận tiện.
-
-Với những ứng dụng có lưu lượng ổn định và dự đoán được, Provisioned có thể phù hợp để tối ưu chi phí.
-
-Chi phí thực tế còn phụ thuộc vào dung lượng lưu trữ, chỉ mục, giao dịch và các tính năng bổ sung được sử dụng.
-
-#### 7.4. Những lưu ý khi triển khai
-
-- Tránh lạm dụng Scan đối với bảng lớn.
-- Xem xét mức tiêu thụ đọc/ghi của các GSI.
-- Sử dụng Conditional Writes cho những cập nhật quan trọng.
-- Sử dụng Transactions khi cần phối hợp cập nhật nhiều Item.
-- Theo dõi lỗi và mức sử dụng bằng Amazon CloudWatch.
-- Thiết lập cảnh báo ngân sách AWS.
-- Kiểm thử với các yêu cầu đồng thời.
-- Kiểm tra hành vi của ứng dụng khi truy vấn chưa phản ánh ngay cập nhật mới.
-
-### 8. Kết luận
-
-Amazon DynamoDB là một dịch vụ cơ sở dữ liệu NoSQL quan trọng trong hệ sinh thái AWS, phù hợp với nhiều ứng dụng được xây dựng theo kiến trúc Serverless.
-
-Thông qua việc tìm hiểu DynamoDB, em có thêm kiến thức về các thành phần Table, Item, Attribute, Partition Key, Sort Key, Global Secondary Index và những thao tác CRUD cơ bản.
-
-Bên cạnh việc lưu trữ dữ liệu, DynamoDB còn cung cấp Conditional Writes và Transactions để hỗ trợ xử lý những nghiệp vụ cần bảo đảm tính chính xác.
-
-Đối với dự án **Cloud Library Management System**, các kiến thức này có thể được áp dụng để thiết kế dữ liệu sách, độc giả và giao dịch mượn trả, đồng thời giảm nguy cơ sai lệch số lượng sách khi nhiều yêu cầu được xử lý.
-
-Bài học quan trọng nhất là khi xây dựng cơ sở dữ liệu NoSQL, nhà phát triển cần quan tâm đến cả cấu trúc dữ liệu, nhu cầu truy vấn, quy tắc nghiệp vụ, bảo mật và chi phí vận hành.
+#AWS #AWSStudyGroup #FCAJ #AmazonDynamoDB #NoSQL

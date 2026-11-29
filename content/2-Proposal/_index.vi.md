@@ -1,6 +1,6 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-11-29
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
@@ -8,541 +8,172 @@ pre: " <b> 2. </b> "
 
 # Cloud Library Management System
 
-## Giải pháp quản lý thư viện trên AWS Serverless tích hợp trợ lý AI
+## Đề xuất hệ thống quản lý thư viện và đọc sách trực tuyến ứng dụng AWS
 
 ### 1. Tóm tắt điều hành
 
-**Cloud Library Management System** là dự án xây dựng hệ thống quản lý thư viện trực tuyến dành cho trường học hoặc tổ chức, sử dụng kiến trúc Serverless trên nền tảng Amazon Web Services (AWS).
+**Cloud Library Management System** là dự án nhóm được đề xuất và phát triển trong chương trình thực tập First Cloud AI Journey (FCAJ). Hệ thống hướng đến việc kết hợp quản lý sách vật lý với thư viện số, cho phép độc giả tìm kiếm và đọc sách trên website, đồng thời cung cấp công cụ nghiệp vụ cho tác giả, thủ thư và quản trị viên.
 
-Dự án hướng đến việc xây dựng một nền tảng tập trung để quản lý danh mục sách, từng bản sách, hồ sơ độc giả và các giao dịch mượn trả. Hệ thống hỗ trợ tìm kiếm sách, kiểm tra số lượng sách còn sẵn, gửi yêu cầu mượn, đặt trước, gia hạn và theo dõi hạn trả cũng như tiền phạt.
+Đề tài được nhóm thảo luận từ đầu tháng 10/2026. Trong phạm vi phân công, tôi phụ trách chính **thiết kế và quản lý dữ liệu**, bao gồm xác định yêu cầu, chuẩn bị và kiểm tra dữ liệu sách, thử nghiệm dữ liệu cục bộ và tổ chức dữ liệu nghiệp vụ trên Amazon DynamoDB. Tôi đồng thời tham gia tích hợp các dịch vụ lưu trữ và xác thực AWS (Amazon S3, Amazon Cognito), phối hợp tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai Cloud Library. Các thành viên khác đảm nhận những phần chuyên trách về frontend, backend, kiểm thử, triển khai và trợ lý AI; các hoạt động tích hợp là kết quả phối hợp của nhóm.
 
-Bên cạnh các chức năng quản lý thư viện, hệ thống tích hợp trợ lý AI sử dụng **Amazon Bedrock** và **Amazon Bedrock Knowledge Bases**. Trợ lý AI hỗ trợ độc giả hỏi đáp nội quy thư viện và tìm kiếm sách theo nhu cầu dựa trên các tài liệu đã được phê duyệt.
+Giải pháp sử dụng **React/Vite** cho giao diện; **Node.js** cho xử lý nghiệp vụ; **Amazon Cognito** cho đăng ký, xác thực email và đăng nhập; **Amazon DynamoDB** cho dữ liệu nghiệp vụ; và **Amazon S3** cho tệp nội dung số. Nhóm tìm hiểu và sử dụng AWS CLI cùng CloudFormation trong phương án triển khai. Ở bản `final` (29/11/2026), website đã có địa chỉ CloudFront công khai và stack `cloud-library` được ghi nhận ở trạng thái `UPDATE_COMPLETE`. API được triển khai qua API Gateway và Lambda; khóa của trợ lý Google Gemini được quản lý phía máy chủ bằng AWS Secrets Manager. Đây là kết quả tích hợp chung của nhóm, không phải phần việc Database cá nhân.
 
-Giải pháp sử dụng **React** để xây dựng giao diện, **Node.js trên AWS Lambda** để xử lý nghiệp vụ, **Amazon API Gateway** để cung cấp API, **Amazon Cognito** để xác thực và phân quyền, cùng **Amazon DynamoDB** làm cơ sở dữ liệu chính.
-
-Việc ứng dụng kiến trúc AWS Serverless giúp giảm công việc quản lý máy chủ, hỗ trợ tự động hóa các quy trình nghiệp vụ và tạo nền tảng để mở rộng hệ thống trong tương lai.
+**Kho mã nguồn nhóm:** [Cloud Library Management System, nhánh `final`](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final) · **Website:** [Cloud Library trên CloudFront](https://d1l9tu0i42lvdu.cloudfront.net/). Phần minh chứng Database của tôi được đối chiếu với dữ liệu và mã nguồn trên nhánh `final`.
 
 ### 2. Tuyên bố vấn đề
 
 #### Vấn đề hiện tại
 
-Hoạt động quản lý thư viện yêu cầu theo dõi nhiều loại thông tin như danh mục sách, số lượng từng bản sách, hồ sơ độc giả, tình trạng mượn trả, hạn trả và tiền phạt.
+Khi thông tin đầu sách, bản sách vật lý và giao dịch mượn trả được quản lý ở nhiều nơi, việc kiểm tra tình trạng còn sách, giải quyết yêu cầu của độc giả và đối chiếu dữ liệu có thể tốn thời gian. Nhu cầu đọc từ xa, lưu sách yêu thích và tiếp nhận tác phẩm do người dùng gửi lên cũng đòi hỏi hệ thống lưu trữ nhiều loại dữ liệu khác nhau.
 
-Khi các thông tin này được quản lý phân tán hoặc cập nhật thủ công, việc tra cứu và xử lý nghiệp vụ có thể trở nên phức tạp. Thủ thư cần kiểm tra tình trạng sách, theo dõi yêu cầu mượn, xác nhận giao nhận và cập nhật dữ liệu chính xác.
-
-Đối với độc giả, việc tìm kiếm sách phù hợp, tra cứu nội quy, theo dõi hạn trả hoặc gửi yêu cầu gia hạn cũng cần được thực hiện thuận tiện hơn.
-
-Bên cạnh đó, thư viện cần bảo đảm tính chính xác của dữ liệu, tránh cho mượn vượt số lượng sách hiện có và kiểm soát quyền truy cập của từng nhóm người dùng.
+Bên cạnh đó, độc giả, tác giả, thủ thư và quản trị viên không có cùng quyền truy cập. Nếu không tách bạch chức năng xác thực, phân quyền, dữ liệu nghiệp vụ và lưu trữ tệp, quá trình phát triển sẽ khó kiểm thử và bảo trì.
 
 #### Giải pháp
 
-Cloud Library Management System đề xuất xây dựng một ứng dụng web quản lý thư viện tập trung, kết hợp các dịch vụ AWS Serverless và trợ lý AI.
+Nhóm đề xuất website Cloud Library với bốn vai trò tài khoản chính: **Reader, Author, Librarian, Admin**; khách chưa đăng nhập có thể xem nội dung công khai theo chính sách hệ thống. Các phân hệ đề xuất gồm:
 
-Các chức năng chính bao gồm:
+- Tra cứu sách, lọc thể loại, xem chi tiết sách và thông tin tác giả.
+- Đọc tài liệu trực tuyến theo chương hoặc PDF, lưu sách yêu thích và tiến độ đọc.
+- Gửi yêu cầu mượn, nhận trả, đặt trước và gia hạn sách vật lý; kiểm tra bản sách khả dụng.
+- Đăng ký tác giả, quản lý bản thảo, gửi xét duyệt và công bố tác phẩm sau khi được phê duyệt.
+- Quản lý danh mục, thông tin người dùng, chính sách thư viện và báo cáo nghiệp vụ.
+- Nghiên cứu tự động hóa thông báo nhắc hạn và chức năng trợ lý hỗ trợ tra cứu.
 
-- **Quản lý sách:** Thêm, cập nhật, ngưng lưu hành sách và quản lý từng bản sách.
-- **Quản lý độc giả:** Lưu trữ hồ sơ người dùng và quản lý thông tin liên quan đến hoạt động thư viện.
-- **Tìm kiếm sách:** Tra cứu danh mục, xem chi tiết và kiểm tra số lượng sách còn sẵn.
-- **Quản lý mượn trả:** Gửi yêu cầu mượn, xác nhận giao nhận, theo dõi lịch sử và hạn trả.
-- **Đặt trước và hàng chờ:** Cho phép độc giả đặt sách khi hết bản còn sẵn.
-- **Gia hạn trực tuyến:** Gửi và xử lý yêu cầu gia hạn theo quy định.
-- **Quản lý tiền phạt:** Tính tiền phạt khi độc giả trả sách quá hạn.
-- **Thông báo:** Gửi email nhắc hạn trả và thông báo về sách đặt trước.
-- **Trợ lý AI:** Hỏi đáp nội quy thư viện và tìm sách theo nhu cầu.
-
-Hệ thống được thiết kế với bốn nhóm người dùng:
-
-| Vai trò | Chức năng chính | Phạm vi quyền |
-| --- | --- | --- |
-| **Khách truy cập** | Xem danh mục công khai, chi tiết sách và đăng ký tài khoản. | Cần đăng nhập trước khi gửi yêu cầu mượn hoặc sử dụng AI. |
-| **Độc giả (Reader)** | Cập nhật hồ sơ, tìm sách, sử dụng AI, lưu sách yêu thích, mượn, đặt trước, gia hạn và xem lịch sử. | Chỉ truy cập hồ sơ và các giao dịch của mình. |
-| **Thủ thư (Librarian)** | Quản lý sách, độc giả, duyệt mượn và gia hạn, xác nhận trả, xử lý hàng chờ và tiền phạt. | Xử lý nghiệp vụ thư viện, không tự quản trị hệ thống. |
-| **Quản trị viên (Admin)** | Quản lý tài khoản, vai trò, quy định thư viện, tài liệu AI và báo cáo tổng hợp. | Quản trị hệ thống; cần thêm vai trò thủ thư để trực tiếp xử lý giao nhận. |
-
-Người dùng đăng ký mới được gán vai trò độc giả. Quyền thủ thư và Admin được quản lý thông qua các nhóm trong Amazon Cognito. Một tài khoản có thể có nhiều vai trò.
+Thông tin nghiệp vụ được lưu trong DynamoDB; ảnh bìa, PDF và nội dung chương sử dụng kho lưu trữ S3 phù hợp. Cognito xác thực danh tính; máy chủ ứng dụng phải kiểm tra quyền đối với từng thao tác nghiệp vụ.
 
 #### Lợi ích và hoàn vốn đầu tư (ROI)
 
-**Quản lý tập trung**
-
-- Quản lý dữ liệu sách, độc giả và giao dịch trên một nền tảng thống nhất.
-- Giảm khó khăn khi tra cứu và đối chiếu thông tin.
-- Hỗ trợ thủ thư theo dõi tình trạng sách và yêu cầu mượn trả.
-
-**Cải thiện trải nghiệm người dùng**
-
-- Độc giả có thể tìm sách và gửi yêu cầu trực tuyến.
-- Theo dõi hạn trả, tiền phạt và lịch sử mượn.
-- Nhận thông báo về hạn trả hoặc sách đặt trước.
-
-**Ứng dụng trí tuệ nhân tạo**
-
-- Hỗ trợ trả lời các câu hỏi về nội quy.
-- Tìm kiếm sách phù hợp với nhu cầu học tập.
-- Cung cấp nguồn tham khảo khi trả lời từ tài liệu thư viện.
-
-**Tối ưu vận hành**
-
-- Sử dụng kiến trúc Serverless để giảm công việc quản lý máy chủ.
-- Hỗ trợ tự động hóa tác vụ kiểm tra hạn trả và gửi thông báo.
-- Tạo nền tảng mở rộng chức năng trong tương lai.
-
-**Hoàn vốn đầu tư (ROI)**
-
-Dự án hiện chưa có số liệu định lượng về chi phí triển khai, thời gian tiết kiệm hoặc doanh thu để tính ROI.
-
-Nhóm sẽ đánh giá chi phí vận hành và lợi ích của hệ thống sau khi xác định cấu hình AWS, khối lượng sử dụng và kết quả thử nghiệm.
+Giải pháp hướng tới giảm thao tác đối chiếu thủ công, cải thiện khả năng tra cứu, tổ chức dữ liệu có hệ thống và rèn luyện kỹ năng tích hợp dịch vụ đám mây của nhóm. Đây là đề tài thực hành, **chưa có số liệu định lượng về tiết kiệm thời gian hoặc doanh thu** để tính ROI. Việc đánh giá chi phí và lợi ích sẽ dựa trên số liệu vận hành, phạm vi kiểm thử và khối lượng truy cập thực tế.
 
 ### 3. Kiến trúc giải pháp
 
-Cloud Library Management System sử dụng **kiến trúc AWS Serverless**, trong đó frontend, backend, cơ sở dữ liệu và trợ lý AI được kết nối thông qua các dịch vụ AWS.
-
-Ứng dụng frontend được xây dựng bằng React. Sau khi đăng nhập qua Amazon Cognito, người dùng gửi yêu cầu từ giao diện đến Amazon API Gateway.
-
-API Gateway kiểm tra token truy cập và chuyển yêu cầu đến AWS Lambda. Lambda xử lý nghiệp vụ, kiểm tra quyền của người dùng và thực hiện các thao tác dữ liệu trong Amazon DynamoDB.
-
-Đối với các yêu cầu liên quan đến trợ lý AI, Lambda truy vấn Amazon Bedrock Knowledge Bases và gọi mô hình AI trên Amazon Bedrock để tạo câu trả lời.
-
-Knowledge Bases sử dụng những tài liệu đã được phê duyệt lưu trữ trên Amazon S3, đồng thời tạo chỉ mục để hỗ trợ truy xuất thông tin từ kho vector.
-
-Amazon S3 Vectors là phương án được đề xuất để lưu trữ chỉ mục vector khi dịch vụ được hỗ trợ tại AWS Region triển khai.
-
-Dữ liệu thay đổi thường xuyên, chẳng hạn số bản sách còn sẵn, hạn trả và tiền phạt, phải được truy xuất từ Amazon DynamoDB thay vì chỉ dựa trên câu trả lời của mô hình AI.
-
 #### Sơ đồ kiến trúc hệ thống
 
-*Bổ sung sơ đồ kiến trúc AWS của Cloud Library Management System sau khi nhóm hoàn thiện bản thiết kế.*
+![Kiến trúc hệ thống Cloud Library: AWS và Google Gemini](/images/5-Workshop/minh-chung-final/A01-architecture.png)
+
+*Sơ đồ kiến trúc Cloud Library Management System dùng cho bản `final`.*
+
+Sơ đồ thể hiện kiến trúc triển khai theo nhánh `final` với CloudFront, S3 frontend, API Gateway, Lambda, Cognito, DynamoDB, S3 nội dung, CloudWatch, cùng Google Gemini và Secrets Manager. Dịch vụ SES/EventBridge thuộc luồng nhắc hạn có điều kiện và chưa được xác nhận gửi email tự động thành công. Luồng cơ bản gồm người dùng thao tác trên giao diện React, xác thực tài khoản qua Cognito và gọi API xử lý nghiệp vụ. Backend sử dụng DynamoDB để đọc/ghi dữ liệu, kết hợp S3 khi cần lưu hoặc truy xuất tệp. CloudFormation và AWS CLI hỗ trợ triển khai hạ tầng trong phạm vi nhóm.
 
 #### Dịch vụ AWS sử dụng
 
-| Dịch vụ AWS | Vai trò trong hệ thống |
-| --- | --- |
-| **Amazon Cognito** | Xác thực người dùng, quản lý tài khoản và nhóm quyền Reader, Librarian, Admin. |
-| **Amazon API Gateway** | Cung cấp API và kiểm tra token truy cập. |
-| **AWS Lambda** | Xử lý nghiệp vụ, kiểm tra quyền và điều phối yêu cầu AI. |
-| **Amazon DynamoDB** | Cơ sở dữ liệu chính, lưu thông tin sách, độc giả, bản sách và giao dịch mượn trả. |
-| **Amazon S3** | Lưu trữ ảnh bìa sách và tài liệu nguồn của trợ lý AI. |
-| **Amazon CloudFront** | Phân phối ứng dụng frontend React. |
-| **Amazon Bedrock** | Cung cấp mô hình AI để tạo câu trả lời cho người dùng. |
-| **Amazon Bedrock Knowledge Bases** | Truy xuất nội quy, FAQ và mô tả sách từ nguồn tài liệu đã duyệt. |
-| **Amazon S3 Vectors** | Lưu chỉ mục vector cho Knowledge Bases theo phương án đề xuất. |
-| **Amazon EventBridge Scheduler** | Kích hoạt các tác vụ kiểm tra hạn trả và hàng chờ theo lịch. |
-| **Amazon SES** | Gửi email nhắc hạn và thông báo sách đặt trước đã sẵn sàng. |
-| **Amazon CloudWatch** | Theo dõi lỗi và hoạt động của hệ thống. |
-| **AWS IAM** | Quản lý quyền truy cập giữa các dịch vụ AWS. |
+| Dịch vụ | Vai trò đối với Cloud Library | Mức độ ghi nhận |
+| --- | --- | --- |
+| **Amazon DynamoDB** | Lưu dữ liệu sách, trạng thái thư viện, yêu cầu, thông tin người dùng và nghiệp vụ | Đã tạo bảng `CloudLibraryWorkspace` và kiểm tra các Item |
+| **Amazon S3** | Lưu ảnh bìa, PDF, tài liệu tải lên và nội dung chương | Đã thiết lập và nghiên cứu các nhóm `assets/`, `chapters/` |
+| **Amazon Cognito** | Quản lý User Pool, đăng ký, xác minh email, đăng nhập | Đã kiểm tra luồng tài khoản và User Pool |
+| **AWS IAM** | Quản lý danh tính và quyền truy cập tài nguyên AWS của nhóm | Đã thực hành, tiếp tục rà soát Least Privilege |
+| **Amazon SES / EventBridge Scheduler** | Phương án nhắc hạn trả sách bằng email | Đã nghiên cứu; kết quả gửi tự động cần kiểm tra riêng |
+| **AWS Lambda / API Gateway / CloudFront** | Chạy backend, tiếp nhận API và phân phối website HTTPS | Stack `cloud-library` ở trạng thái `UPDATE_COMPLETE`; website CloudFront có đường dẫn công khai |
+| **AWS Secrets Manager / Google Gemini** | Lưu khóa phía máy chủ và trả lời câu hỏi của độc giả | Tài liệu ngày 28/11 ghi nhận thử nghiệm câu hỏi trên website CloudFront |
+| **Amazon CloudWatch** | Ghi log và theo dõi Lambda API | Đã ghi nhận Log group và Log events trong AWS Console |
+| **AWS CLI / CloudFormation** | Hỗ trợ thao tác và triển khai tài nguyên theo cấu hình | Stack `cloud-library` đã được cập nhật; đối chiếu trong AWS Console |
 
 #### Thiết kế thành phần
 
-**Frontend - React, Node.js**
-
-- Cung cấp giao diện web cho các nhóm người dùng.
-- Hiển thị danh mục và thông tin sách.
-- Hỗ trợ tìm kiếm, gửi yêu cầu mượn, đặt trước và gia hạn.
-- Cung cấp giao diện quản lý dành cho thủ thư và Admin.
-- Kết nối với backend thông qua Amazon API Gateway.
-
-**Backend - Node.js, AWS Lambda và API Gateway**
-
-- Tiếp nhận và xử lý các yêu cầu từ frontend.
-- Kiểm tra vai trò và quyền truy cập của người dùng.
-- Xử lý các nghiệp vụ quản lý sách và độc giả.
-- Xử lý quy trình mượn, trả, đặt trước và gia hạn.
-- Tính toán hạn trả và tiền phạt.
-- Truy xuất và cập nhật dữ liệu trong Amazon DynamoDB.
-- Điều phối các yêu cầu đến trợ lý AI.
-
-**Xác thực và phân quyền - Amazon Cognito**
-
-- Quản lý việc đăng ký và đăng nhập tài khoản.
-- Sử dụng các nhóm quyền để phân biệt độc giả, thủ thư và Admin.
-- Cung cấp token xác thực cho các yêu cầu API.
-- Không cho phép người dùng tự chọn quyền Admin hoặc thủ thư khi đăng ký.
-
-**Cơ sở dữ liệu - Amazon DynamoDB**
-
-- Lưu trữ dữ liệu nghiệp vụ của hệ thống thư viện.
-- Quản lý thông tin sách và số lượng bản sách.
-- Lưu hồ sơ độc giả.
-- Theo dõi các phiếu mượn trả.
-- Quản lý đặt trước, hàng chờ và các thông báo.
-- Hỗ trợ các thao tác cập nhật có điều kiện để đảm bảo tính chính xác của dữ liệu.
-
-**Trợ lý AI - Amazon Bedrock**
-
-- Hỗ trợ hỏi đáp nội quy thư viện.
-- Tìm kiếm sách theo nhu cầu.
-- Sử dụng Knowledge Bases để truy xuất nguồn tài liệu.
-- Kết hợp dữ liệu hiện tại từ DynamoDB để hiển thị tình trạng sách.
-
-**Lưu trữ - Amazon S3**
-
-- Lưu ảnh bìa sách.
-- Lưu nội quy thư viện, FAQ và mô tả sách.
-- Cung cấp tài liệu đầu vào cho Knowledge Bases.
-
-**Tự động hóa và thông báo**
-
-- EventBridge Scheduler kích hoạt Lambda theo lịch.
-- Lambda kiểm tra các phiếu sắp đến hạn, quá hạn và hàng chờ.
-- Amazon SES gửi email thông báo đến người dùng.
+- **Giao diện:** React/Vite hiển thị danh mục, khu vực đọc sách, yêu thích, quản lý và tác giả.
+- **Xác thực:** Cognito User Pool nhận yêu cầu đăng ký, xác minh email và đăng nhập.
+- **Backend:** Node.js xử lý các yêu cầu sách, quản lý tài khoản, mượn trả, bản thảo và phân quyền.
+- **Database:** DynamoDB lưu dữ liệu có cấu trúc phục vụ truy vấn nghiệp vụ.
+- **Storage:** S3 lưu Object và được truy xuất theo chính sách truy cập phù hợp.
+- **Nguồn nội dung:** Standard Ebooks được nhóm lựa chọn làm nguồn ấn bản công cộng phục vụ danh mục sách tiếng Anh, bên cạnh các tác phẩm do tác giả gửi.
 
 #### Thiết kế cơ sở dữ liệu với Amazon DynamoDB
 
-Hệ thống sử dụng **Amazon DynamoDB làm cơ sở dữ liệu chính** để quản lý dữ liệu nghiệp vụ.
+Trong giai đoạn đầu, tôi chuẩn bị dữ liệu mẫu bằng JSON và Node.js, sau đó thử nghiệm thao tác CRUD với DynamoDB Local. Đến ngày **11/11/2026**, nhóm thiết lập bảng **`CloudLibraryWorkspace`** tại Region `ap-southeast-1`, sử dụng khóa chuỗi **`PK`** (Partition Key) và **`SK`** (Sort Key).
 
-DynamoDB là dịch vụ cơ sở dữ liệu NoSQL được AWS quản lý, phù hợp với kiến trúc Serverless của Cloud Library Management System.
-
-Frontend không trực tiếp truy cập DynamoDB. Các thao tác đọc, ghi và cập nhật dữ liệu được thực hiện thông qua API Gateway và AWS Lambda sau khi kiểm tra quyền truy cập.
-
-**Các nhóm dữ liệu chính**
-
-| Nhóm dữ liệu | Các trường dữ liệu đề xuất | Chức năng |
-| --- | --- | --- |
-| **Books** | bookId, title, author, category, totalCopies, availableCopies, coverImageKey | Quản lý danh mục, thông tin sách và số lượng sách. |
-| **Readers** | cognitoSub, fullName, studentId | Quản lý hồ sơ độc giả. |
-| **Loans** | loanId, readerId, bookId, copyId, borrowDate, dueDate, returnDate, status, fineAmount, renewalCount | Quản lý phiếu mượn, hạn trả, gia hạn và tiền phạt. |
-| **BookCopies** | copyId, bookId, qrCode, status | Theo dõi từng bản sách vật lý. |
-| **Reservations** | reservationId, readerId, bookId, queuePosition, holdUntil | Quản lý đặt trước và hàng chờ. |
-| **Favorites** | readerId, bookId | Lưu danh sách sách yêu thích. |
-| **Notifications** | notificationId, recipientId, type, status | Theo dõi các thông báo gửi đến người dùng. |
-
-*Các tên trường ở bảng trên là cách biểu diễn đề xuất từ nội dung tài liệu. Thiết kế bảng, Partition Key, Sort Key và các chỉ mục truy vấn sẽ được xác định khi hoàn thiện cơ sở dữ liệu.*
-
-**Phân chia trách nhiệm lưu trữ**
-
-- **Amazon DynamoDB:** Lưu thông tin nghiệp vụ của thư viện.
-- **Amazon Cognito:** Quản lý thông tin đăng nhập và danh tính người dùng.
-- **Amazon S3:** Lưu ảnh bìa và các tài liệu phục vụ AI.
-- **Amazon Bedrock Knowledge Bases:** Truy xuất nội dung từ nguồn tài liệu đã được phê duyệt.
-
-**Quy trình lưu trữ dữ liệu khi mượn sách**
-
-1. Độc giả gửi yêu cầu mượn sách trên giao diện React.
-2. API Gateway tiếp nhận yêu cầu và xác thực người dùng.
-3. AWS Lambda kiểm tra số sách đang mượn, giới hạn mượn và tình trạng còn sẵn.
-4. Thủ thư xác nhận việc giao sách.
-5. Lambda sử dụng giao dịch có điều kiện trong DynamoDB để tạo hoặc cập nhật phiếu mượn và giảm số lượng sách còn sẵn.
-6. Hệ thống cập nhật trạng thái giao dịch để độc giả theo dõi.
-
-**Quy trình cập nhật dữ liệu khi trả sách**
-
-1. Thủ thư xác nhận nhận lại sách.
-2. Lambda kiểm tra trạng thái phiếu mượn.
-3. Hệ thống tính tiền phạt nếu sách trả quá hạn.
-4. DynamoDB cập nhật trạng thái phiếu và tăng số lượng sách còn sẵn.
-5. Thao tác xác nhận trả chỉ được xử lý một lần để tránh tăng số lượng sách trùng lặp.
-
-**Đảm bảo tính nhất quán và bảo mật dữ liệu**
-
-- Sử dụng giao dịch và điều kiện trong DynamoDB để tránh cho mượn vượt số lượng.
-- Kiểm tra trạng thái giao dịch trước khi cập nhật.
-- Không cho phép độc giả truy cập hồ sơ hoặc phiếu mượn của người khác.
-- Kiểm tra quyền truy cập ở backend.
-- Phân quyền truy cập DynamoDB cho Lambda theo nguyên tắc quyền tối thiểu.
+Ngày **29/11/2026**, truy vấn tại AWS Console với `PK = LIBRARY` và điều kiện `SK` bắt đầu bằng `books#` đã trả về **16 Item sách** (gồm cả sách lưu trữ/ẩn), trong đó có các đầu sách từ Standard Ebooks. Bảng có trạng thái Active, Capacity mode On-demand và tổng số Item ước tính hiển thị là 834. **PITR của bảng `CloudLibraryWorkspace` đang Off** tại thời điểm chụp, nên không mô tả bảng này đã bật phục hồi theo thời điểm. Dữ liệu sách thuộc nhóm khóa `PK = LIBRARY`, với `SK` có tiền tố `books#`, ví dụ `books#aws-foundations`. Cách tổ chức này cho phép lưu những nhóm Item khác nhau trong cùng một bảng và truy vấn theo cặp khóa phù hợp. Cần tiếp tục rà soát Access Patterns, phân biệt Query với Scan, và kiểm tra tính nhất quán khi có cập nhật mượn trả hoặc thay đổi trạng thái bản thảo.
 
 ### 4. Triển khai kỹ thuật
 
 #### Các giai đoạn triển khai
 
-Dự án được tổ chức theo bốn giai đoạn triển khai đề xuất.
-
-**Giai đoạn 1: Nghiên cứu và thiết kế kiến trúc**
-
-- Phân tích yêu cầu và xác định chức năng hệ thống.
-- Xác định các nhóm người dùng và quyền truy cập.
-- Nghiên cứu các dịch vụ AWS phù hợp.
-- Thiết kế kiến trúc Serverless.
-- Thiết kế các nhóm dữ liệu sử dụng Amazon DynamoDB.
-- Xác định quy tắc quản lý sách, mượn trả, gia hạn và tiền phạt.
-
-**Giai đoạn 2: Xây dựng các chức năng nghiệp vụ**
-
-- Xây dựng giao diện người dùng với React.
-- Thiết lập Amazon Cognito.
-- Xây dựng API Gateway và các hàm AWS Lambda.
-- Thiết lập cơ sở dữ liệu Amazon DynamoDB.
-- Phát triển chức năng quản lý sách và độc giả.
-- Phát triển quy trình mượn trả và tính tiền phạt.
-
-**Giai đoạn 3: Tích hợp AI và tiện ích**
-
-- Chuẩn bị nội quy, FAQ và mô tả sách.
-- Lưu tài liệu nguồn trên Amazon S3.
-- Cấu hình Amazon Bedrock Knowledge Bases.
-- Tích hợp trợ lý AI hỏi đáp nội quy và tìm sách.
-- Phát triển đặt trước, hàng chờ và gia hạn.
-- Thiết lập hệ thống nhắc hạn trả.
-
-**Giai đoạn 4: Kiểm thử và triển khai**
-
-- Kiểm thử các chức năng nghiệp vụ.
-- Kiểm tra quyền truy cập theo vai trò.
-- Kiểm thử tính nhất quán dữ liệu trong DynamoDB.
-- Kiểm tra kết quả truy xuất của trợ lý AI.
-- Theo dõi lỗi và chi phí AWS.
-- Triển khai ứng dụng và chuẩn bị demo.
+| Giai đoạn | Nội dung | Mốc tham chiếu từ nhật ký |
+| --- | --- | --- |
+| Khởi tạo đề tài | Phân tích vai trò, chức năng, nguồn sách và chia nhiệm vụ | 05–10/10/2026 |
+| Thiết kế dữ liệu | Chuẩn bị dữ liệu JSON, script nhập sách, mô hình tài khoản và nghiệp vụ | 12–17/10/2026 |
+| Thử nghiệm cục bộ | DynamoDB Local, các thao tác CRUD và trao đổi cấu trúc API | 19–24/10/2026 |
+| Tích hợp tài khoản | Tìm hiểu Cognito, kiểm tra đăng ký, xác minh email, đăng nhập và yêu thích | 26–31/10/2026 |
+| Tài nguyên AWS | Thiết lập DynamoDB, S3, quyền truy cập và tổ chức tài liệu | 09–21/11/2026 |
+| Tích hợp, báo cáo | Kiểm tra ứng dụng, rà soát dữ liệu, biên soạn blog và Workshop | 23–28/11/2026 |
+| Kiểm thử cuối kỳ | Rà soát các luồng nghiệp vụ, ghi nhận lỗi và bàn giao | Dự kiến 30/11–12/12/2026 |
 
 #### Yêu cầu kỹ thuật
 
-**Giao diện người dùng**
+Môi trường phát triển sử dụng Node.js, npm, React/Vite và các tệp cấu hình phù hợp. Việc kết nối DynamoDB và S3 cần thông tin Region, tên tài nguyên và quyền IAM đúng phạm vi. Các giá trị xác thực và khóa bí mật phải nằm trong cấu hình được bảo vệ, không đưa lên kho mã nguồn công khai.
 
-- React.
-- Kết nối backend thông qua API Gateway.
-- Hỗ trợ giao diện phù hợp với từng nhóm quyền.
-
-**Xử lý nghiệp vụ**
-
-- Node.js.
-- AWS Lambda.
-- Amazon API Gateway.
-- Kiểm tra xác thực và phân quyền thông qua Amazon Cognito.
-
-**Cơ sở dữ liệu**
-
-- Amazon DynamoDB.
-- Lưu trữ dữ liệu sách, độc giả và giao dịch thư viện.
-- Hỗ trợ truy vấn dữ liệu theo nhu cầu nghiệp vụ.
-- Sử dụng giao dịch có điều kiện đối với các thao tác cập nhật quan trọng.
-
-**Trợ lý AI**
-
-- Amazon Bedrock.
-- Amazon Bedrock Knowledge Bases.
-- Amazon S3.
-- Kho vector cho dữ liệu truy xuất.
-- Amazon S3 Vectors là phương án đề xuất khi được hỗ trợ tại Region triển khai.
-
-**Thông báo và giám sát**
-
-- Amazon EventBridge Scheduler.
-- Amazon SES.
-- Amazon CloudWatch.
-- AWS IAM.
-
-**Quy tắc nghiệp vụ**
-
-| Quy định | Giá trị áp dụng cho bản demo |
-| --- | --- |
-| Số sách mượn tối đa | 3 cuốn/độc giả |
-| Thời hạn mượn | 14 ngày |
-| Tiền phạt quá hạn | 5.000 VNĐ/ngày |
-| Số lần gia hạn tối đa | 1 lần |
-| Thời gian gia hạn | Thêm 7 ngày |
-| Thời gian giữ sách đặt trước | 48 giờ |
-| Múi giờ tính hạn trả | Việt Nam |
-
-Độc giả chỉ được gia hạn khi phiếu chưa quá hạn và không có người đặt trước.
-
-Tiền phạt được backend tính dựa trên số ngày trả trễ. Trường hợp sách chưa trả, số tiền phạt được hiển thị dưới dạng tạm tính.
+Đối với các tệp do tác giả gửi, hệ thống cần kiểm tra quyền người tải lên, kiểu tệp và trạng thái xét duyệt; tệp chưa được duyệt không nên tự động công bố. Backend cần xác minh danh tính khi xử lý hành động có quyền và kiểm tra trạng thái sách trước khi cập nhật giao dịch.
 
 ### 5. Lộ trình & Mốc triển khai
 
 #### Lộ trình dự án
 
-Dự án được đề xuất triển khai theo các mốc sau:
+Lộ trình được xây dựng dựa trên tiến trình ghi trong sổ nhật ký thực tập. Các công việc giai đoạn tháng 9–11/2026 thể hiện hoạt động học tập, thiết kế và tích hợp đã được ghi nhận; công việc tháng 12/2026 hiện là kế hoạch, chưa phải kết quả xác nhận.
 
-| Giai đoạn | Nội dung | Kết quả dự kiến |
+| Thời gian | Trọng tâm | Minh chứng phù hợp |
 | --- | --- | --- |
-| **1. Phân tích và thiết kế** | Xác định yêu cầu, thiết kế kiến trúc AWS và dữ liệu DynamoDB. | Tài liệu yêu cầu, sơ đồ kiến trúc và thiết kế dữ liệu. |
-| **2. Phát triển chức năng cốt lõi** | Xây dựng React, Cognito, API Gateway, Lambda và DynamoDB. | Hệ thống quản lý sách, độc giả và mượn trả. |
-| **3. Tích hợp AI và tiện ích** | Tích hợp Bedrock, Knowledge Bases, đặt trước, gia hạn và thông báo. | Các chức năng AI và tiện ích ưu tiên. |
-| **4. Kiểm thử và triển khai** | Kiểm thử nghiệp vụ, phân quyền và triển khai ứng dụng. | Website hoạt động và kịch bản demo. |
-
-*Thời gian cụ thể của từng giai đoạn sẽ được bổ sung sau khi nhóm hoàn thiện kế hoạch thực hiện.*
-
-**Chức năng ưu tiên triển khai**
-
-- Đăng nhập và phân quyền.
-- Quản lý sách và độc giả.
-- Tìm kiếm sách.
-- Quản lý yêu cầu mượn trả.
-- Theo dõi lịch sử và tính tiền phạt.
-- AI hỏi đáp nội quy.
-- AI tìm sách theo nhu cầu.
-- Đặt trước và hàng chờ.
-- Gia hạn trực tuyến.
-- Nhắc hạn trả.
-
-**Chức năng mở rộng**
-
-- AI giới thiệu và tóm tắt sách.
-- AI gợi ý lộ trình đọc.
-- Quét QR hoặc mã vạch.
-- Danh sách sách yêu thích.
-- Dashboard thống kê nâng cao.
-- Thanh toán tiền phạt trực tuyến.
+| 21/09–03/10 | Nền tảng AWS, IAM, MFA, AWS Credits | Worklog tuần 1–2, hình chụp bài lab |
+| 05/10–24/10 | Cloud Library, thiết kế dữ liệu, DynamoDB Local | Worklog tuần 3–5, GitHub, cấu trúc dữ liệu |
+| 26/10–07/11 | Tích hợp, xác thực, nghiên cứu S3 và các dịch vụ hỗ trợ | Worklog tuần 6–7 |
+| 09/11–21/11 | DynamoDB trên AWS, S3, Cognito, kiểm thử chức năng | Worklog tuần 8–9, ảnh AWS Console |
+| 23/11–28/11 | Tích hợp tổng thể, blog, Workshop song ngữ | Worklog tuần 10, nội dung website |
+| 30/11–12/12 | Kiểm thử bổ sung, bàn giao và báo cáo | Kế hoạch ở Worklog tuần 11–12 |
 
 ### 6. Ước tính ngân sách
 
-Dự án sử dụng các dịch vụ AWS Serverless, do đó chi phí vận hành phụ thuộc vào khối lượng sử dụng thực tế.
-
-Có thể lập bảng dự toán bằng [AWS Pricing Calculator](https://calculator.aws/).
-
 #### Chi phí hạ tầng
 
-| Dịch vụ AWS | Yếu tố ảnh hưởng đến chi phí |
-| --- | --- |
-| **Amazon Cognito** | Số lượng người dùng và hoạt động xác thực. |
-| **Amazon API Gateway** | Số lượng yêu cầu API. |
-| **AWS Lambda** | Số lần thực thi, thời gian chạy và bộ nhớ. |
-| **Amazon DynamoDB** | Dung lượng dữ liệu, thao tác đọc/ghi và cấu hình sử dụng. |
-| **Amazon S3** | Dung lượng ảnh bìa và tài liệu AI. |
-| **Amazon CloudFront** | Lưu lượng phân phối nội dung. |
-| **Amazon Bedrock** | Mô hình AI được chọn và mức sử dụng. |
-| **Bedrock Knowledge Bases** | Hoạt động truy xuất và đồng bộ dữ liệu. |
-| **Amazon S3 Vectors** | Dung lượng vector và hoạt động truy vấn. |
-| **EventBridge Scheduler** | Số lượng tác vụ theo lịch. |
-| **Amazon SES** | Số lượng email được gửi. |
-| **Amazon CloudWatch** | Dung lượng log và hoạt động giám sát. |
+Nhóm thực tập nhận hướng dẫn đăng ký **AWS Credits trị giá 200 USD**. Khoản này là giới hạn nguồn tín dụng được ghi trong nhật ký, **không phải số tiền dự án đã chi**. Để lập dự toán chính xác, cần nhập loại dịch vụ, cấu hình, số yêu cầu, dung lượng lưu trữ và lượng dữ liệu truyền qua mạng vào [AWS Pricing Calculator](https://calculator.aws/).
 
-**Tổng chi phí dự kiến:** Chưa xác định.
+Theo ảnh AWS Budgets ngày **29/11/2026**, nhóm đã tạo ngân sách **`CloudLibrary-Total-50USD`** với hạn mức **50 USD**, giai đoạn **22/11–22/12/2026**. Giao diện ghi nhận **0,21 USD** chi phí tính theo ngân sách và mức dự báo **0,89 USD** tại thời điểm chụp. Đây là số liệu theo AWS Budget trong kỳ, không phải tổng chi phí đã quyết toán của toàn bộ dự án. Thông báo email của Budget hiển thị **0/1 địa chỉ đã xác minh**, cần xác minh người nhận để nhận cảnh báo.
 
-Nhóm sẽ cần lựa chọn AWS Region, cấu hình dịch vụ và ước lượng số người dùng, sách, yêu cầu API và yêu cầu AI để lập bảng chi phí.
+Những nhóm chi phí cần theo dõi gồm lưu trữ và yêu cầu S3, dung lượng/đọc ghi DynamoDB, dịch vụ xác thực Cognito, backend/API, CloudFront, email/tự động hóa và giám sát. Không đưa ra con số chi phí tháng cụ thể khi chưa có kết quả Calculator hoặc Billing tương ứng.
 
 #### Các biện pháp kiểm soát chi phí
 
-- Thiết lập cảnh báo ngân sách trên AWS.
-- Theo dõi chi phí phát sinh từ Amazon Bedrock.
-- Giới hạn tần suất gửi yêu cầu đến trợ lý AI.
-- Giới hạn độ dài đầu ra của mô hình.
-- Theo dõi mức sử dụng của các dịch vụ ứng dụng.
-- Cấu hình thời hạn lưu log trong CloudWatch.
+Thiết lập ngân sách/cảnh báo phù hợp; tránh tạo trùng tài nguyên; sử dụng cấu hình đáp ứng quy mô demo; hạn chế Scan không cần thiết trong DynamoDB; kiểm soát dung lượng S3, và dọn các tài nguyên thực nghiệm không còn sử dụng sau khi ghi hình. **Không xóa bảng hoặc bucket dùng chung của nhóm** khi thực hiện workshop hay kết thúc bài lab.
 
 ### 7. Đánh giá rủi ro
 
 #### Ma trận rủi ro
 
-| Rủi ro | Ảnh hưởng có thể xảy ra | Biện pháp giảm thiểu |
+| Rủi ro | Ảnh hưởng | Biện pháp dự kiến |
 | --- | --- | --- |
-| **Vượt ngân sách AWS** | Chi phí vận hành tăng ngoài dự kiến. | Theo dõi chi phí và thiết lập cảnh báo ngân sách. |
-| **Truy cập trái phép** | Người dùng xem hoặc thay đổi dữ liệu không được phép. | Sử dụng Cognito, IAM và kiểm tra quyền trong Lambda. |
-| **Sai lệch số lượng sách** | Cho mượn vượt số lượng bản sách còn sẵn. | Sử dụng giao dịch và điều kiện trong DynamoDB. |
-| **Cập nhật giao dịch trùng lặp** | Sai số lượng sách hoặc trạng thái phiếu mượn. | Đảm bảo thao tác xác nhận trả chỉ được xử lý một lần. |
-| **AI trả lời thiếu chính xác** | Độc giả nhận thông tin không phù hợp. | Sử dụng tài liệu được duyệt và đối chiếu dữ liệu nghiệp vụ. |
-| **Thông báo bị gửi trùng** | Người dùng nhận nhiều thông báo giống nhau. | Lưu trạng thái gửi và kiểm tra trước khi gửi. |
-| **Dịch vụ AWS gặp lỗi** | Một số chức năng không thể xử lý yêu cầu. | Theo dõi lỗi bằng CloudWatch và xây dựng phương án xử lý. |
+| Cấp quyền IAM quá rộng hoặc lộ thông tin xác thực | Truy cập trái phép, thay đổi tài nguyên | Dùng quyền tối thiểu, MFA và cấu hình bí mật riêng |
+| Thiết kế khóa/truy vấn DynamoDB không phù hợp | Đọc nhiều dữ liệu, khó mở rộng | Xác định Access Patterns và thử Query theo PK/SK |
+| Tệp S3 được công bố ngoài ý muốn | Lộ nội dung/tài liệu tác giả | Giữ Block Public Access, kiểm tra chính sách và quyền truy cập |
+| Mất đồng bộ giữa tệp và thông tin sách | Ảnh bìa hoặc chương đọc bị lỗi | Kiểm tra tham chiếu Object Key và luồng tải lên |
+| Lỗi trạng thái mượn trả, bản thảo | Sai tồn kho hoặc sai dữ liệu công bố | Kiểm thử chuyển trạng thái, cập nhật nhất quán |
+| Dùng vượt AWS Credits | Phát sinh phí ngoài dự kiến | Theo dõi Billing/Budgets và dọn tài nguyên thử nghiệm |
 
 #### Chiến lược giảm thiểu
 
-**Bảo mật và phân quyền**
-
-- Áp dụng nguyên tắc Least Privilege trong AWS IAM.
-- Kiểm tra vai trò và quyền sở hữu dữ liệu đối với mỗi API.
-- Giới hạn quyền truy cập vào Amazon S3.
-- Ghi nhật ký khi thay đổi vai trò hoặc quy định hệ thống.
-
-**Đảm bảo tính chính xác của dữ liệu**
-
-- Sử dụng DynamoDB transactions và condition expressions đối với các cập nhật quan trọng.
-- Kiểm tra số bản còn sẵn trước khi xác nhận mượn.
-- Không cho phép mượn vượt giới hạn.
-- Kiểm tra trạng thái phiếu trước khi xác nhận trả.
-- Đảm bảo thao tác trả sách không được xử lý lặp.
-
-**Kiểm soát trợ lý AI**
-
-- Chỉ sử dụng tài liệu đã được phê duyệt.
-- Đồng bộ lại Knowledge Bases khi nguồn thay đổi.
-- Cung cấp nguồn tham khảo cho câu trả lời về nội quy.
-- Lấy dữ liệu tình trạng sách và tiền phạt từ hệ thống nghiệp vụ.
-- Thông báo chưa đủ thông tin khi không có nguồn phù hợp.
-
-**Theo dõi vận hành**
-
-- Sử dụng CloudWatch để theo dõi lỗi và thời gian xử lý.
-- Kiểm soát chi phí sử dụng dịch vụ AWS.
-- Cấu hình thời hạn lưu trữ log.
+Nhóm ưu tiên mô hình dữ liệu rõ ràng, phân quyền tại backend, kiểm tra dữ liệu sau mỗi thao tác và lưu vết các vấn đề trên GitHub hoặc tài liệu kiểm thử. Nội dung số được kiểm tra định dạng và quyền truy cập. Các môi trường/khâu triển khai cần được đối chiếu theo bằng chứng chạy thực tế.
 
 #### Kế hoạch dự phòng
 
-Các phương án dự phòng cần được nhóm tiếp tục hoàn thiện trong quá trình triển khai và kiểm thử.
-
-Những tình huống cần xem xét gồm:
-
-- Gián đoạn kết nối hoặc lỗi API.
-- Thao tác cập nhật dữ liệu không thành công.
-- Hệ thống không gửi được thông báo.
-- Trợ lý AI không tìm thấy tài liệu phù hợp.
-- Chi phí AWS vượt mức dự kiến.
-
-Đối với các giao dịch quan trọng, hệ thống cần trả trạng thái lỗi rõ ràng và tránh cập nhật dữ liệu một phần khi thao tác không thành công.
+Khi gặp lỗi hạ tầng hoặc cấu hình AWS, nhóm có thể dùng môi trường cục bộ để cô lập vấn đề và kiểm tra logic trước khi cập nhật trở lại. Chỉ sử dụng dữ liệu mẫu không nhạy cảm khi minh họa hoặc ghi video. Các chức năng chưa được kiểm thử đầy đủ được ghi rõ là cần hoàn thiện.
 
 ### 8. Kết quả kỳ vọng
 
 #### Cải tiến kỹ thuật
 
-Dự án hướng đến việc xây dựng ứng dụng web quản lý thư viện trên nền tảng AWS, tích hợp các chức năng quản lý nghiệp vụ và trợ lý AI.
-
-**Các kết quả kỹ thuật dự kiến:**
-
-- Xây dựng hệ thống quản lý thư viện trực tuyến.
-- Sử dụng Amazon Cognito để xác thực và phân quyền người dùng.
-- Xây dựng backend Serverless với Amazon API Gateway và AWS Lambda.
-- Sử dụng Amazon DynamoDB làm cơ sở dữ liệu chính.
-- Quản lý danh mục sách, từng bản sách và hồ sơ độc giả.
-- Xử lý giao dịch mượn trả và tính tiền phạt.
-- Hỗ trợ đặt trước, hàng chờ và gia hạn.
-- Gửi thông báo nhắc hạn trả.
-- Tích hợp trợ lý AI hỏi đáp nội quy và tìm kiếm sách.
-- Sử dụng Amazon CloudWatch để theo dõi hoạt động hệ thống.
+Sản phẩm kỳ vọng có dữ liệu sách và tài khoản được tổ chức nhất quán; luồng đọc sách, lưu yêu thích và quản lý nghiệp vụ hoạt động với vai trò phù hợp; dữ liệu file và metadata được phân tách đúng mục đích. Phần triển khai AWS được tài liệu hóa đủ để nhóm có thể rà soát, tái hiện và bàn giao.
 
 #### Kịch bản demo dự kiến
 
-**Bước 1: Quản lý tài khoản và sách**
+1. Mở danh mục Cloud Library và xem thông tin sách.
+2. Kiểm tra bản ghi tương ứng trong bảng `CloudLibraryWorkspace` (`PK = LIBRARY`, `SK` có tiền tố `books#`).
+3. Đối chiếu ảnh bìa/tài liệu tại S3 và thử đọc sách trực tuyến.
+4. Đăng nhập qua Cognito rồi lưu và kiểm tra sách yêu thích sau khi đăng nhập lại.
+5. Nếu tài khoản và dữ liệu phù hợp, minh họa thêm một luồng quản lý bản thảo hoặc mượn trả.
 
-Admin cấp vai trò thủ thư và cấu hình quy định thư viện.
-
-Thủ thư thêm một đầu sách gồm 3 bản, ảnh bìa và mô tả phục vụ trợ lý AI.
-
-**Bước 2: Tìm kiếm sách bằng AI**
-
-Độc giả hỏi trợ lý AI về các sách phù hợp để học AWS và nội quy thư viện.
-
-Hệ thống hiển thị kết quả dựa trên danh mục sách, nguồn tham khảo và số bản còn sẵn.
-
-**Bước 3: Mượn sách**
-
-Độc giả gửi yêu cầu mượn.
-
-Thủ thư giao sách và xác nhận giao dịch.
-
-Số bản còn sẵn trong DynamoDB giảm từ 3 xuống 2. Độc giả có thể theo dõi hạn trả và lịch sử mượn.
-
-**Bước 4: Đặt trước, gia hạn và tiền phạt**
-
-Hệ thống minh họa chức năng đặt trước hoặc gia hạn.
-
-Email nhắc hạn được gửi theo quy trình.
-
-Sử dụng một phiếu mượn quá hạn 4 ngày để minh họa tiền phạt:
-
-**4 ngày × 5.000 VNĐ = 20.000 VNĐ.**
-
-**Bước 5: Trả sách và kiểm tra bảo mật**
-
-Thủ thư xác nhận trả sách.
-
-DynamoDB cập nhật trạng thái phiếu và tăng số lượng sách còn sẵn từ 2 lên 3.
-
-Kiểm tra nhật ký hệ thống và thử sử dụng tài khoản độc giả truy cập API quản trị để xác nhận yêu cầu bị từ chối.
+Các bước thực hành chi tiết và vị trí bổ sung **video demo** nằm ở [mục 5. Workshop](../5-workshop/).
 
 #### Giá trị dài hạn
 
-Cloud Library Management System có thể được mở rộng để đáp ứng thêm nhu cầu quản lý thư viện trong tương lai.
+Cloud Library có thể tiếp tục phát triển tính năng báo cáo, nhắc hạn, kiểm soát bản quyền nội dung và khả năng mở rộng. Trợ lý AI do thành viên khác phụ trách đã có minh chứng Gemini trả lời câu hỏi trên website ngày 28/11/2026; chất lượng và độ chính xác tổng quát vẫn cần được đánh giá riêng. Tại thời điểm viết đề xuất, nhóm chưa có số liệu kiểm thử tải hoặc đánh giá bảo mật toàn diện để công bố kết quả vận hành ở quy mô lớn.
 
-Các hướng phát triển bao gồm:
+**Cập nhật hiện trạng (29/11/2026):** Đã có website CloudFront, stack CloudFormation, dữ liệu DynamoDB, S3, Cognito, và ảnh kiểm tra giao diện nghiệp vụ. Việc gửi email SES thực tế, kiểm thử tải và đánh giá bảo mật chuyên sâu vẫn cần được nghiệm thu riêng.
 
-- AI tóm tắt mô tả sách và tài liệu được cung cấp.
-- AI gợi ý lộ trình đọc theo mục tiêu học tập.
-- Quản lý bản sách bằng QR hoặc mã vạch.
-- Danh sách sách yêu thích.
-- Dashboard thống kê nâng cao.
-- Thanh toán tiền phạt trực tuyến.
-
-**Sản phẩm bàn giao dự kiến:**
-
-- Ứng dụng web quản lý thư viện triển khai trên AWS.
-- Mã nguồn của dự án.
-- Sơ đồ kiến trúc hệ thống.
-- Báo cáo nghiệp vụ.
-- Tài liệu và hướng dẫn demo.
+**Sản phẩm bàn giao:** mã nguồn dự án, mô tả kiến trúc, mô hình dữ liệu, giao diện thử nghiệm, tài liệu kiểm thử và hướng dẫn thực hành theo Workshop.

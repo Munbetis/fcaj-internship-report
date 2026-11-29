@@ -12,7 +12,7 @@ pre: " <b> 4.1. </b> "
 
 * **Event Name:** BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
 * **Date of Attendance:** September 26, 2026
-* **Location:** [Add event location or participation format]
+* **Location:** Floor 26, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City, Vietnam.
 * **Role:** Attendee
 
 ### 2. Purpose of Participation

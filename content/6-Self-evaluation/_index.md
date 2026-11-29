@@ -16,7 +16,7 @@ Research activities, hands-on exercises, and report preparation have helped me a
 
 In particular, I have focused on researching services such as Amazon DynamoDB, AWS Lambda, Amazon API Gateway, and Amazon S3, while also exploring Serverless architecture and the application of AWS in library management systems.
 
-Additionally, I have participated in researching and preparing materials for the group project **Cloud Library Management System**, as well as developing technical blog content about Amazon DynamoDB, AWS Cost Optimization, and Amazon Bedrock Knowledge Bases with Retrieval-Augmented Generation (RAG).
+In the **Cloud Library Management System** team project, I was responsible for data design and management, and participated in AWS storage and authentication integration, source code integration, testing, troubleshooting and deployment updates. I also co-authored four technical blog posts about Amazon DynamoDB, Amazon Cognito, Amazon S3, and AWS Amplify. The Amplify post documents a learning topic; Amplify was not used to deploy the final Cloud Library application.
 
 Through these activities, I have gradually improved my technical knowledge, independent learning ability, problem-solving skills, and sense of responsibility.
 

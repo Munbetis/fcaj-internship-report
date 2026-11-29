@@ -13,7 +13,7 @@ pre: " <b> 4.3. </b> "
 
 * **Event Name:** FIRESIDE CHAT WITH DR. WERNER VOGELS
 * **Date of Attendance:** 02/10/2026
-* **Location:** [Add the event location or participation format]
+* **Location:** Floor 26, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City, Vietnam.
 * **Role:** Attendee
 
 ### 2. Purpose of Participation

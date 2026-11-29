@@ -1,95 +1,52 @@
 ---
-title : "Test the Gateway Endpoint"
+title: "Query book records"
 date : 2024-01-01 
 weight : 2
 chapter : false
 pre : " <b> 5.3.2 </b> "
 ---
 
-#### Create S3 bucket
+# Standard Ebooks and online reading content
 
-1. Navigate to **S3 management console**
-2. In the Bucket console, choose **Create bucket**
+## 1. Editions included in the source
 
-![Create bucket](/images/5-Workshop/5.3-S3-vpc/create-bucket.png)
+The `final` branch uses **Standard Ebooks** editions for chapter-based English reading content. It includes **12 books and 447 parts/chapters** (including supplementary pages), with accompanying metadata, text and covers.
 
-3. In **the Create bucket console**
-+ **Name the bucket**: choose a name that hasn't been given to any bucket globally (hint: lab number and your name)
+Included titles comprise *Pride and Prejudice*, *Emma*, *Dracula*, *Frankenstein*, *Jane Eyre*, *The Adventures of Sherlock Holmes*, *The Picture of Dorian Gray* and *The Time Machine*. These form a curated application bundle, not the entire Standard Ebooks catalog.
 
-![Bucket name](/images/5-Workshop/5.3-S3-vpc/bucket-name.png)
+## 2. Content pipeline
 
-+ Leave other fields as they are (default)
-+ Scroll down and choose **Create bucket**
+```text
+Standard Ebooks → Import script → Edition data / manifest
+                                ↓
+                      app/server/standard-ebooks.mjs
+                                ↓
+                      API / DynamoDB / chapters
+                                ↓
+                        React catalog and reader
+```
 
-![Create](/images/5-Workshop/5.3-S3-vpc/create-button.png) 
+The importer is in `app/scripts/import-standard-ebooks.py`, the manifest is at `app/server/data/standard-ebooks/manifest.json`, and verification notes are in `app/docs/STANDARD_EBOOKS_VERIFICATION.md`.
 
-+ Successfully create S3 bucket.
+The backend serves synchronized book data while chapters open **inside Cloud Library** rather than redirecting visitors to the source site. Full-text access may require application sign-in, depending on configuration.
 
-![Success](/images/5-Workshop/5.3-S3-vpc/bucket-success.png)
+## 3. Verify in the application
 
-#### Connect to EC2 with session manager
+1. Visit [Cloud Library](https://d1l9tu0i42lvdu.cloudfront.net/) and open the book catalog.
+2. Search for an included title such as *Dracula*.
+3. Open the book and start reading; sign in with an approved account if requested.
+4. Navigate between chapters and check titles, text and covers; compare with `manifest.json` when necessary.
+5. Reload the page to check whether saved reading progress is restored for the account, if enabled.
 
-+ For this workshop, you will use **AWS Session Manager** to access several **EC2 instances**. **Session Manager** is a fully managed **AWS Systems Manager** capability that allows you to manage your **Amazon EC2 instances**  and on-premises virtual machines (VMs) through an interactive one-click browser-based shell. Session Manager provides secure and auditable instance management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+Do not rerun the import script merely to view the bundled editions. Re-importing may change content or metadata and should be done only after reviewing and backing up the relevant data.
 
-+ First Cloud AI Journey [Lab](https://000058.awsstudygroup.com/1-introduce/) for indepth understanding of Session manager.
+**Source links:** [Standard Ebooks files](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/server/data/standard-ebooks) · [Importer](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/import-standard-ebooks.py) · [Book service](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/standard-ebooks.mjs) · [Book source documentation](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/STANDARD_EBOOKS.md).
 
-1. In the **AWS Management Console**, start typing ```Systems Manager``` in the quick search box and press **Enter**:
+![Shared Cloud Library catalog with Standard Ebooks and author-submitted books.](/images/5-Workshop/minh-chung-final/A06-1-catalog.png)
 
-![system manager](/images/5-Workshop/5.3-S3-vpc/sm.png)
+*Shared Cloud Library catalog with Standard Ebooks and author-submitted books.*
 
-2. From the **Systems Manager** menu, find **Node Management** in the left menu and click **Session Manager**:
+![Online chapter-based reading interface in Cloud Library.](/images/5-Workshop/minh-chung-final/A06-2-online-reader.png)
 
-![system manager](/images/5-Workshop/5.3-S3-vpc/sm1.png)
-
-3. Click **Start Session**, and select **the EC2 instance** named **Test-Gateway-Endpoint**. 
-{{% notice info %}}
-This EC2 instance is already running in "VPC Cloud" and will be used to test connectivity to Amazon S3 through the Gateway endpoint you just created (s3-gwe). {{% /notice %}}
-
-![Start session](/images/5-Workshop/5.3-S3-vpc/start-session.png)
-
-**Session Manager** will open a new browser tab with a shell prompt: sh-4.2 $
-
-![Success](/images/5-Workshop/5.3-S3-vpc/start-session-success.png)
-
-You have successfully start a session - connect to the EC2 instance in VPC cloud. In the next step, we will create a S3 bucket and a file in it. 
-
-#### Create a file and upload to s3 bucket
-
-1. Change to the ssm-user's home directory by typing ```cd ~``` in the CLI
-
-![Change user's dir](/images/5-Workshop/5.3-S3-vpc/cli1.png)
-
-2. Create a new file to use for testing with the command ```fallocate -l 1G testfile.xyz```, which will create a file of 1GB size named "testfile.xyz".
-
-![Create file](/images/5-Workshop/5.3-S3-vpc/cli-file.png)
-
-3. Upload file to S3 bucket with command ```aws s3 cp testfile.xyz s3://your-bucket-name```. Replace your-bucket-name with the name of S3 bucket that you created earlier.
-
-![Uploaded](/images/5-Workshop/5.3-S3-vpc/uploaded.png)
-
-You have successfully uploaded the file to your S3 bucket. You can now terminate the session.
-
-#### Check object in S3 bucket
-
-1. Navigate to S3 console.  
-2. Click the name of your s3 bucket
-3. In the Bucket console, you will see the file you have uploaded to your S3 bucket
-
-![Check S3](/images/5-Workshop/5.3-S3-vpc/check-s3-bucket.png)
-
-#### Section summary
-
-Congratulation on completing access to S3 from VPC. In this section, you created a Gateway endpoint for Amazon S3, and used the AWS CLI to upload an object. The upload worked because the Gateway endpoint allowed communication to S3, without needing an Internet Gateway attached to "VPC Cloud". This demonstrates the functionality of the Gateway endpoint as a secure path to S3 without traversing the Public Internet.
-
-
-
-
-
-
-
-
-
-
-
-
+*Online chapter-based reading interface in Cloud Library.*
 

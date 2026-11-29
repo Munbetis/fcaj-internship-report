@@ -5,55 +5,25 @@ weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian:** 02/11/2026 – 07/11/2026. **Trạng thái:** Theo nhật ký thực tập.
 
-### Mục tiêu tuần 7:
+### Mục tiêu tuần 7
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tìm hiểu Docker, ECR và ECS theo lộ trình học.
+- Rà soát dữ liệu sách, tài khoản và phương án lưu trữ nội dung trên Amazon S3.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành dự kiến / thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Tìm hiểu Docker, Image, Container và Dockerfile theo AWS Study Group. Tiếp tục kiểm tra cấu trúc dữ liệu và khả năng kết nối giữa Backend với cơ sở dữ liệu. | 02/11/2026 | 02/11/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 3 | Nghiên cứu Docker Image, Port Mapping và Volumes. Rà soát dữ liệu người dùng, sách yêu thích và các thao tác lưu, truy xuất thông tin trong Cloud Library. | 03/11/2026 | 03/11/2026 | [Cloud Library](../../2-proposal/) |
+| 4 | Tìm hiểu Amazon ECR, Repository và cơ chế Push, Pull Image theo lộ trình học. Khảo sát các nguồn sách miễn phí phục vụ chức năng đọc trực tuyến của Cloud Library. | 04/11/2026 | 04/11/2026 | [Cloud Library](../../2-proposal/) |
+| 5 | Nghiên cứu Amazon ECS, Cluster, Task Definition và Service. Tìm hiểu cách tổ chức nội dung sách theo chương và phương án lưu trữ tài liệu trên Amazon S3. | 05/11/2026 | 05/11/2026 | [Cloud Library](../../2-proposal/) |
+| 6 | Tìm hiểu cách kết hợp ECR với ECS để triển khai container. Tiếp tục xử lý dữ liệu sách, chuẩn bị nội dung và hình ảnh minh họa cho báo cáo Workshop. | 06/11/2026 | 06/11/2026 | [The First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 7 | Tham khảo bài lab Containerized Web App. Cùng nhóm rà soát tiến độ Backend, Frontend và Database của Cloud Library; ghi nhận các vấn đề cần xử lý khi tích hợp. | 07/11/2026 | 07/11/2026 | [Cloud Library](../../2-proposal/) |
 
-### Kết quả đạt được tuần 7:
+### Kết quả ghi nhận tuần 7
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Hoàn thành nội dung tìm hiểu container theo chương trình học, rà soát dữ liệu và phương án S3; nhóm ghi nhận các vấn đề cần xử lý khi tích hợp. Nội dung Docker/ECR/ECS là phần học, không phải cách triển khai dự án.

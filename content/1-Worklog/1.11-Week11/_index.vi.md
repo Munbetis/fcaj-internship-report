@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 11"
 date: 2024-01-01
-weight: 2
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian:** 30/11/2026 – 05/12/2026. **Trạng thái:** Kế hoạch, chưa thực hiện.
 
-### Mục tiêu tuần 11:
+### Mục tiêu tuần 11
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Rà soát báo cáo Workshop trước hạn nộp.
+- Lập kế hoạch kiểm thử dữ liệu, quyền truy cập, sách và chức năng nghiệp vụ.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Kế hoạch trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành dự kiến  | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | nộp báo cáo Workshop theo thời hạn ngày 30/11. Tiếp tục rà soát dữ liệu và tổng hợp các vấn đề còn tồn tại của Cloud Library. | 30/11/2026 | 30/11/2026 | [Cloud Library](../../2-proposal/) |
+| 3 | phối hợp kiểm thử đăng nhập, phân quyền và khả năng lưu dữ liệu người dùng. Kiểm tra tính nhất quán của dữ liệu trên DynamoDB. | 01/12/2026 | 01/12/2026 | [Cloud Library](../../2-proposal/) |
+| 4 | kiểm tra danh mục sách Standard Ebooks, ảnh bìa và nội dung đọc trực tuyến. Rà soát khả năng truy xuất tài liệu trên Amazon S3. | 02/12/2026 | 02/12/2026 | [Cloud Library](../../2-proposal/) |
+| 5 | kiểm thử các thao tác mượn, trả sách, yêu thích và quản lý bản thảo. Phối hợp với nhóm xử lý lỗi liên quan đến cơ sở dữ liệu. | 03/12/2026 | 03/12/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
+| 6 | phối hợp với thành viên Deploy kiểm tra cấu hình AWS CLI, CloudFormation, quyền truy cập và khả năng sử dụng lại dữ liệu Cloud Library trên AWS. | 04/12/2026 | 04/12/2026 | [Cloud Library](../../2-proposal/) |
+| 7 | tổng hợp kết quả kiểm thử, cập nhật tài liệu kỹ thuật và hình ảnh minh chứng. Chuẩn bị nội dung báo cáo tổng kết dự án nhóm. | 05/12/2026 | 05/12/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
 
-### Kết quả đạt được tuần 11:
+### Kết quả dự kiến tuần 11
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Đây là kế hoạch ghi trong sổ nhật ký, chưa được tính là kết quả đã hoàn thành. Dự kiến kiểm thử Cognito, DynamoDB, S3, nghiệp vụ và chuẩn bị báo cáo bàn giao.

@@ -1,111 +1,102 @@
 ---
-title : "On-premises DNS Simulation"
+title: "Check app integration"
 date : 2024-01-01
 weight : 4
 chapter : false
 pre : " <b> 5.4.4 </b> "
 ---
 
-AWS PrivateLink endpoints have a fixed IP address in each Availability Zone where they are deployed, for the life of the endpoint (until it is deleted). These IP addresses are attached to Elastic Network Interfaces (ENIs). AWS recommends using DNS to resolve the IP addresses for endpoints so that downstream applications use the latest IP addresses when ENIs are added to new AZs, or deleted over time.
+# Library workflows and the Gemini assistant
 
-In this section, you will create a forwarding rule to send DNS resolution requests from a simulated on-premises environment to a Route 53 Private Hosted Zone. This section leverages the infrastructure deployed by CloudFormation in the Prepare the environment section.
+## 1. Reading, favorites and progress
 
-#### Create DNS Alias Records for the Interface endpoint
-1. Navigate to the [Route 53 management console](https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones?region=us-east-1#) (Hosted Zones section).  The CloudFormation template you deployed in the Prepare the environment section created this Private Hosted Zone. Click on the name of the Private Hosted Zone, s3.us-east-1.amazonaws.com:
+Readers search books, view details, and read PDFs or text chapters directly inside Cloud Library. The application supports account-specific favorites, history and reading progress. Earlier checks recorded favorites and reading position persisting after refresh or sign-in.
 
-![hosted zone](/images/5-Workshop/5.4-S3-onprem/hosted-zone.png)
+Suggested flow: **sign in → open a book → add to favorites → read and change chapters → refresh/sign in again → verify persisted state**.
 
-2. Create a new record in the Private Hosted Zone:
+![Reader account showing saved favorite books.](/images/5-Workshop/minh-chung-final/A10-1-favorites.png)
 
-![Create record](/images/5-Workshop/5.4-S3-onprem/create-record1.png)
+*Reader account showing saved favorite books.*
 
-+ Record name and record type keep default options
-+ Alias Button: Click to enable
-+ Route traffic to: Alias to VPC Endpoint
-+ Region: US East (N. Virginia) [us-east-1]
-+ Choose endpoint: Paste the Regional VPC Endpoint DNS name from your text editor (you saved when doing section 4.3)
+## 2. Borrowing, returns and renewals
 
-![record1](/images/5-Workshop/5.4-S3-onprem/record1.png)
+Readers submit loan requests, while librarians manage handovers, returns and available copies. Renewals, reservations and queues follow library rules. State transitions must be persisted and validated in the backend/DynamoDB rather than merely updating UI labels.
 
-3. Click Add another record, and add a second record using the following values. Click Create records when finished to create both records.
-+ Record name: *.
-+ Record type: keep default value (type A)
-+ Alias Button: Click to enable
-+ Route traffic to: Alias to VPC Endpoint
-+ Region: US East (N. Virginia) [us-east-1]
-+ Choose endpoint: Paste the Regional VPC Endpoint DNS name from your text editor
+Suggested flow: **request a loan → librarian processes it → view active loan → return the copy → verify availability and record state**.
 
-![record 2](/images/5-Workshop/5.4-S3-onprem/record2.png)
+![Reader current-loans view with loan-status summary.](/images/5-Workshop/minh-chung-final/A10-2-current-loans.png)
 
-The new records appear in the Route 53 console:
+*Reader current-loans view with loan-status summary.*
 
-![result](/images/5-Workshop/5.4-S3-onprem/result.png)
+![Reader interface for loan tracking and renewal requests.](/images/5-Workshop/minh-chung-final/A10-3-loan-request.png)
 
-#### Create a Resolver Forwarding Rule
+*Reader interface for loan tracking and renewal requests.*
 
-Route 53 Resolver Forwarding Rules allow you to forward DNS queries from your VPC to other sources for name resolution. Outside of a workshop environment, you might use this feature to forward DNS queries from your VPC to DNS servers running on-premises. In this section, you will simulate an on-premises conditional forwarder by creating a forwarding rule that forwards DNS queries for Amazon S3 to a Private Hosted Zone running in "VPC Cloud" in-order to resolve the PrivateLink interface endpoint regional DNS name.
+![Reader loan records showing an active and a returned loan.](/images/5-Workshop/minh-chung-final/A10-5-loan-records.png)
 
-1. From the Route 53 management console, click **Inbound endpoints** on the left side bar
-2. In the Inbound endpoints console, click the ID of the inbound endpoint
+*Reader loan records showing an active and a returned loan.*
 
-![Inbound endpoint](/images/5-Workshop/5.4-S3-onprem/route53-1.png)
+![Librarian circulation management overview.](/images/5-Workshop/minh-chung-final/A12-1-librarian-dashboard.png)
 
-3. Copy the two IP addresses listed to your text editor
+*Librarian circulation management overview.*
 
-![Ip addresses](/images/5-Workshop/5.4-S3-onprem/route53-2.png)
+![Librarian tracking an active loan with return handling.](/images/5-Workshop/minh-chung-final/A12-2-librarian-loan.png)
 
-4. From the Route 53 menu, choose **Resolver** > **Rules**, and click **Create rule**:
+*Librarian tracking an active loan with return handling.*
 
-![Ip addresses](/images/5-Workshop/5.4-S3-onprem/route53-3.png)
+## 3. Author registration and manuscript approval
 
-5. In the Create rule console:
-+ Name: myS3Rule
-+ Rule type: Forward
-+ Domain name: s3.us-east-1.amazonaws.com
+An author applies for approval, then can create manuscripts, write chapters, upload PDFs or covers and submit works for review. An administrator approves publishing; only authorized material becomes visible in the reading catalog. The project previously documented a two-chapter publication flow and cover update.
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-4.png)
+Suggested flow: **author application → approval → draft and save → submit for review → publish → open in the catalog**.
 
-+ VPC: VPC On-prem
-+ Outbound endpoint: VPCOnpremOutboundEndpoint
+![Author workspace with draft list and editing actions.](/images/5-Workshop/minh-chung-final/A11-1-author-workspace.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-5.png)
+*Author workspace with draft list and editing actions.*
 
-+ Target IP Addresses: Enter both IP addresses from your text editor (inbound endpoint addresses) and then click Submit
+![Author previewing a chapter-based manuscript.](/images/5-Workshop/minh-chung-final/A11-2-author-preview.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-6.png)
-You have successfully created resolver forwarding rule. 
+*Author previewing a chapter-based manuscript.*
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/route53-7.png)
+![Manuscript metadata editing form.](/images/5-Workshop/minh-chung-final/A11-3-draft-editor.png)
 
-#### Test the on-premises DNS Simulation
+*Manuscript metadata editing form.*
 
-1. Connect to **Test-Interface-Endpoint EC2 instance** with **Session manager**
+![Manuscript cover and display settings.](/images/5-Workshop/minh-chung-final/A11-4-cover-settings.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/test1.png)
+*Manuscript cover and display settings.*
 
-2. Test DNS resolution. The dig command will return the IP addresses assigned to the VPC Interface endpoint running in VPC Cloud (your IP's will be different): dig +short s3.us-east-1.amazonaws.com 
+![Chapter drafting and content management form.](/images/5-Workshop/minh-chung-final/A11-5-chapter-editor.png)
 
-{{% notice note %}}
-The IP addresses returned are the VPC endpoint IP addresses, NOT the Resolver IP addresses you pasted from your text editor. The IP addresses of the Resolver endpoint and the VPC endpoint look similar because they are all from the VPC Cloud CIDR block.
-{{% /notice %}}
+*Chapter drafting and content management form.*
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/dig.png)
+![Draft-saving and preview controls.](/images/5-Workshop/minh-chung-final/A11-6-save-draft.png)
 
+*Draft-saving and preview controls.*
 
-3. Navigate to the VPC menu (Endpoints section), select the S3 Interface endpoint. Click the Subnets tab and verify that the IP addresses returned by Dig match the VPC endpoint:
+![Administrator manuscript review screen.](/images/5-Workshop/minh-chung-final/A13-admin-reviews.png)
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/subnet.png)
+*Administrator manuscript review screen.*
 
-4. Return to your shell and use the AWS CLI to test listing your S3 buckets:
+## 4. Google Gemini assistant
 
-```
-aws s3 ls --endpoint-url https://s3.us-east-1.amazonaws.com
-```
+The `final` release uses Gemini through the backend for library and book-related questions. The Gemini key is managed server-side, using AWS Secrets Manager and appropriate IAM permissions, and must never be exposed to the frontend.
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/endpoint.png)
+The **28 November 2026** project notes record two successful questions on the CloudFront website: available books and loan limits/duration. The assistant answered **three loan requests and 14 days** with a policy citation, and the conversation persisted after reload. These are verified example interactions, not comprehensive model-accuracy results.
 
-5. Terminate your Session Manager session:
+For the demo, ask one question about books and one about library rules, examine cited information and reopen the conversation. A model response without a reliable source should not be assumed correct.
 
-![create rule](/images/5-Workshop/5.4-S3-onprem/terminal.png)
+![Gemini assistant answering a library question in Cloud Library.](/images/5-Workshop/minh-chung-final/A14-gemini-chat.png)
 
-In this section you created an Interface endpoint for Amazon S3. This endpoint can be reached from on-premises through Site-to-Site VPN or AWS Direct Connect. Route 53 Resolver outbound endpoints simulated forwarding DNS requests from on-premises to a Private Hosted Zone running the cloud. Route 53 inbound Endpoints recieved the resolution request and returned a response containing the IP addresses of the VPC interface endpoint. Using DNS to resolve the endpoint IP addresses provides high availability in-case of an Availability Zone outage.
+*Gemini assistant answering a library question in Cloud Library.*
+
+## 5. Supporting features
+
+The app provides **browser-based text-to-speech** for reading. **Amazon SES and EventBridge Scheduler** are configured as optional reminder components, but actual email delivery depends on deployment permissions and settings. The optional Bedrock/Knowledge Bases infrastructure is not the Gemini provider documented in this release.
+
+**Source links:** [Reading screen](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/ReaderPage.jsx) · [Loans](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/LoansPage.jsx) · [Author workspace](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AuthorWorkspacePage.jsx) · [AI interface](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/src/pages/AssistantPage.jsx) · [Gemini adapter](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/gemini.mjs) · [Verified Gemini notes](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/AI_REPAIR_20261128.md).
+
+![Book due-date notifications displayed inside Cloud Library.](/images/5-Workshop/minh-chung-final/A10-4-due-notifications.png)
+
+*Book due-date notifications displayed inside Cloud Library.*
+

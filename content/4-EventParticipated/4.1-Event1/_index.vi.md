@@ -12,7 +12,7 @@ pre: " <b> 4.1. </b> "
 
 * **Tên sự kiện:** BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
 * **Ngày tham gia:** 26/09/2026
-* **Địa điểm:** [Bổ sung địa điểm hoặc hình thức tham gia]
+* **Địa điểm:** Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh.
 * **Vai trò:** Người tham dự
 
 ### 2. Mục đích tham gia

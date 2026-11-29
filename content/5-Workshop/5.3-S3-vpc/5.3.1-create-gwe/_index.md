@@ -1,40 +1,58 @@
 ---
-title : "Create a gateway endpoint"
+title: "Inspect the DynamoDB table"
 date : 2024-01-01 
 weight : 1
 chapter : false
 pre : " <b> 5.3.1 </b> "
 ---
 
-1. Open the [Amazon VPC console](https://us-east-1.console.aws.amazon.com/vpc/home?region=us-east-1#Home:)
-2. In the navigation pane, choose **Endpoints**, then click **Create Endpoint**:
+# Organizing and querying data with Amazon DynamoDB
 
-{{% notice note %}}
-You will see **6 existing VPC endpoints** that support **AWS Systems Manager (SSM)**. These endpoints were deployed automatically by the **CloudFormation Templates** for this workshop.
-{{% /notice %}}
+## 1. Application table
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/endpoints.png)
+Cloud Library uses **`CloudLibraryWorkspace`** in **`ap-southeast-1` (Singapore)**, available under **AWS Console → DynamoDB → Tables**. The composite primary key consists of string attributes `PK` (Partition Key) and `SK` (Sort Key). Multiple item types live in one table following a *single-table design* approach.
 
-3. In the Create endpoint console:
-+ Specify name of the endpoint: ```s3-gwe```
-+ In service category, choose **AWS services**
+| Attribute | Observed value | Meaning |
+| --- | --- | --- |
+| `PK` | `LIBRARY` | Library data partition |
+| `SK` | `books#aws-foundations` | Book record key |
+| `SK` | `books#data-design` | Another book record |
+| `SK` | `accessLogs#...` | Access log records |
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/create-s3-gwe1.png)
+The `books#...` items were observed in the AWS Console. Other `REQUEST`, `UPLOAD` and `LIBRARY` items show that the same table stores multiple data domains.
 
-+ In **Services**, type ```s3``` in the search box and choose the service with type **gateway**
+![DynamoDB CloudLibraryWorkspace settings: String PK/SK, on-demand and Active status.](/images/5-Workshop/minh-chung-final/A05-1-dynamodb-settings.png)
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/services.png)
+*DynamoDB CloudLibraryWorkspace settings: String PK/SK, on-demand and Active status.*
 
-+ For VPC, select **VPC Cloud** from the drop-down.
-+ For **Configure route tables**, select the route table that is already associated with **two subnets** (note: this is not the main route table for the VPC, but a second route table created by CloudFormation).
+## 2. Query book records
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/vpc.png)
+1. Go to **DynamoDB → Explore items**.
+2. Select `CloudLibraryWorkspace`.
+3. Choose **Query** instead of scanning the whole table.
+4. Set **Partition key `PK` = `LIBRARY`**.
+5. Use **Sort key `SK` begins with `books#`**, then run the query.
+6. Compare returned book items with the website catalog and open an item to inspect its real attributes.
 
-+ **For Policy**, leave the default option, **Full Access**, to allow full access to the service. You will deploy **a VPC endpoint policy** in a later lab module to demonstrate restricting access to **S3 buckets** based on policies.
+Equivalent query key condition:
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/policy.png)
+```text
+PK = "LIBRARY"
+begins_with(SK, "books#")
+```
 
-+ Do not add a tag to the VPC endpoint at this time.
-+ Click **Create endpoint**, then click x after receiving a successful creation message.
+An earlier Console scan with `SK contains "book"` returned **16 items after scanning 328 records**. This confirms the presence of book records, but a key-based Query is a more appropriate access pattern here. Counts can change as the library evolves.
 
-![endpoint](/images/5-Workshop/5.3-S3-vpc/complete.png)
+![Query of 16 book records with PK=LIBRARY and SK prefixed by books#.](/images/5-Workshop/minh-chung-final/A05-2-dynamodb-books.png)
+
+*Query of 16 book records with PK=LIBRARY and SK prefixed by books#.*
+
+**Screenshot captured on 29 November 2026:** The Query returned 16 book Items, including records where `archived=true`. This should not be equated with the number of publicly visible catalog titles. The `CloudLibraryWorkspace` table had **PITR Off** at capture time.
+
+## 3. Business data and operations
+
+The backend performs reads and writes for loans, manuscript approvals, users and favorites. Multi-step state transitions should validate conditions and consistency before persistence. A browser must not be trusted to decide authorization or available copy counts by itself.
+
+The data layer is implemented in `app/server/repository.mjs` and used by the business logic in `app/server/library.mjs`. The `final` branch's code and API documentation are the reference for actual access patterns.
+
+**Source links:** [DynamoDB repository](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/repository.mjs) · [Library business logic](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/server/library.mjs) · [DynamoDB documentation](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/API_DYNAMODB.md).

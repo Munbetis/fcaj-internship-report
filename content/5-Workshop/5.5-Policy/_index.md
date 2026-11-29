@@ -1,99 +1,102 @@
 ---
-title : "VPC Endpoint Policies"
+title: "Testing and security"
 date : 2024-01-01
 weight : 5
 chapter : false
 pre : " <b> 5.5. </b> "
 ---
 
-When you create an interface or gateway endpoint, you can attach an endpoint policy to it that controls access to the service to which you are connecting. A VPC endpoint policy is an IAM resource policy that you attach to an endpoint. If you do not attach a policy when you create an endpoint, AWS attaches a default policy for you that allows full access to the service through the endpoint.
+# Testing, deployment, security and cost
 
-You can create a policy that restricts access to specific S3 buckets only. This is useful if you only want certain S3 Buckets to be accessible through the endpoint.
+## 1. Functional tests for the final branch
 
-In this section you will create a VPC endpoint policy that restricts access to the S3 bucket specified in the VPC endpoint policy.
+Tests should trace each flow through **frontend → API → persisted data**. Because AWS resources are shared, use only approved test accounts and avoid changing real loans, uploads or published content without authorization.
 
-![endpoint diagram](/images/5-Workshop/5.5-Policy/s3-bucket-policy.png)
+| Scenario | Validation | Documented status |
+| --- | --- | --- |
+| Public website | Open HTTPS CloudFront site and catalog | Public URL documented in `final` README |
+| Registration and login | Confirm email and authenticated session | Previously tested during integration |
+| Book records | Compare catalog with DynamoDB | `PK=LIBRARY`, `SK` prefix `books#` observed |
+| Standard Ebooks reading | Open chapters and check text | 12 English editions prepared |
+| Favorites/progress | Save, refresh and log back in | Persistence observed in previous tests |
+| Loans and manuscript approval | Verify role-specific state changes | Development environment checks documented |
+| S3 covers/PDFs | View files and test access restrictions | Earlier checks; re-verify on HTTPS |
+| Gemini assistant | Ask about books/policies and reopen chat | Two successful questions documented on 28 Nov |
+| SES reminders | Confirm schedule and real message delivery | No end-to-end production proof identified in the reviewed documents |
 
-#### Connect to an EC2 instance and verify connectivity to S3
+The public site may expose a health endpoint such as `https://d1l9tu0i42lvdu.cloudfront.net/api/v1/health`. Check the actual response and availability during the demo rather than assuming a successful result.
 
-1. Start a new AWS Session Manager session on the instance named Test-Gateway-Endpoint. From the session, verify that you can list the contents of the bucket you created in Part 1: Access S3 from VPC:
+## 2. Source-level tests
 
-```
-aws s3 ls s3://\<your-bucket-name\>
-```
-![test](/images/5-Workshop/5.5-Policy/test1.png)
+Run these from `app` in a suitable environment:
 
-The bucket contents include the two 1 GB files uploaded in earlier.
-
-2. Create a new S3 bucket; follow the naming pattern you used in Part 1, but add a '-2' to the name. Leave other fields as default and click create
-
-![create bucket](/images/5-Workshop/5.5-Policy/create-bucket.png)
-
-Successfully create bucket
-
-![Success](/images/5-Workshop/5.5-Policy/create-bucket-success.png)
-
-3. Navigate to: Services > VPC > Endpoints, then select the Gateway VPC endpoint you created earlier. Click the Policy tab. Click Edit policy.
-
-![policy](/images/5-Workshop/5.5-Policy/policy1.png)
-
-The default policy allows access to all S3 Buckets through the VPC endpoint.
-
-4. In Edit Policy console, copy & Paste the following policy, then replace yourbucketname-2 with your 2nd bucket name. This policy will allow access through the VPC endpoint to your new bucket, but not any other bucket in Amazon S3. Click Save to apply the policy.
-
-```
-{
-  "Id": "Policy1631305502445",
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "Stmt1631305501021",
-      "Action": "s3:*",
-      "Effect": "Allow",
-      "Resource": [
-      				"arn:aws:s3:::yourbucketname-2",
-       				"arn:aws:s3:::yourbucketname-2/*"
-       ],
-      "Principal": "*"
-    }
-  ]
-}
+```powershell
+npm run build:share
+npm run test:share
+npm run build:lambda
+npm run infra:prepare
 ```
 
-![custom policy](/images/5-Workshop/5.5-Policy/policy2.png)
+These commands build the shared frontend, test its launcher/proxy, bundle Lambda and generate the infrastructure template. In a properly isolated test environment, additional checks include:
 
-Successfully customize policy
-
-![success](/static/images/5-Workshop/5.5-Policy/success.png)
-
-5. From your session on the Test-Gateway-Endpoint instance, test access to the S3 bucket you created in Part 1: Access S3 from VPC
-```
-aws s3 ls s3://<yourbucketname>
+```powershell
+npm run check
+npm run test:e2e
 ```
 
-This command will return an error because access to this bucket is not permitted by your new VPC endpoint policy:
+`npm run check` combines lint, build and tests; E2E requires browser and service dependencies. Local and mocked test results **do not replace** checking the live AWS deployment.
 
-![error](/static/images/5-Workshop/5.5-Policy/error.png)
+## 3. CI/CD and safe deployments
 
-6. Return to your home directory on your EC2 instance ` cd~ `
+The source-to-deployment workflow is:
 
-+ Create a file ```fallocate -l 1G test-bucket2.xyz ```
-+ Copy file to 2nd bucket ```aws s3 cp test-bucket2.xyz s3://<your-2nd-bucket-name>```
+```text
+Code change → GitHub final branch → Build/test review
+            → AWS CLI/CloudFormation change set
+            → Inspect existing resources
+            → Authorized apply → Verify CloudFront/API
+```
 
-![success](/static/images/5-Workshop/5.5-Policy/test2.png)
+The repository contains `app/.github/workflows/check.yml`, but GitHub Actions only discovers workflows located at **repository-root `.github/workflows/`**. Therefore, do not claim that every push on `final` automatically triggers CI/CD without checking workflow placement and actual Actions history.
 
-This operation succeeds because it is permitted by the VPC endpoint policy.
+For infrastructure updates, `npm run aws:deploy` prepares a preview change set. The `-- --apply` option changes real AWS resources and must only be used after verifying the account, stack, permissions and suitable **`existingResources`/`requireExistingStack`** settings. Never replace the existing books table or Cognito User Pool while live users depend on them.
 
-![success](/static/images/5-Workshop/5.5-Policy/test2-success.png)
+![CloudFormation cloud-library stack with UPDATE_COMPLETE status.](/images/5-Workshop/minh-chung-final/A15-1-stack-status.png)
 
-+ Then we test access to the first bucket by copy the file to 1st bucket `aws s3 cp test-bucket2.xyz s3://<your-1st-bucket-name>`
+*CloudFormation cloud-library stack with UPDATE_COMPLETE status.*
 
-![fail](/static/images/5-Workshop/5.5-Policy/test2-fail.png)
+![CloudFormation stack outputs for API and application resources.](/images/5-Workshop/minh-chung-final/A15-2-stack-outputs.png)
 
-This command will return an error because access to this bucket is not permitted by your new VPC endpoint policy.
+*CloudFormation stack outputs for API and application resources.*
 
-#### Part 3 Summary:
+## 4. Monitoring and security
 
-In this section, you created a VPC endpoint policy for Amazon S3, and used the AWS CLI to test the policy. AWS CLI actions targeted to your original S3 bucket failed because you applied a policy that only allowed access to the second bucket you created. AWS CLI actions targeted for your second bucket succeeded because the policy allowed them. These policies can be useful in situations where you need to control access to resources through VPC endpoints.
+CloudWatch supports logs and metrics for API Gateway, Lambda and related jobs according to deployment configuration. During incidents, inspect request IDs, HTTP status, latency and backend error details while redacting any tokens or personal user data from shared evidence.
 
+Security responsibilities are split between **Cognito for app users**, **IAM for AWS components**, **DynamoDB and S3 for data**, and **Secrets Manager for the Gemini key**. The backend must validate identity, role and ownership for books, manuscripts, loans and private files. Never commit `.env`, private deployment configs, access keys, passwords or AI API keys.
 
+![Lambda API log group in Amazon CloudWatch.](/images/5-Workshop/minh-chung-final/A16-1-cloudwatch-groups.png)
+
+*Lambda API log group in Amazon CloudWatch.*
+
+![Lambda API execution events recorded by CloudWatch Logs.](/images/5-Workshop/minh-chung-final/A16-2-cloudwatch-events.png)
+
+*Lambda API execution events recorded by CloudWatch Logs.*
+
+## 5. Estimating and controlling cost
+
+Costs to monitor include CloudFront, S3 storage and requests, DynamoDB, Lambda, API Gateway, Cognito, CloudWatch and Gemini usage. SES/EventBridge costs depend on actual use. Estimate with explicit assumptions about users, page views, files, API calls and AI requests rather than inventing a fixed monthly cost.
+
+Project notes previously documented an **AWS Budget of USD 50** with alerts at **USD 10 / 25 / 40**. A budget alert does not automatically shut down all services. Compare an [AWS Pricing Calculator](https://calculator.aws/) estimate with [AWS Billing & Cost Management](https://console.aws.amazon.com/billing/home) usage.
+
+![USD 50 AWS Budget: USD 0.21 recorded and USD 0.89 forecast on 29 Nov 2026.](/images/5-Workshop/minh-chung-final/A17-budget-50.png)
+
+*USD 50 AWS Budget: USD 0.21 recorded and USD 0.89 forecast on 29 Nov 2026.*
+
+**Budget evidence dated 29 November 2026:** The `CloudLibrary-Total-50USD` budget has a USD 50 ceiling, USD 0.21 recorded spend and a USD 0.89 forecast. The recipient status shows 0/1 verified email addresses; recipient verification is still needed for email alerts. AWS Budgets does not automatically stop services when a limit is reached.
+
+## 6. Testing summary
+
+The `final` version contains a shared-frontend mode, AWS serverless deployment code and documentation of successful Gemini interactions on CloudFront. Final demonstration results must still be verified against the actual running system. Optional services without end-to-end evidence should remain explicitly unverified.
+
+**Source links:** [Tests](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final/app/test) · [npm scripts](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/package.json) · [Nested workflow file](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/.github/workflows/check.yml) · [Deployment script](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/scripts/deploy-aws.mjs) · [Technical workshop guide](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/final/app/docs/AWS_WORKSHOP.md).

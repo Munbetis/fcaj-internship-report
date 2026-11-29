@@ -13,7 +13,7 @@ pre: " <b> 4.2. </b> "
 * **Event Name:** AWS CLOUD DAY AND AI DAY HANOI - WATCH PARTY
 * **Date of Attendance:** 29/09/2026
 * **Participation Format:** Watch Party
-* **Location:** [Add participation location if applicable]
+* **Location:** Floor 26, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City, Vietnam.
 * **Role:** Attendee
 
 ### 2. Purpose of Participation

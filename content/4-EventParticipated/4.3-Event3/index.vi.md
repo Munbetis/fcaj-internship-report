@@ -12,7 +12,7 @@ pre: " <b> 4.3. </b> "
 
 * **Tên sự kiện:** FIRESIDE CHAT WITH DR. WERNER VOGELS
 * **Ngày tham gia:** 02/10/2026
-* **Địa điểm:** [Bổ sung địa điểm hoặc hình thức tham gia]
+* **Địa điểm:** Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh.
 * **Vai trò:** Người tham dự
 
 ### 2. Mục đích tham gia
