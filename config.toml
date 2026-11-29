@@ -1,4 +1,4 @@
-baseURL = "/" 
+baseURL = "https://munbetis.github.io/fcaj-internship-report/" 
 relativeURLs = false
 canonifyURLs = false
 defaultContentLanguage = "en"
