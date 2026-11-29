@@ -50,7 +50,3 @@ Qua sự kiện, tôi hiểu rõ hơn những vấn đề cần đặt ra khi x�
 
 ![Không gian chương trình BUILDRATHON KICKOFF](/images/events/event-1/photo-2.jpg)
 
-### 7. Nguồn tham khảo
-
-* Bài tổng kết **"Kickoff FCAJ Buildrathon 2026 (Season 01)"** của AWS Study Group VN.
-* Bài recap **"CMC Global x VietAWS - The Thinking Behind Building The Bot"** do CMC Global đăng tải, được cung cấp trong tài liệu sự kiện.

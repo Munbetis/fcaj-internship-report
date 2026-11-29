@@ -49,6 +49,3 @@ Buổi tham dự giúp tôi có thêm góc nhìn về vai trò của Cloud và A
 
 ![Hình ảnh tham gia Fireside Chat cùng Dr. Werner Vogels](/images/events/event-3/photo-1.jpg)
 
-### 7. Nguồn tham khảo
-
-* Bài giới thiệu **"Fireside Chat with Dr. Werner Vogels: Navigating the Future of Cloud in Vietnam"** và bài recap sau sự kiện, được cung cấp trong tài liệu tham khảo.

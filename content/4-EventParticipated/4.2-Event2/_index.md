@@ -48,8 +48,3 @@ The Watch Party format allowed me to access content from a technology event base
 
 ![AWS Cloud and AI Day Watch Party event photo](/images/events/event-2/photo-1.jpg)
 
-### 7. References
-
-* AWS Study Group VN announcement, **"AWS Cloud & AI Day Vietnam 2026 - Watch Party"**, supplied in the event reference document.
-
-*Note:* The available reference is an **event invitation**, not a full post-event transcript. The keynote, "Builders x AI", and networking sections describe the published program without asserting unverified session details.

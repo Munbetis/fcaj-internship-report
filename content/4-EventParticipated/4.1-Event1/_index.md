@@ -49,8 +49,3 @@ What stood out to me was the emphasis on AI Agents as part of product developmen
 ![BUILDRATHON KICKOFF event photo](/images/events/event-1/photo-1.jpg)
 
 ![BUILDRATHON KICKOFF event venue](/images/events/event-1/photo-2.jpg)
-
-### 7. References
-
-* AWS Study Group VN, **"Kickoff FCAJ Buildrathon 2026 (Season 01)"** recap.
-* CMC Global, **"CMC Global x VietAWS - The Thinking Behind Building The Bot"** recap, as supplied in the event reference document.

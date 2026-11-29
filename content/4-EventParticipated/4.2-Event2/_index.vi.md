@@ -47,9 +47,3 @@ Hình thức Watch Party giúp tôi tiếp cận nội dung của một sự ki�
 ### 6. Hình ảnh tham gia sự kiện
 
 ![Hình ảnh tham gia AWS Cloud and AI Day Watch Party](/images/events/event-2/photo-1.jpg)
-
-### 7. Nguồn tham khảo
-
-* Bài thông báo **"AWS Cloud & AI Day Vietnam 2026 - Watch Party"** của cộng đồng AWS Study Group VN, được cung cấp trong tài liệu sự kiện.
-
-*Lưu ý:* Tài liệu tham khảo là **bài mời tham dự**, không phải bản ghi toàn bộ chương trình. Các phiên keynote, "Builders x AI" và networking được mô tả theo nội dung đã công bố, không khẳng định những chi tiết chưa có minh chứng.

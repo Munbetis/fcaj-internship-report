@@ -49,6 +49,3 @@ Attending an event featuring Dr. Werner Vogels was a memorable part of my intern
 
 ![Fireside Chat with Dr. Werner Vogels event photo](/images/events/event-3/photo-1.jpg)
 
-### 7. References
-
-* Announcement **"Fireside Chat with Dr. Werner Vogels: Navigating the Future of Cloud in Vietnam"** and a post-event recap, as supplied in the event reference document.
