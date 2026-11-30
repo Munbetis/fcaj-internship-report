@@ -1,12 +1,10 @@
 ---
-title: "Event 2: AWS CLOUD DAY AND AI DAY HANOI"
+title: "Event 2: AWS CLOUD DAY AND AI DAY HANOI - WATCH PARTY"
 date: 2026-09-29
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
-
-# AWS CLOUD DAY AND AI DAY HANOI - WATCH PARTY
 
 ### 1. Event Information
 

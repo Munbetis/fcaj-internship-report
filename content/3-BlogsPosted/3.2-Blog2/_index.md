@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.2. </b> "
 ---
 
-# Amazon Cognito and User Authentication in Cloud Library
-
 Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/1F4Kb9ockL/)
 

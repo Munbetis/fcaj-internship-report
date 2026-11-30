@@ -1,12 +1,10 @@
 ---
-title: "Event 1: BUILDRATHON KICKOFF"
+title: "Event 1: BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL"
 date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
-
-# BUILDRATHON KICKOFF: CODE THE FUTURE WITH CMC GLOBAL
 
 ### 1. Event Information
 

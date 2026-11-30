@@ -1,12 +1,10 @@
 ---
-title: "Tự đánh giá"
+title: "TỰ ĐÁNH GIÁ QUÁ TRÌNH THỰC TẬP"
 date: 2024-01-01
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
-
-# TỰ ĐÁNH GIÁ QUÁ TRÌNH THỰC TẬP
 
 ## 1. Giới thiệu
 

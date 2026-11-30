@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# FIRESIDE CHAT WITH DR. WERNER VOGELS
-
 ### 1. Thông tin sự kiện
 
 * Tên sự kiện: FIRESIDE CHAT WITH DR. WERNER VOGELS: NAVIGATING THE FUTURE OF CLOUD IN VIETNAM

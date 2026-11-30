@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Amazon S3 for Document and Book Cover Storage in Cloud Library
-
 Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/1CTBjdrLNu/)
 

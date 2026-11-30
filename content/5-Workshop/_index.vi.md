@@ -1,12 +1,10 @@
 ---
-title: "Workshop"
+title: "Workshop: Xây dựng và triển khai Cloud Library Management System trên AWS"
 date: 2024-01-01
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-
-# Workshop: Xây dựng và triển khai Cloud Library Management System trên AWS
 
 Cloud Library Management System là ứng dụng quản lý thư viện và đọc sách trực tuyến, hỗ trợ độc giả, tác giả, thủ thư và quản trị viên trên cùng một hệ thống. Workshop trình bày toàn bộ quy trình từ tổ chức mã nguồn, xây dựng giao diện và API, tích hợp các dịch vụ AWS, triển khai website đến kiểm thử và vận hành.
 

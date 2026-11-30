@@ -8,7 +8,6 @@ pre: " <b> 1. </b> "
 
 Nhật ký thực tập First Cloud AI Journey (FCAJ) ghi lại hoạt động từ 21/09/2026 đến 12/12/2026, gồm 12 tuần theo lịch thứ Hai đến thứ Bảy. Nội dung trình bày quá trình học AWS, thực hành và công việc trong dự án nhóm Cloud Library Management System. Tôi phụ trách chính thiết kế và quản lý dữ liệu; đồng thời tham gia tích hợp dịch vụ lưu trữ, xác thực AWS, tích hợp mã nguồn, kiểm thử, xử lý lỗi và cập nhật bản triển khai cùng nhóm.
 
-Các tuần 1–10 tổng hợp theo sổ nhật ký được cung cấp. Tuần 11–12 là kế hoạch cho thời gian sắp tới, chưa được trình bày như những kết quả đã hoàn thành.
 
 Tuần 1: [Làm quen AWS, bảo mật tài khoản và quản lý chi phí](1.1-week1/)
 

@@ -6,7 +6,6 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-# FOUR AWS TECHNICAL BLOG POSTS
 
 ## Overview
 

@@ -1,12 +1,11 @@
 ---
-title: "Các bài blog đã đăng"
+title: "CÁC BÀI BLOG CHIA SẺ KIẾN THỨC AWS"
 date: 2026-11-28
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-# CÁC BÀI BLOG CHIA SẺ KIẾN THỨC AWS
 
 ## Tổng quan
 

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.4. </b> "
 ---
 
-# Tìm hiểu AWS Amplify: Cách mình nhìn lại kiến trúc và những lưu ý khi dùng thực tế
-
 Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/19rQ7f2TDL/)
 

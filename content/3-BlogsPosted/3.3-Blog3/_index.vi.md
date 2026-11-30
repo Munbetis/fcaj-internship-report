@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Tìm hiểu Amazon S3 và ứng dụng lưu trữ tài liệu, hình ảnh sách trong Cloud Library Management System
-
 Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/1CTBjdrLNu/)
 

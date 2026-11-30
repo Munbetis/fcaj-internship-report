@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# Amazon DynamoDB and Its Application in the Cloud Library Management System
-
 Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/19uBdTjbJs/)
 

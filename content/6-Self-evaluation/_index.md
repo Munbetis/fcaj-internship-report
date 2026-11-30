@@ -1,12 +1,10 @@
 ---
-title: "Self-Assessment"
+title: "SINTERNSHIP SELF-ASSESSMENT"
 date: 2024-01-01
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
-
-# INTERNSHIP SELF-ASSESSMENT
 
 ## 1. Introduction
 

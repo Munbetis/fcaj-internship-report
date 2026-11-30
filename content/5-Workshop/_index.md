@@ -1,12 +1,10 @@
 ---
-title: "Workshop"
+title: "Workshop: Building and Deploying Cloud Library Management System on AWS"
 date: 2024-01-01
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-
-# Workshop: Building and Deploying Cloud Library Management System on AWS
 
 Cloud Library Management System is an online library application that supports readers, authors, librarians and administrators in one system. This workshop covers the complete workflow: source code organization, frontend and API development, AWS service integration, website deployment, testing and operations.
 

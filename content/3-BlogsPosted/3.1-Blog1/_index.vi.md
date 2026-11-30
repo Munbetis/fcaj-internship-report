@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# Tìm hiểu Amazon DynamoDB và ứng dụng vào dự án Cloud Library Management System
-
 Bài viết chia sẻ cùng Quang Vỹ.  
 [Bài đăng trên Facebook](https://www.facebook.com/share/p/19uBdTjbJs/)
 

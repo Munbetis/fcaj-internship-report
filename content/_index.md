@@ -20,6 +20,8 @@ chapter: false
 
 &emsp; Major: Software Engineering
 
+&emsp; Class: IT230270
+
 &emsp; Internship Company: Amazon Web Services Viet Nam Company Limited
 
 &emsp; Internship Position: Workforce Bootcamp - First Cloud AI Journey

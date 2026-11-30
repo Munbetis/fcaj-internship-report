@@ -8,7 +8,6 @@ pre: " <b> 1. </b> "
 
 This First Cloud AI Journey (FCAJ) worklog covers 21 September to 12 December 2026, organized into twelve Monday-to-Saturday weeks. It records AWS study, hands-on exercises and my work on the Cloud Library Management System team project. My primary responsibility was data design and management; I also contributed to AWS storage and authentication integration, source code integration, testing, troubleshooting and deployment updates alongside the team.
 
-Weeks 1–10 summarize the diary; weeks 11–12 are plans for future dates, not completed activities.
 
 Week 1: [AWS fundamentals, account security and cost management](1.1-week1/)
 

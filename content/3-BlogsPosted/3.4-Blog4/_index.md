@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.4. </b> "
 ---
 
-# Understanding AWS Amplify: Architecture and Practical Considerations
-
 Prepared with Quang Vỹ.  
 [View the Facebook post](https://www.facebook.com/share/p/19rQ7f2TDL/)
 

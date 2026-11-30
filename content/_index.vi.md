@@ -17,6 +17,8 @@ chapter: false
 
 &emsp; Chuyên ngành: Kỹ thuật phần mềm
 
+&emsp; Lớp: IT230270
+
 &emsp; Công ty thực tập: Amazon Web Services Viet Nam Company Limited
 
 &emsp; Vị trí thực tập: Workforce Bootcamp - First Cloud AI Journey
