@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="590" viewBox="0 0 1160 590" role="img" aria-label="Cloud Library data architecture showing React, Node.js API, Cognito, DynamoDB and S3">
+<rect width="1160" height="590" fill="#f8fafc"/>
+<text x="580" y="46" font-size="28" font-weight="700" font-family="Arial,sans-serif" fill="#17324f" text-anchor="middle">Cloud Library | Data and identity architecture</text>
+<text x="580" y="78" font-size="15" font-family="Arial,sans-serif" fill="#54718c" text-anchor="middle">Reference flow for the Database workstream</text>
+<rect x="39" y="175" width="208" height="107" rx="12" fill="#ffffff" stroke="#6b92b5" stroke-width="2"/>
+<text x="143" y="218" font-size="22" font-weight="700" font-family="Arial,sans-serif" fill="#17324f" text-anchor="middle">Reader / Author</text>
+<text x="143" y="248" font-size="15" font-family="Arial,sans-serif" fill="#476682" text-anchor="middle">Browser</text>
+<rect x="315" y="175" width="207" height="107" rx="12" fill="#eff6ff" stroke="#3b82b6" stroke-width="2"/>
+<text x="418" y="218" font-size="22" font-weight="700" font-family="Arial,sans-serif" fill="#17324f" text-anchor="middle">React / Vite</text>
+<text x="418" y="248" font-size="15" font-family="Arial,sans-serif" fill="#476682" text-anchor="middle">Web application</text>
+<rect x="597" y="175" width="217" height="107" rx="12" fill="#eff6ff" stroke="#3b82b6" stroke-width="2"/>
+<text x="706" y="218" font-size="21" font-weight="700" font-family="Arial,sans-serif" fill="#17324f" text-anchor="middle">Node.js / API</text>
+<text x="706" y="248" font-size="15" font-family="Arial,sans-serif" fill="#476682" text-anchor="middle">Business authorization</text>
+<rect x="875" y="109" width="241" height="106" rx="12" fill="#fff8e7" stroke="#b78737" stroke-width="2"/>
+<text x="995" y="155" font-size="23" font-weight="700" font-family="Arial,sans-serif" fill="#664512" text-anchor="middle">DynamoDB</text>
+<text x="995" y="183" font-size="16" font-family="Arial,sans-serif" fill="#785e31" text-anchor="middle">PK / SK, books#...</text>
+<rect x="875" y="256" width="241" height="106" rx="12" fill="#fff8e7" stroke="#b78737" stroke-width="2"/>
+<text x="995" y="301" font-size="23" font-weight="700" font-family="Arial,sans-serif" fill="#664512" text-anchor="middle">Amazon S3</text>
+<text x="995" y="329" font-size="16" font-family="Arial,sans-serif" fill="#785e31" text-anchor="middle">assets/ · chapters/</text>
+<rect x="315" y="368" width="207" height="106" rx="12" fill="#f1edff" stroke="#7b67ac" stroke-width="2"/>
+<text x="418" y="411" font-size="23" font-weight="700" font-family="Arial,sans-serif" fill="#4c397c" text-anchor="middle">Cognito</text>
+<text x="418" y="438" font-size="15" font-family="Arial,sans-serif" fill="#635289" text-anchor="middle">User Pool / sign-in</text>
+<g fill="none" stroke="#647f99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M247 228 H315"/><path d="M522 228 H597"/><path d="M814 210 H846 V162 H875"/>
+<path d="M814 249 H847 V309 H875"/><path d="M418 282 V368"/>
+</g>
+<g fill="#647f99"><path d="M306 222 l9 6 -9 6z"/><path d="M588 222 l9 6 -9 6z"/><path d="M866 156 l9 6 -9 6z"/><path d="M866 303 l9 6 -9 6z"/><path d="M412 359 l6 9 6 -9z"/></g>
+<text x="580" y="550" font-size="17" font-family="Arial,sans-serif" fill="#425d76" text-anchor="middle">Core AWS Region: Asia Pacific (Singapore) · ap-southeast-1</text>
+</svg>
